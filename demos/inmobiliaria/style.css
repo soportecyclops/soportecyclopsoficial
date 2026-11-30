@@ -1,3 +1,10 @@
+/* Fuentes propias (sin pedidos a Google) */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/fraunces-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/fraunces-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Work Sans';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/work-sans-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Work Sans';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/work-sans-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Work Sans';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/work-sans-600-normal.woff2') format('woff2')}
+
 /* ==========================================================
    Riera Propiedades — inmobiliaria
    Carbón, cobre y hueso. Radio 6px, mucho aire, serif

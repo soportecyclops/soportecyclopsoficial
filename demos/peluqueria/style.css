@@ -194,3 +194,7 @@ html.js .sale.visible{opacity:1;transform:none}
   html.js .sale{opacity:1;transform:none}
 }
 @media print{.cornisa,.sc-demobar{display:none}body{background:#fff}}
+
+/* Saltar al contenido (accesibilidad) */
+.ir-al-grano{position:fixed;left:1rem;top:-5rem;z-index:100001;background:#fff;color:#111;padding:.7rem 1.1rem;font:600 .9rem system-ui,sans-serif;border:2px solid #111;transition:top .2s}
+.ir-al-grano:focus{top:1rem}

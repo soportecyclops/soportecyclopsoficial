@@ -1,3 +1,9 @@
+/* Fuentes propias (sin pedidos a Google) */
+@font-face{font-family:'Archivo Black';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/archivo-black-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/barlow-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/barlow-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/barlow-700-normal.woff2') format('woff2')}
+
 /* ==========================================================
    Fragua Entrenamiento — gimnasio de fuerza
    Negro, lima ácida, cero radio. Titular de palo grueso en
