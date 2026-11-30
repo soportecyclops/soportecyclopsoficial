@@ -1,193 +1,257 @@
 <!DOCTYPE html>
 <html lang="es-AR" class="es-demo">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, follow">
-  <title>Marchetti &amp; Asociados — ejemplo de página web para estudios jurídicos | Soporte Cyclops</title>
-  <link rel="canonical" href="https://www.soportecyclops.com.ar/demos/estudio-juridico/">
-  <meta name="description" content="Ejemplo real de página web para estudios jurídicos, hecha por Soporte Cyclops. Marchetti &amp; Asociados es un negocio ficticio: la página muestra cómo quedaría la de tu negocio.">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_AR">
-  <meta property="og:site_name" content="Marchetti &amp; Asociados">
-  <meta property="og:title" content="Marchetti &amp; Asociados | Estudio jurídico">
-  <meta property="og:description" content="Derecho laboral, de familia, sucesiones y daños. Primera consulta sin cargo.">
-  <meta property="og:image" content="https://www.soportecyclops.com.ar/demos/estudio-juridico/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Portada de la web de Marchetti &amp; Asociados">
-  <meta property="og:url" content="https://www.soportecyclops.com.ar/demos/estudio-juridico/">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#16302a">
-<link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="/demos/demobar.css">
+<script>(function(h){h.classList.add('js');var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(r){h.classList.add('reduced')}else{h.classList.add('pre');setTimeout(function(){h.classList.remove('pre')},9000)}})(document.documentElement)</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marchetti &amp; Asociados — ejemplo de página web para estudios jurídicos | Soporte Cyclops</title>
+<meta name="description" content="Ejemplo real de página web para estudios jurídicos, hecha por Soporte Cyclops. Marchetti &amp; Asociados es un estudio ficticio: la página muestra cómo quedaría la de tu estudio.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.soportecyclops.com.ar/demos/estudio-juridico/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Marchetti &amp; Asociados">
+<meta property="og:title" content="Marchetti &amp; Asociados | Abogados en Balvanera">
+<meta property="og:description" content="Derecho laboral, de familia, sucesiones y daños. Primera consulta de cuarenta minutos sin cargo.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://www.soportecyclops.com.ar/demos/estudio-juridico/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Portada de la web de Marchetti &amp; Asociados">
+<link rel="preload" as="font" type="font/woff2" href="fonts/libre-baskerville-700-normal.woff2" crossorigin>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#07130e">
+<link rel="stylesheet" href="/demos/demobar.css">
 <link rel="stylesheet" href="/demos/transicion.css">
+
+  <script type="module" crossorigin src="./assets/index-Ckuctasf.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cfge7vRW.css">
 </head>
 <body>
+<a href="#contenido" class="ir-al-grano">Saltar al contenido principal</a>
+<div class="progreso" aria-hidden="true"><i></i></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grano" aria-hidden="true"></div>
+<canvas id="estela" aria-hidden="true"></canvas>
+<div id="anillo" class="anillo" aria-hidden="true"></div>
 
-<a class="skip" href="#contenido">Ir al contenido</a>
-
-<header class="top">
-  <div class="wrap top__in">
-    <a class="brand" href="/" aria-label="Marchetti y Asociados, inicio">
-      <span class="brand__mark" aria-hidden="true">M<span>&amp;</span>A</span>
-      <span class="brand__txt">Marchetti<em>&amp; Asociados</em></span>
-    </a>
-    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
-      <span></span><span></span><span></span>
-    </button>
-    <nav class="nav" id="nav">
-      <a href="#areas">Áreas</a>
-      <a href="#estudio">El estudio</a>
-      <a href="#consulta">Primera consulta</a>
-      <a class="nav__cta" href="#contacto">Pedir turno</a>
-    </nav>
-  </div>
+<header class="barra" id="barra">
+  <a href="#inicio" class="sello" aria-label="Inicio — Marchetti &amp; Asociados">
+    <b>Marchetti &amp; Asociados</b>
+    <i>Abogados</i>
+  </a>
+  
+  <button class="hamburguesa" id="hamburguesa" aria-label="Abrir menú" aria-expanded="false" aria-controls="rutas">
+    <span class="hamburguesa__rayas" aria-hidden="true"><i></i><i></i></span>
+  </button>
+  <nav class="rutas" id="rutas" aria-label="Secciones"><a href="#metodo">La consulta</a><a href="#armar">Orientá tu caso</a><a href="#areas">Áreas</a><a href="#equipo">Abogados</a><a href="#precios">Honorarios</a><a href="#turnero" class="turno">Pedir consulta</a></nav>
 </header>
 
 <main id="contenido">
 
-  <section class="hero">
-    <div class="wrap">
-      <p class="kicker">Tribunales, Ciudad de Buenos Aires</p>
-      <h1>Treinta años litigando.<br>Le decimos lo que pasa,<br>no lo que quiere oír.</h1>
-      <p class="hero__lead">Derecho laboral, de familia, sucesiones y daños. Si su caso no tiene recorrido, se lo decimos en la primera reunión y no le cobramos nada por escucharlo.</p>
-      <div class="hero__acts">
-        <a class="btn" href="#contacto">Pedir una primera consulta</a>
-        <a class="link" href="#areas">ver áreas de trabajo</a>
+  <section class="hero" id="inicio" aria-labelledby="h1">
+    <div class="hero__texto">
+      <p class="chapa">Balvanera · Desde 1994</p>
+      <h1 id="h1"><span class="l" style="--i:0"><span>Treinta años</span></span><span class="l l--roja" style="--i:1"><span>litigando.</span></span><span class="l" style="--i:2"><span>Le decimos lo</span></span><span class="l l--roja" style="--i:3"><span>que pasa.</span></span></h1>
+      <p class="hero__lede">Derecho laboral, de familia, sucesiones y daños. Si su caso no tiene recorrido, <b>se lo decimos en la primera reunión</b> y no le cobramos nada por escucharlo.</p>
+      <div class="hero__acciones">
+        <a href="#turnero" class="golpe">Pedir una primera consulta</a>
+        <a href="https://wa.me/5491120001994?text=Hola%2C%20quiero%20pedir%20una%20primera%20consulta" class="enlace">o escribinos por WhatsApp</a>
+      </div>
+      <p class="estado" id="estado"><i aria-hidden="true"></i><span>Lunes a viernes 9 a 18 con turno previo</span></p>
+      <p class="libre" id="libre" hidden></p>
+    </div>
+    <a href="#metodo" class="hero__baja" aria-label="Bajar"><span>Scroll</span><i aria-hidden="true"></i></a>
+  </section>
+
+  <div class="marquesina" aria-hidden="true">
+    <div class="marquesina__fila"><div class="marquesina__tira"><span>Laboral</span><i></i><span>Familia</span><i></i><span>Sucesiones</span><i></i><span>Daños y perjuicios</span><i></i><span>Primera consulta sin cargo</span><i></i><span>Honorarios por escrito</span><i></i><span>Secreto profesional</span><i></i><span>Laboral</span><i></i><span>Familia</span><i></i><span>Sucesiones</span><i></i><span>Daños y perjuicios</span><i></i><span>Primera consulta sin cargo</span><i></i><span>Honorarios por escrito</span><i></i><span>Secreto profesional</span><i></i><span>Laboral</span><i></i><span>Familia</span><i></i><span>Sucesiones</span><i></i><span>Daños y perjuicios</span><i></i><span>Primera consulta sin cargo</span><i></i><span>Honorarios por escrito</span><i></i><span>Secreto profesional</span><i></i><span>Laboral</span><i></i><span>Familia</span><i></i><span>Sucesiones</span><i></i><span>Daños y perjuicios</span><i></i><span>Primera consulta sin cargo</span><i></i><span>Honorarios por escrito</span><i></i><span>Secreto profesional</span><i></i></div></div>
+    <div class="marquesina__fila marquesina__fila--hueca"><div class="marquesina__tira"><span>Laboral</span><i></i><span>Familia</span><i></i><span>Sucesiones</span><i></i><span>Daños y perjuicios</span><i></i><span>Primera consulta sin cargo</span><i></i><span>Honorarios por escrito</span><i></i><span>Secreto profesional</span><i></i><span>Laboral</span><i></i><span>Familia</span><i></i><span>Sucesiones</span><i></i><span>Daños y perjuicios</span><i></i><span>Primera consulta sin cargo</span><i></i><span>Honorarios por escrito</span><i></i><span>Secreto profesional</span><i></i><span>Laboral</span><i></i><span>Familia</span><i></i><span>Sucesiones</span><i></i><span>Daños y perjuicios</span><i></i><span>Primera consulta sin cargo</span><i></i><span>Honorarios por escrito</span><i></i><span>Secreto profesional</span><i></i><span>Laboral</span><i></i><span>Familia</span><i></i><span>Sucesiones</span><i></i><span>Daños y perjuicios</span><i></i><span>Primera consulta sin cargo</span><i></i><span>Honorarios por escrito</span><i></i><span>Secreto profesional</span><i></i></div></div>
+  </div>
+
+  <section class="tiempos" id="metodo" aria-labelledby="h-hist">
+    <div class="tiempos__pin">
+      <div class="tiempos__col">
+        <p class="rotulo">La primera consulta en cuatro pasos</p>
+        <h2 id="h-hist">Cómo es la<br>primera consulta</h2>
+        <div class="tiempos__lista">
+          <article class="tiempo activo">
+            <b class="tiempo__n">01</b>
+            <h3>Pide turno</h3>
+            <p>Por teléfono, WhatsApp o el formulario. Le respondemos dentro de las 48 horas hábiles.</p>
+          </article>
+          <article class="tiempo">
+            <b class="tiempo__n">02</b>
+            <h3>Trae lo que tenga</h3>
+            <p>Recibos, telegramas, escrituras, mensajes. Cuanto más documentación, más concreta es la respuesta.</p>
+          </article>
+          <article class="tiempo">
+            <b class="tiempo__n">03</b>
+            <h3>Le decimos si hay caso</h3>
+            <p>Cuarenta minutos, sin cargo. Si no hay reclamo viable, se lo decimos ahí y se va sin deberle nada a nadie.</p>
+          </article>
+          <article class="tiempo">
+            <b class="tiempo__n">04</b>
+            <h3>Honorarios por escrito</h3>
+            <p>Si decide avanzar, firmamos el convenio antes de presentar nada.</p>
+          </article>
+        </div>
+        <p class="tiempos__cuenta" aria-hidden="true"><span id="tiempo-actual">01</span> / 04</p>
+        <a href="#armar" class="saltar">Saltar el recorrido</a>
+      </div>
+      <div class="tiempos__escena" aria-hidden="true">
+        <div class="objeto-css"></div>
+        <div class="hud">
+          <p class="hud__linea"><span id="hud-fase">Turno</span><span id="hud-min">48 hs</span></p>
+          <div class="hud__barra"><i class=on style="--w:25"></i><i style="--w:25"></i><i style="--w:25"></i><i style="--w:25"></i></div>
+          <p class="hud__pie"><span>Primera consulta</span><span>sin cargo</span></p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap band__in">
-      <div><strong>1994</strong><span>año de fundación</span></div>
-      <div><strong>4</strong><span>abogados en el estudio</span></div>
-      <div><strong>48 h</strong><span>para responder un turno</span></div>
+  <section class="oficio" id="oficio" aria-labelledby="h-oficio">
+    <div class="oficio__cab">
+      <p class="rotulo entra">El estudio</p>
+      <h2 id="h-oficio">Pocos abogados,<br>atención directa</h2>
+      <p class="tramo__entrada entra">No somos un estudio grande y no pretendemos serlo: el abogado que lo escucha en la primera reunión es el que lleva su caso.</p>
     </div>
+    
+    <ul class="oficio__cifras"><li class="oficio__cifra"><b>1994</b><span>año de fundación</span></li><li class="oficio__cifra"><b>4</b><span>abogados en el estudio</span></li><li class="oficio__cifra"><b>48 h</b><span>para responder un turno</span></li></ul>
   </section>
 
-  <section class="areas" id="areas">
-    <div class="wrap">
-      <h2>Áreas de trabajo</h2>
-      <p class="sec__lead">No tomamos todo. Estas son las materias en las que el estudio litiga habitualmente.</p>
-
-      <ol class="areas__list">
-        <li>
-          <h3>Derecho laboral</h3>
-          <p>Despidos, registración deficiente, accidentes y enfermedades de trabajo. Representamos al trabajador. Reclamos ante el SECLO y demanda si no hay acuerdo.</p>
-        </li>
-        <li>
-          <h3>Familia</h3>
-          <p>Divorcios, acuerdos de alimentos, régimen de comunicación y cuidado personal. Priorizamos el acuerdo: el juicio es el último camino, no el primero.</p>
-        </li>
-        <li>
-          <h3>Sucesiones</h3>
-          <p>Apertura, declaratoria de herederos, inscripción de inmuebles y partición. Trabajamos con escribanía propia para no dilatar las inscripciones.</p>
-        </li>
-        <li>
-          <h3>Daños y perjuicios</h3>
-          <p>Accidentes de tránsito, mala praxis y responsabilidad civil. Evaluamos la prueba disponible antes de prometer un resultado.</p>
-        </li>
-      </ol>
-    </div>
+  <section class="tramo armar" id="armar" aria-labelledby="h-armar">
+    <p class="rotulo entra">Antes de la reunión</p>
+    <h2 id="h-armar">Orientá tu caso</h2>
+    <p class="tramo__entrada entra">Elegí la materia, tildá la documentación que ya tenés y ves cómo se equilibra la balanza, qué falta reunir y con qué abogado conviene hablar.</p>
+    <div class="corte entra"><div class="corte__escena armar__escena"></div><div class="corte__panel">
+      <fieldset class="corte__grupo"><legend>Materia</legend><div class="chips"><label class="chip"><input type="radio" name="materia" value="laboral" checked><span>Laboral</span></label><label class="chip"><input type="radio" name="materia" value="familia"><span>Familia</span></label><label class="chip"><input type="radio" name="materia" value="sucesiones"><span>Sucesiones</span></label><label class="chip"><input type="radio" name="materia" value="danos"><span>Daños y perjuicios</span></label></div></fieldset>
+      <fieldset class="corte__grupo"><legend>Urgencia</legend><div class="chips"><label class="chip"><input type="radio" name="urg" value="ya"><span>Hay un plazo corriendo</span></label><label class="chip"><input type="radio" name="urg" value="normal" checked><span>Puedo esperar unos días</span></label></div></fieldset>
+      <fieldset class="corte__grupo"><legend>Lo que ya tengo</legend><div class="checks" id="docs-lista"></div></fieldset>
+      <ul class="corte__lectura" id="armar-lectura" aria-live="polite"></ul>
+      <button type="button" class="golpe" id="armar-reservar">Pedir turno con esta orientación <span aria-hidden="true">→</span></button>
+    </div></div>
   </section>
 
-  <section class="estudio" id="estudio">
-    <div class="wrap estudio__in">
-      <div class="estudio__txt">
-        <h2>El estudio</h2>
-        <p>Marchetti &amp; Asociados abrió en 1994 sobre la avenida Callao, a cuatro cuadras de Tribunales. Somos cuatro abogados y una administrativa. No somos un estudio grande y no pretendemos serlo: el abogado que lo escucha en la primera reunión es el que después firma los escritos.</p>
-        <p>Trabajamos con honorarios pactados por escrito antes de empezar. En laboral y daños, la modalidad habitual es pacto de cuota litis; en familia y sucesiones, honorarios por etapa. Lo que no hacemos nunca es empezar sin que usted sepa cuánto va a costar.</p>
+  <section class="tramo equipo" id="equipo" aria-labelledby="h-equipo">
+    <p class="rotulo entra">Abogados</p>
+    <h2 id="h-equipo">Elegí con quién hablar</h2>
+    <p class="tramo__entrada entra">Cada abogado lleva sus materias. Si ya sabe cuál es la suya, reserva directo; si no, le sugerimos uno según lo que oriente arriba.</p>
+    <ul class="equipo__lista">
+      <li class="barbero entra"><span class="avatar avatar--grande" style="--tono:#C9A35C" aria-hidden="true">MM</span><h3>Martín Marchetti</h3><p class="barbero__rol">Laboral y daños · Socio fundador</p><p>Despidos, accidentes de trabajo y responsabilidad civil. Evalúa la prueba antes de prometer un resultado.</p><a href="#turnero" class="golpe golpe--fantasma" data-barbero="martin">Reservar con Martín</a></li>
+      <li class="barbero entra"><span class="avatar avatar--grande" style="--tono:#8FB59A" aria-hidden="true">PI</span><h3>Paula Ibáñez</h3><p class="barbero__rol">Familia · Socia</p><p>Divorcios, alimentos y cuidado personal. Prioriza el acuerdo: el juicio es el último camino.</p><a href="#turnero" class="golpe golpe--fantasma" data-barbero="paula">Reservar con Paula</a></li>
+      <li class="barbero entra"><span class="avatar avatar--grande" style="--tono:#9AA9C4" aria-hidden="true">RS</span><h3>Ricardo Sosa</h3><p class="barbero__rol">Sucesiones</p><p>Declaratorias, inscripciones y particiones, con escribanía propia para no dilatar los trámites.</p><a href="#turnero" class="golpe golpe--fantasma" data-barbero="ricardo">Reservar con Ricardo</a></li>
+    </ul>
+  </section>
+
+  <section class="tramo" id="precios" aria-labelledby="h-precios">
+    <p class="rotulo entra">Honorarios</p>
+    <h2 id="h-precios">Cuánto cuesta,<br>antes de empezar</h2>
+    <p class="tramo__entrada entra">Los honorarios se pactan por escrito antes de presentar nada. Nunca se empieza sin que usted sepa cuánto va a pagar.</p>
+    <ul class="pizarra">
+      <li class="renglon entra" style="--d:0">
+        <div class="renglon__linea">
+          <h3>Primera consulta</h3>
+          <span class="renglon__puntos" aria-hidden="true"></span>
+          <span class="renglon__precio"><b>Gratis</b><small>40 minutos</small></span>
+        </div>
+        <p>Evaluamos si hay caso. Si no lo hay, se va sin deberle nada.</p>
+        <a class="renglon__reservar" href="#turnero" data-servicio="primera">Reservar este <span aria-hidden="true">→</span></a>
+      </li>
+      <li class="renglon entra" style="--d:1">
+        <div class="renglon__linea">
+          <h3>Laboral y daños</h3>
+          <span class="renglon__puntos" aria-hidden="true"></span>
+          <span class="renglon__precio"><b>Cuota litis</b><small>pacto por escrito</small></span>
+        </div>
+        <p>Honorarios como porcentaje del resultado, acordados antes de iniciar.</p>
+        <a class="renglon__reservar" href="#turnero" data-servicio="primera">Reservar este <span aria-hidden="true">→</span></a>
+      </li>
+      <li class="renglon entra" style="--d:2">
+        <div class="renglon__linea">
+          <h3>Familia y sucesiones</h3>
+          <span class="renglon__puntos" aria-hidden="true"></span>
+          <span class="renglon__precio"><b>Por etapa</b><small>pacto por escrito</small></span>
+        </div>
+        <p>Honorarios por etapa del proceso, informados desde la primera reunión.</p>
+        <a class="renglon__reservar" href="#turnero" data-servicio="primera">Reservar este <span aria-hidden="true">→</span></a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="tramo" id="areas" aria-labelledby="h-areas">
+    <p class="rotulo entra">Áreas de trabajo</p>
+    <h2 id="h-areas">En qué litigamos</h2>
+    <p class="tramo__entrada entra">No tomamos todo. Estas son las materias en las que el estudio litiga habitualmente.</p>
+    <ul class="cartera">
+      <li class="ficha entra"><h3>Derecho laboral</h3><p>Despidos, registración deficiente, accidentes y enfermedades de trabajo. Representamos al trabajador. Reclamos ante el SECLO y demanda si no hay acuerdo.</p></li>
+      <li class="ficha entra"><h3>Familia</h3><p>Divorcios, acuerdos de alimentos, régimen de comunicación y cuidado personal. Priorizamos el acuerdo: el juicio es el último camino, no el primero.</p></li>
+      <li class="ficha entra"><h3>Sucesiones</h3><p>Apertura, declaratoria de herederos, inscripción de inmuebles y partición. Trabajamos con escribanía propia para no dilatar las inscripciones.</p></li>
+      <li class="ficha entra"><h3>Daños y perjuicios</h3><p>Accidentes de tránsito, mala praxis y responsabilidad civil. Evaluamos la prueba disponible antes de prometer un resultado.</p></li>
+    </ul>
+  </section>
+  <section class="tramo turnero" id="turnero" aria-labelledby="h-turnero">
+    <p class="rotulo entra">Reservá</p>
+    <h2 id="h-turnero">Su primera consulta, en cinco pasos</h2>
+    <div class="turnero__app" id="turnero-app">
+      <div class="turnero__respaldo">
+        <p class="tramo__entrada">Pida turno por WhatsApp. Respondemos dentro de las 48 horas hábiles.</p>
+        <a href="https://wa.me/5491120001994?text=Hola%2C%20quiero%20pedir%20una%20primera%20consulta" class="golpe">Escribinos por WhatsApp</a>
       </div>
-      <aside class="ficha">
-        <h3>Datos del estudio</h3>
-        <dl>
-          <dt>Dirección</dt><dd>Av. Callao, Balvanera<br>Ciudad de Buenos Aires</dd>
-          <dt>Atención</dt><dd>Lunes a viernes, 9 a 18 h<br>Con turno previo</dd>
-          <dt>Teléfono</dt><dd>11 2000-1994</dd>
-          <dt>Correo</dt><dd>turnos@marchetti.example</dd>
-        </dl>
-      </aside>
     </div>
   </section>
 
-  <section class="consulta" id="consulta">
-    <div class="wrap">
-      <h2>Cómo es la primera consulta</h2>
-      <div class="pasos">
-        <div class="paso"><span class="paso__n">1</span><h3>Pide turno</h3><p>Por teléfono, WhatsApp o el formulario. Le respondemos dentro de las 48 horas hábiles.</p></div>
-        <div class="paso"><span class="paso__n">2</span><h3>Trae lo que tenga</h3><p>Recibos, telegramas, escrituras, mensajes. Cuanto más documentación, más concreta es la respuesta.</p></div>
-        <div class="paso"><span class="paso__n">3</span><h3>Le decimos si hay caso</h3><p>Cuarenta minutos, sin cargo. Si no hay reclamo viable, se lo decimos ahí y se va sin deberle nada a nadie.</p></div>
-        <div class="paso"><span class="paso__n">4</span><h3>Honorarios por escrito</h3><p>Si decide avanzar, firmamos el convenio antes de presentar nada.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="contacto" id="contacto">
-    <div class="wrap contacto__in">
-      <div>
-        <h2>Pedir una primera consulta</h2>
-        <p>Contenos en dos líneas de qué se trata. Si es urgente, llamá: el teléfono lo atiende una persona en horario de oficina.</p>
-        <p class="contacto__dir"><strong>Av. Callao, Balvanera</strong><br>Ciudad de Buenos Aires<br>Lunes a viernes de 9 a 18 h</p>
-        <a class="btn btn--line" href="https://wa.me/5491120001994?text=Hola%2C%20quisiera%20pedir%20una%20primera%20consulta" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-      </div>
-      <form class="form" id="form" novalidate>
-        <div class="campo">
-          <label for="nom">Nombre y apellido</label>
-          <input id="nom" name="nom" type="text" autocomplete="name" required>
-          <p class="err" id="err-nom" hidden>Necesitamos un nombre para agendar el turno.</p>
-        </div>
-        <div class="campo">
-          <label for="tel">Teléfono</label>
-          <input id="tel" name="tel" type="tel" autocomplete="tel" required>
-          <p class="err" id="err-tel" hidden>Dejanos un teléfono donde ubicarte.</p>
-        </div>
-        <div class="campo">
-          <label for="materia">Materia</label>
-          <select id="materia" name="materia" required>
-            <option value="">Elegí una opción</option>
-            <option>Laboral</option>
-            <option>Familia</option>
-            <option>Sucesiones</option>
-            <option>Daños y perjuicios</option>
-            <option>Otra / no sé</option>
-          </select>
-          <p class="err" id="err-materia" hidden>Elegí la materia, aunque no estés seguro.</p>
-        </div>
-        <div class="campo">
-          <label for="det">De qué se trata</label>
-          <textarea id="det" name="det" rows="4" required></textarea>
-          <p class="err" id="err-det" hidden>Contanos aunque sea en una línea de qué se trata.</p>
-        </div>
-        <button class="btn" type="submit" id="enviar">Pedir turno</button>
-        <p class="form__ok" id="ok" role="status" hidden>Listo. Te respondemos dentro de las 48 horas hábiles.</p>
-        <p class="form__nota">Lo que nos cuente queda amparado por el secreto profesional.</p>
-      </form>
-    </div>
+  <section class="tramo" id="dudas" aria-labelledby="h-dudas">
+    <p class="rotulo entra">Antes de venir</p>
+    <h2 id="h-dudas">Dudas frecuentes</h2>
+    <details class="pregunta entra">
+      <summary>¿La primera consulta tiene costo?</summary>
+      <p>No. Son cuarenta minutos sin cargo. Si no hay reclamo viable, se lo decimos ahí y se va sin deberle nada.</p>
+    </details>
+    <details class="pregunta entra">
+      <summary>¿Qué documentación llevo?</summary>
+      <p>Recibos, telegramas, escrituras, mensajes: lo que tenga. Orientá tu caso arriba y te mostramos qué suele hacer falta según la materia.</p>
+    </details>
+    <details class="pregunta entra">
+      <summary>¿Cómo cobran?</summary>
+      <p>Con honorarios pactados por escrito antes de empezar: cuota litis en laboral y daños, por etapa en familia y sucesiones.</p>
+    </details>
+    <details class="pregunta entra">
+      <summary>¿Lo que cuento queda en reserva?</summary>
+      <p>Sí. Todo lo que nos cuente queda amparado por el secreto profesional, aunque finalmente no avance con el estudio.</p>
+    </details>
   </section>
 
 </main>
 
-<footer class="pie">
-  <div class="wrap pie__in">
-    <p class="pie__brand">Marchetti &amp; Asociados</p>
-    <p class="pie__leg">Abogados · Colegio Público de la Abogacía de la Capital Federal</p>
-    <p class="pie__leg">Av. Callao, Balvanera, CABA · 11 2000-1994 · turnos@marchetti.example</p>
+<footer class="cierre" id="donde">
+  <div class="cierre__caja">
+    <h2>Av. Callao, Balvanera</h2>
+    <div class="cierre__datos">
+      <div><h3>Horarios</h3><p>Lunes a viernes, 9 a 18</p><p>Con turno previo</p><p>Sábados y domingos, cerrado</p></div>
+      <div><h3>Contacto</h3><p><a href="https://wa.me/5491120001994">WhatsApp 11 2000-1994</a></p><p>Av. Callao, Balvanera, CABA</p><p>turnos@marchetti.example</p></div>
+      <div><h3>Legal</h3><p><a href="https://autogestion.produccion.gob.ar/consumidores" rel="noopener">Defensa del Consumidor</a></p><p><a href="https://www.argentina.gob.ar/aaip/datospersonales" rel="noopener">Protección de datos</a></p></div>
+    </div>
+    <div class="mapa" id="mapa">
+      <iframe title="Mapa: Av. Callao 500, Balvanera, Buenos Aires, Argentina" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+        src="https://www.google.com/maps?q=Av.+Callao+500,+Balvanera,+Buenos+Aires,+Argentina&amp;z=16&amp;hl=es&amp;output=embed"></iframe>
+      <a class="golpe golpe--fantasma" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.+Callao+500,+Balvanera,+Buenos+Aires,+Argentina" target="_blank" rel="noopener">Cómo llegar <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="cierre__legal">
+      <p>© 2026 Marchetti &amp; Asociados. Todos los derechos reservados.</p>
+      <p>Demostración: Marchetti &amp; Asociados es un estudio ficticio. Colegio Público de la Abogacía de la Capital Federal.</p>
+    </div>
   </div>
 </footer>
 
-<script src="main.js" defer></script>
 
-<!-- ===== Barra de demostración — Soporte Cyclops ===== -->
 <div class="sc-demobar" role="complementary" aria-label="Aviso de demostración">
   <p class="sc-demobar__txt">
     <strong>Ejemplo de demostración.</strong>
     <span>Marchetti &amp; Asociados es un negocio ficticio. Esta página la hicimos para mostrar cómo quedaría la tuya.</span>
   </p>
   <div class="sc-demobar__acts">
-    <a class="sc-demobar__cta" href="https://wa.me/5491151758025?text=Hola%2C%20vi%20el%20ejemplo%20de%20estudio-juridico%20y%20quiero%20una%20web%20para%20mi%20negocio" target="_blank" rel="noopener">Quiero una así</a>
+    <a class="sc-demobar__cta" href="https://wa.me/5491151758025?text=Hola%2C%20vi%20el%20ejemplo%20de%20estudio%20juridico%20y%20quiero%20una%20web%20para%20mi%20negocio" target="_blank" rel="noopener">Quiero una así</a>
     <a class="sc-demobar__back" href="/demos/">Ver los otros ejemplos</a>
   </div>
 </div>
