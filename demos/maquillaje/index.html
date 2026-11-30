@@ -1,252 +1,241 @@
 <!DOCTYPE html>
 <html lang="es-AR" class="es-demo">
 <head>
-<script>document.documentElement.classList.add('js');</script>
+<script>(function(h){h.classList.add('js');var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(r){h.classList.add('reduced')}else{h.classList.add('pre');setTimeout(function(){h.classList.remove('pre')},9000)}})(document.documentElement)</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, follow">
 <title>Sofía Rinaldi — ejemplo de página web para maquilladoras | Soporte Cyclops</title>
-<meta name="description" content="Ejemplo real de página web para maquilladoras, hecha por Soporte Cyclops. Sofía Rinaldi es un negocio ficticio: la página muestra cómo quedaría la de tu negocio.">
+<meta name="description" content="Ejemplo real de página web para maquilladoras y peinadoras, hecha por Soporte Cyclops. Sofía Rinaldi es un negocio ficticio: la página muestra cómo quedaría la tuya.">
+<meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://www.soportecyclops.com.ar/demos/maquillaje/">
-
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sofía Rinaldi | Make Up &amp; Hair">
-<meta property="og:description" content="Diseño de imagen para novias y eventos sociales en CABA.">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Sofía Rinaldi">
+<meta property="og:title" content="Sofía Rinaldi | Make Up &amp; Hair para novias en Buenos Aires">
+<meta property="og:description" content="Maquillaje y peinado de novia con prueba previa y cronograma por escrito, en Recoleta.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://www.soportecyclops.com.ar/demos/maquillaje/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Portada de la web de Sofía Rinaldi">
-
 <link rel="preload" as="font" type="font/woff2" href="fonts/bodoni-400.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/jost-400.woff2" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#F7F4EF">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#140a10">
 <link rel="stylesheet" href="/demos/demobar.css">
 <link rel="stylesheet" href="/demos/transicion.css">
 
+  <script type="module" crossorigin src="./assets/index-HotZ9XY8.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CFijDjrL.css">
 </head>
 <body>
 <a href="#contenido" class="ir-al-grano">Saltar al contenido principal</a>
+<div class="progreso" aria-hidden="true"><i></i></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grano" aria-hidden="true"></div>
+<canvas id="estela" aria-hidden="true"></canvas>
+<div id="anillo" class="anillo" aria-hidden="true"></div>
 
-<a href="#contenido" class="saltar">Saltar al contenido principal</a>
-
-<header class="cabezal" id="cabezal">
-  <div class="reja cabezal__reja">
-    <a href="/" class="marca" aria-label="Inicio — Sofía Rinaldi">
-      <b>Sofía Rinaldi</b>
-      <span>Make Up &amp; Hair</span>
-    </a>
-    <a class="cta-movil" href="https://wa.me/5491133221100?text=Hola%20Sof%C3%ADa%2C%20quiero%20consultar%20una%20fecha">Consultar</a>
-    <button class="menu-boton" id="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="indice">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
-    </button>
-    <nav class="indice" id="indice" aria-label="Secciones">
-      <a href="#servicios">Servicios</a>
-      <a href="#metodo">El método</a>
-      <a href="#portfolio">Novias reales</a>
-      <a href="#estudio">El estudio</a>
-      <a href="#consultas">Consultas</a>
-      <a href="https://wa.me/5491133221100?text=Hola%20Sof%C3%ADa%2C%20quiero%20consultar%20una%20fecha" class="indice__cta">Consultar fecha</a>
-    </nav>
-  </div>
+<header class="barra" id="barra">
+  <a href="#inicio" class="sello" aria-label="Inicio — Sofía Rinaldi">
+    <b>Sofía Rinaldi</b>
+    <i>Make Up &amp; Hair</i>
+  </a>
+  
+  <button class="hamburguesa" id="hamburguesa" aria-label="Abrir menú" aria-expanded="false" aria-controls="rutas">
+    <span class="hamburguesa__rayas" aria-hidden="true"><i></i><i></i></span>
+  </button>
+  <nav class="rutas" id="rutas" aria-label="Secciones"><a href="#metodo">El método</a><a href="#armar">Armá tu look</a><a href="#precios">Servicios</a><a href="#oficio">Novias reales</a><a href="#estudio">El estudio</a><a href="#turnero" class="turno">Consultar fecha</a></nav>
 </header>
 
 <main id="contenido">
 
-  <!-- ============ PORTADA ============ -->
-  <section class="portada">
-    <div class="reja">
-      <p class="portada__linea">
-        <span>Bridal styling</span>
-        <span>Buenos Aires</span>
-        <span>Temporada 2026 / 2027</span>
-      </p>
-      <h1 class="portada__titular">Tu casamiento,<br>sin estrés.<br><em>Vas a verte increíble.</em></h1>
-      <p class="portada__bajada">Logramos una piel luminosa, natural y un peinado estructurado para resistir toda la noche. Trabajo con tiempos precisos para que tus horas previas sean de pura relajación y disfrute.</p>
-      <div class="portada__acciones">
-        <a href="https://wa.me/5491133221100?text=Hola%20Sof%C3%ADa%2C%20quiero%20reservar%20una%20entrevista" class="boton">Reservar entrevista</a>
-        <p class="portada__nota">Agendando temporada 2026 / 2027</p>
+  <section class="hero" id="inicio" aria-labelledby="h1">
+    <div class="hero__texto">
+      <p class="chapa">Bridal styling · Buenos Aires · Temporada 2026 / 2027</p>
+      <h1 id="h1"><span class="l" style="--i:0"><span>Tu casamiento,</span></span><span class="l l--roja" style="--i:1"><span>sin estrés.</span></span><span class="l" style="--i:2"><span>Vas a verte</span></span><span class="l l--roja" style="--i:3"><span>increíble.</span></span></h1>
+      <p class="hero__lede">Piel luminosa, natural y un peinado estructurado para resistir toda la noche. <b>Trabajo con tiempos precisos</b> para que tus horas previas sean de pura relajación.</p>
+      <div class="hero__acciones">
+        <a href="#turnero" class="golpe">Reservar entrevista</a>
+        <a href="https://wa.me/5491133221100?text=Hola%20Sof%C3%ADa%2C%20quiero%20consultar%20por%20mi%20fecha" class="enlace">o escribinos por WhatsApp</a>
+      </div>
+      <p class="estado" id="estado"><i aria-hidden="true"></i><span>Martes a sábado 10 a 19</span></p>
+      <p class="libre" id="libre" hidden></p>
+    </div>
+    <a href="#metodo" class="hero__baja" aria-label="Bajar"><span>Scroll</span><i aria-hidden="true"></i></a>
+  </section>
+
+  <div class="marquesina" aria-hidden="true">
+    <div class="marquesina__fila"><div class="marquesina__tira"><span>Prueba de diseño un mes antes</span><i></i><span>Cronograma por escrito</span><i></i><span>Maletín premium</span><i></i><span>Pestañas individuales</span><i></i><span>Peinado de alta fijación</span><i></i><span>Traslado a estancias</span><i></i><span>Prueba de diseño un mes antes</span><i></i><span>Cronograma por escrito</span><i></i><span>Maletín premium</span><i></i><span>Pestañas individuales</span><i></i><span>Peinado de alta fijación</span><i></i><span>Traslado a estancias</span><i></i><span>Prueba de diseño un mes antes</span><i></i><span>Cronograma por escrito</span><i></i><span>Maletín premium</span><i></i><span>Pestañas individuales</span><i></i><span>Peinado de alta fijación</span><i></i><span>Traslado a estancias</span><i></i><span>Prueba de diseño un mes antes</span><i></i><span>Cronograma por escrito</span><i></i><span>Maletín premium</span><i></i><span>Pestañas individuales</span><i></i><span>Peinado de alta fijación</span><i></i><span>Traslado a estancias</span><i></i></div></div>
+    <div class="marquesina__fila marquesina__fila--hueca"><div class="marquesina__tira"><span>Prueba de diseño un mes antes</span><i></i><span>Cronograma por escrito</span><i></i><span>Maletín premium</span><i></i><span>Pestañas individuales</span><i></i><span>Peinado de alta fijación</span><i></i><span>Traslado a estancias</span><i></i><span>Prueba de diseño un mes antes</span><i></i><span>Cronograma por escrito</span><i></i><span>Maletín premium</span><i></i><span>Pestañas individuales</span><i></i><span>Peinado de alta fijación</span><i></i><span>Traslado a estancias</span><i></i><span>Prueba de diseño un mes antes</span><i></i><span>Cronograma por escrito</span><i></i><span>Maletín premium</span><i></i><span>Pestañas individuales</span><i></i><span>Peinado de alta fijación</span><i></i><span>Traslado a estancias</span><i></i><span>Prueba de diseño un mes antes</span><i></i><span>Cronograma por escrito</span><i></i><span>Maletín premium</span><i></i><span>Pestañas individuales</span><i></i><span>Peinado de alta fijación</span><i></i><span>Traslado a estancias</span><i></i></div></div>
+  </div>
+
+  <section class="tiempos" id="metodo" aria-labelledby="h-hist">
+    <div class="tiempos__pin">
+      <div class="tiempos__col">
+        <p class="rotulo">El método</p>
+        <h2 id="h-hist">El lujo está<br>en los detalles</h2>
+        <div class="tiempos__lista">
+          <article class="tiempo activo">
+            <b class="tiempo__n">01</b>
+            <h3>La prueba, un mes antes</h3>
+            <p>No es un trámite: es donde acordamos exactamente qué va a pasar el día del evento, con los productos exactos anotados.</p>
+          </article>
+          <article class="tiempo">
+            <b class="tiempo__n">02</b>
+            <h3>Cronograma blindado</h3>
+            <p>Te entrego un timing por escrito que garantiza a qué hora estás lista para tu fotógrafo.</p>
+          </article>
+          <article class="tiempo">
+            <b class="tiempo__n">03</b>
+            <h3>Maletín premium</h3>
+            <p>Se arma la noche anterior y se fotografía. Dior, MAC y Charlotte Tilbury, probados para fotografía HD y para lágrimas.</p>
+          </article>
+          <article class="tiempo">
+            <b class="tiempo__n">04</b>
+            <h3>Retoque final</h3>
+            <p>Los últimos quince minutos antes de salir. El retoque se hace con la novia ya vestida, nunca antes.</p>
+          </article>
+        </div>
+        <p class="tiempos__cuenta" aria-hidden="true"><span id="tiempo-actual">01</span> / 04</p>
+        <a href="#armar" class="saltar">Saltar el recorrido</a>
+      </div>
+      <div class="tiempos__escena" aria-hidden="true">
+        <div class="objeto-css"></div>
+        <div class="hud">
+          <p class="hud__linea"><span id="hud-fase">Prueba</span><span id="hud-min">1 mes antes</span></p>
+          <div class="hud__barra"><i class=on style="--w:25"></i><i style="--w:25"></i><i style="--w:25"></i><i style="--w:25"></i></div>
+          <p class="hud__pie"><span>Sin</span><span>sorpresas</span></p>
+        </div>
       </div>
     </div>
-    <div class="reja apertura">
-      <figure class="apertura__foto asoma">
-        <img src="img/01-novia-feliz-recibiendo-retoques-finales.jpg" width="1170" height="780" alt="Novia sonriendo mientras recibe los retoques finales de maquillaje" fetchpriority="high" decoding="async">
-        <figcaption class="epigrafe">Los últimos quince minutos antes de salir. El retoque final se hace con la novia ya vestida, nunca antes.</figcaption>
+  </section>
+
+  <section class="oficio" id="oficio" aria-labelledby="h-oficio">
+    <div class="oficio__cab">
+      <p class="rotulo entra">Novias reales</p>
+      <h2 id="h-oficio">El trabajo,<br>de cerca</h2>
+      <p class="tramo__entrada entra">Inspirate con algunos de los estilos que creamos para eventos recientes. Tu cara sigue siendo tu cara: el maquillaje acompaña, no reemplaza.</p>
+    </div>
+    <div class="oficio__grilla">
+      <figure class="oficio__foto oficio__foto--a">
+        <img src="img/03-novia-luciendo-un-peinado-recogido.jpg" width="1170" height="780" alt="Novia con peinado recogido bajo con textura" loading="lazy" decoding="async">
+        <figcaption>Recogido bajo con textura: aguanta el baile porque se arma sobre pelo preparado.</figcaption>
       </figure>
-      <p class="apertura__pie">Portfolio 2026</p>
-    </div>
+      <figure class="oficio__foto oficio__foto--b">
+        <img src="img/01-novia-feliz-recibiendo-retoques-finales.jpg" width="1170" height="780" alt="Novia recibiendo los retoques finales" loading="lazy" decoding="async">
+        <figcaption>Retoque final con la novia ya vestida</figcaption>
+      </figure></div>
+    <ul class="oficio__cifras"><li class="oficio__cifra"><b>6 a 8</b><span>meses de anticipación</span></li><li class="oficio__cifra"><b>30%</b><span>de seña congela tu fecha</span></li><li class="oficio__cifra"><b>90%</b><span>se preparan en locación</span></li></ul>
   </section>
 
-  <hr class="filete">
-
-  <!-- ============ SUMARIO ============ -->
-  <section class="sumario" id="servicios">
-    <div class="reja">
-      <p class="rotulo">Servicios de autor</p>
-      <h2 class="titulo-seccion">Tres formas de trabajar juntas</h2>
-      <p class="entradilla">Diseño de imagen personalizado para novias e invitadas exigentes.</p>
-
-      <ol class="sumario__lista">
-        <li class="pieza asoma">
-          <span class="pieza__num" aria-hidden="true">01</span>
-          <h3 class="pieza__nombre">Pack Novia Integral</h3>
-          <p class="pieza__texto">Prueba de diseño un mes antes en mi estudio. El día del evento: preparación de piel con alta cosmética, maquillaje waterproof, pestañas individuales y peinado de alta fijación.</p>
-        </li>
-        <li class="pieza asoma">
-          <span class="pieza__num" aria-hidden="true">02</span>
-          <h3 class="pieza__nombre">Civil &amp; Eventos Sociales</h3>
-          <p class="pieza__texto">Looks pulidos, modernos y fotogénicos. Ideal para casamientos por civil, madrinas, egresos o invitadas que buscan destacar con una estética elegante y duradera.</p>
-        </li>
-        <li class="pieza asoma">
-          <span class="pieza__num" aria-hidden="true">03</span>
-          <h3 class="pieza__nombre">Madrinas y Acompañantes</h3>
-          <p class="pieza__texto">Armamos un cronograma exacto para preparar a tu mamá, hermanas o amigas en el mismo lugar de tu <i>get ready</i>, optimizando los tiempos para las fotos previas.</p>
-        </li>
-      </ol>
-    </div>
+  <section class="tramo armar" id="armar" aria-labelledby="h-armar">
+    <p class="rotulo entra">Antes de escribirme</p>
+    <h2 id="h-armar">Armá tu look</h2>
+    <p class="tramo__entrada entra">Elegí el evento, el acabado de piel y el color de labios. Te muestro cómo se ve, cuánta anticipación necesito y qué reservar para arrancar.</p>
+    <div class="corte entra"><div class="corte__escena armar__escena"></div><div class="corte__panel">
+  <fieldset class="corte__grupo"><legend>¿Para qué evento?</legend><div class="chips"><label class="chip"><input type="radio" name="ev" value="novia" checked><span>Mi casamiento</span></label><label class="chip"><input type="radio" name="ev" value="civil"><span>Civil o evento</span></label><label class="chip"><input type="radio" name="ev" value="madrina"><span>Madrinas</span></label></div></fieldset>
+  <fieldset class="corte__grupo"><legend>Acabado de piel</legend><div class="chips"><label class="chip"><input type="radio" name="piel" value="luminosa" checked><span>Luminosa</span></label><label class="chip"><input type="radio" name="piel" value="natural"><span>Natural</span></label><label class="chip"><input type="radio" name="piel" value="mate"><span>Mate</span></label></div></fieldset>
+  <fieldset class="corte__grupo"><legend>Labios</legend><div class="chips"><label class="chip"><input type="radio" name="lab" value="nude" checked><span>Nude rosado</span></label><label class="chip"><input type="radio" name="lab" value="rosa"><span>Rosa</span></label><label class="chip"><input type="radio" name="lab" value="vino"><span>Vino</span></label><label class="chip"><input type="radio" name="lab" value="rojo"><span>Rojo</span></label></div></fieldset>
+  <ul class="corte__lectura" id="armar-lectura" aria-live="polite"></ul>
+  <button type="button" class="golpe" id="armar-reservar">Agendar con este look <span aria-hidden="true">→</span></button>
+ </div></div>
   </section>
 
-  <!-- ============ NOTA DE TAPA ============ -->
-  <section class="nota" id="metodo">
-    <div class="reja">
-      <p class="rotulo">Nota de tapa · El método</p>
-      <h2 class="nota__titulo">El lujo está en los detalles y en la puntualidad</h2>
-
-      <div class="nota__cuerpo asoma">
-        <p>El día de tu boda no podés estar mirando el reloj ni preocupándote por si la base se transfiere. Lo que hago no es solo realzar tu belleza natural: es sacarte ese peso de encima y devolverte las horas previas para que las vivas con la gente que querés.</p>
-        <p>Por eso todo lo que ves acá abajo está decidido de antemano, por escrito y sin sorpresas. La prueba no es un trámite: es donde acordamos exactamente qué va a pasar el día del evento.</p>
-        <ul class="detalles">
-        <li class="asoma"><b>Maletín premium</b><span>Marcas probadas para fotografía HD y para lágrimas: Dior, MAC, Charlotte Tilbury.</span></li>
-        <li class="asoma"><b>Cronograma blindado</b><span>Te entrego un <i>timing</i> por escrito garantizando a qué hora estás lista para tu fotógrafo.</span></li>
-        <li class="asoma"><b>Fidelidad a tu estilo</b><span>Tu cara sigue siendo tu cara. El maquillaje acompaña, no reemplaza.</span></li>
-        </ul>
-      </div>
-
-      <aside class="margen asoma">
-        <figure class="margen__foto">
-          <img src="img/02-detalle-de-brochas-y-paletas.jpg" width="626" height="1114" alt="Brochas de maquillaje y paletas de sombras ordenadas sobre una mesa de trabajo" loading="lazy" decoding="async">
-          <figcaption class="epigrafe">El maletín se arma la noche anterior y se fotografía. Si algo falta, se nota ahí y no en el salón.</figcaption>
-        </figure>
-        <blockquote class="cita">
-          <p>“No te disfrazo. Si no solés maquillarte, creamos un look luminoso, sutil y cien por ciento vos.”</p>
-          <cite>Sofía Rinaldi</cite>
-        </blockquote>
-      </aside>
-    </div>
+  <section class="tramo" id="precios" aria-labelledby="h-precios">
+    <p class="rotulo entra">Servicios de autor</p>
+    <h2 id="h-precios">Tres formas de<br>trabajar juntas</h2>
+    <p class="tramo__entrada entra">Diseño de imagen personalizado para novias e invitadas exigentes.</p>
+    <ul class="pizarra">
+      <li class="renglon entra" style="--d:0">
+        <div class="renglon__linea">
+          <h3>Pack Novia Integral</h3>
+          <span class="renglon__puntos" aria-hidden="true"></span>
+          <span class="renglon__precio"><b>Prueba + día</b><small>prueba un mes antes</small></span>
+        </div>
+        <p>Preparación de piel con alta cosmética, maquillaje waterproof, pestañas individuales y peinado de alta fijación.</p>
+        <a class="renglon__reservar" href="#turnero" data-servicio="prueba">Reservar este <span aria-hidden="true">→</span></a>
+      </li>
+      <li class="renglon entra" style="--d:1">
+        <div class="renglon__linea">
+          <h3>Civil y eventos sociales</h3>
+          <span class="renglon__puntos" aria-hidden="true"></span>
+          <span class="renglon__precio"><b>Look del día</b><small>pulido y fotogénico</small></span>
+        </div>
+        <p>Ideal para civil, madrinas, egresos o invitadas que buscan una estética elegante y duradera.</p>
+        <a class="renglon__reservar" href="#turnero" data-servicio="entrevista">Reservar este <span aria-hidden="true">→</span></a>
+      </li>
+      <li class="renglon entra" style="--d:2">
+        <div class="renglon__linea">
+          <h3>Madrinas y acompañantes</h3>
+          <span class="renglon__puntos" aria-hidden="true"></span>
+          <span class="renglon__precio"><b>Cronograma</b><small>mismo get ready</small></span>
+        </div>
+        <p>Preparamos a tu mamá, hermanas o amigas en el mismo lugar, optimizando los tiempos para las fotos previas.</p>
+        <a class="renglon__reservar" href="#turnero" data-servicio="madrinas">Reservar este <span aria-hidden="true">→</span></a>
+      </li>
+    </ul>
   </section>
 
-  <!-- ============ PLIEGO DE FOTOS ============ -->
-  <section class="pliego" id="portfolio">
-    <div class="reja">
-      <p class="rotulo">Novias reales</p>
-      <h2 class="titulo-seccion">El trabajo, de cerca</h2>
-      <p class="entradilla">Inspirate con algunos de los estilos que creamos para eventos recientes.</p>
-    </div>
-    <div class="reja">
-      <div class="pliego__fotos">
-        <figure class="asoma">
-          <img src="img/03-novia-luciendo-un-peinado-recogido.jpg" width="1170" height="780" alt="Novia de perfil luciendo un peinado recogido con mechones sueltos" loading="lazy" decoding="async">
-          <figcaption class="epigrafe">Recogido bajo con textura. Aguanta el baile porque se arma sobre pelo preparado, no sobre pelo recién lavado.</figcaption>
-        </figure>
-        <figure class="asoma">
-          <img src="img/04-piel-luminosa-y-maquillaje-natural.jpg" width="688" height="1031" alt="Primer plano de una piel luminosa con maquillaje natural" loading="lazy" decoding="async">
-          <figcaption class="epigrafe">Piel luminosa sin brillo graso: la diferencia la hace la preparación, no el producto.</figcaption>
-        </figure>
+  <section class="tramo" id="estudio" aria-labelledby="h-est">
+    <p class="rotulo entra">El estudio</p>
+    <h2 id="h-est">Recoleta, con cita previa</h2>
+    <p class="tramo__entrada entra">Las pruebas de novia se hacen en mi estudio privado, un espacio pensado para tu confort y para que no haya apuro.</p>
+    <ul class="cartera">
+      <li class="ficha entra"><h3>Dirección</h3><p>Av. Callao 1500 (y Las Heras), Recoleta, CABA.</p></li>
+      <li class="ficha entra"><h3>Cómo llegar</h3><p>Subte D (Callao) o H (Las Heras). Colectivos 17, 124, 10, 59, 101 y 37. Parking privado en Av. Callao 1550: la prueba incluye dos horas sin cargo.</p></li>
+      <li class="ficha entra"><h3>En locación</h3><p>El 90% de mis novias se preparan en hoteles o estancias de Pilar, Cardales y alrededores. El viático se calcula según distancia y peajes.</p></li>
+    </ul>
+  </section>
+  <section class="tramo turnero" id="turnero" aria-labelledby="h-turnero">
+    <p class="rotulo entra">Consultá tu fecha</p>
+    <h2 id="h-turnero">Tu entrevista, en cuatro pasos</h2>
+    <div class="turnero__app" id="turnero-app">
+      <div class="turnero__respaldo">
+        <p class="tramo__entrada">Escribime por WhatsApp y te contesto yo.</p>
+        <a href="https://wa.me/5491133221100?text=Hola%20Sof%C3%ADa%2C%20quiero%20consultar%20por%20mi%20fecha" class="golpe">Escribinos por WhatsApp</a>
       </div>
     </div>
   </section>
 
-  <!-- ============ COLOFÓN: EL ESTUDIO ============ -->
-  <section class="colofon" id="estudio">
-    <div class="reja">
-      <p class="rotulo">El estudio</p>
-      <h2 class="colofon__titulo">Recoleta, con cita previa</h2>
-      <p class="colofon__texto">Las pruebas de novia se hacen en mi estudio privado, un espacio pensado para tu confort y para que no haya apuro.</p>
-      <div class="ficha">
-        <div>
-          <h3>Dirección</h3>
-          <p>Av. Callao 1500 (y Las Heras)</p>
-          <p>Recoleta, CABA</p>
-        </div>
-        <div>
-          <h3>Cómo llegar</h3>
-          <p>Subte D (Callao) o H (Las Heras)</p>
-          <p>Colectivos 17, 124, 10, 59, 101, 37</p>
-        </div>
-        <div>
-          <h3>Estacionamiento</h3>
-          <p>Parking privado en Av. Callao 1550</p>
-          <p>Tu prueba incluye dos horas sin cargo</p>
-        </div>
-        <div>
-          <h3>Contacto</h3>
-          <p><a href="https://wa.me/5491133221100">WhatsApp 11 3322-1100</a></p>
-          <p><a href="https://instagram.com/" rel="noopener">@SofiaRinaldi_MUA</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CONSULTAS ============ -->
-  <section class="consultas" id="consultas">
-    <div class="reja">
-      <p class="rotulo">Consultas frecuentes</p>
-      <h2 class="titulo-seccion">Lo que más me preguntan</h2>
-      <p class="entradilla">Si tu duda no está acá, escribime por WhatsApp y te contesto yo.</p>
-      <div class="consultas__lista">
-        <details class="consulta">
-          <summary>¿Con cuánta anticipación debo reservar mi fecha?</summary>
-          <p>Te sugiero reservar entre 6 y 8 meses antes, especialmente si te casás en temporada alta (septiembre a diciembre, o marzo y abril). Para reservar congelamos la fecha con una seña del 30% y firmamos un acuerdo de servicio.</p>
-        </details>
-        <details class="consulta">
-          <summary>¿Te trasladás a estancias o salones lejos de CABA?</summary>
-          <p>Sí. El 90% de mis novias se preparan en locación: me traslado a hoteles o directamente a estancias en Pilar, Cardales y alrededores. El viático se calcula según la distancia y los peajes desde el estudio en Recoleta.</p>
-        </details>
-        <details class="consulta">
-          <summary>¿Qué pasa si no me gusta el resultado de la prueba?</summary>
-          <p>Para eso existe la prueba. Ajustamos en el momento todas las veces que haga falta y recién cerramos cuando estás conforme. Lo que acordamos queda anotado con los productos exactos que usé, así el día del evento se replica igual.</p>
-        </details>
-      </div>
-    </div>
+  <section class="tramo" id="dudas" aria-labelledby="h-dudas">
+    <p class="rotulo entra">Antes de venir</p>
+    <h2 id="h-dudas">Dudas frecuentes</h2>
+    <details class="pregunta entra">
+      <summary>¿Con cuánta anticipación debo reservar mi fecha?</summary>
+      <p>Te sugiero reservar entre 6 y 8 meses antes, especialmente si te casás en temporada alta (septiembre a diciembre, o marzo y abril). Para reservar congelamos la fecha con una seña del 30% y firmamos un acuerdo de servicio.</p>
+    </details>
+    <details class="pregunta entra">
+      <summary>¿Te trasladás a estancias o salones lejos de CABA?</summary>
+      <p>Sí. El 90% de mis novias se preparan en locación: me traslado a hoteles o directamente a estancias en Pilar, Cardales y alrededores. El viático se calcula según la distancia y los peajes desde el estudio en Recoleta.</p>
+    </details>
+    <details class="pregunta entra">
+      <summary>¿Qué pasa si no me gusta el resultado de la prueba?</summary>
+      <p>Para eso existe la prueba. Ajustamos en el momento todas las veces que haga falta y recién cerramos cuando estás conforme. Lo que acordamos queda anotado con los productos exactos que usé, así el día del evento se replica igual.</p>
+    </details>
   </section>
 
 </main>
 
-<footer class="pie">
-  <div class="reja">
-    <div class="pie__marca">
-      <b>Sofía Rinaldi</b>
-      <span>Make Up &amp; Hair</span>
-      <p>Estética natural y atemporal para novias inolvidables.</p>
+<footer class="cierre" id="donde">
+  <div class="cierre__caja">
+    <h2>Av. Callao 1500, Recoleta</h2>
+    <div class="cierre__datos">
+      <div><h3>Horarios</h3><p>Martes a sábado, 10 a 19, con cita previa</p><p>Domingos y lunes, cerrado</p></div>
+      <div><h3>Contacto</h3><p><a href="https://wa.me/5491133221100">WhatsApp 11 3322-1100</a></p><p>@SofiaRinaldi_MUA</p><p>Av. Callao 1500, Recoleta, CABA</p></div>
+      <div><h3>Legal</h3><p><a href="https://autogestion.produccion.gob.ar/consumidores" rel="noopener">Defensa del Consumidor</a></p><p><a href="https://www.argentina.gob.ar/aaip/datospersonales" rel="noopener">Protección de datos</a></p></div>
     </div>
-    <div class="pie__bloque">
-      <h3>Estudio</h3>
-      <p>Av. Callao 1500</p>
-      <p>Recoleta, CABA</p>
-      <p>Atención con cita previa</p>
+    <div class="mapa" id="mapa">
+      <iframe title="Mapa: Av. Callao 1500, Recoleta, Buenos Aires, Argentina" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+        src="https://www.google.com/maps?q=Av.+Callao+1500,+Recoleta,+Buenos+Aires,+Argentina&amp;z=16&amp;hl=es&amp;output=embed"></iframe>
+      <a class="golpe golpe--fantasma" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.+Callao+1500,+Recoleta,+Buenos+Aires,+Argentina" target="_blank" rel="noopener">Cómo llegar <span aria-hidden="true">↗</span></a>
     </div>
-    <div class="pie__bloque">
-      <h3>Contacto</h3>
-      <p><a href="https://wa.me/5491133221100">WhatsApp 11 3322-1100</a></p>
-      <p><a href="https://instagram.com/" rel="noopener">@SofiaRinaldi_MUA</a></p>
-    </div>
-    <div class="pie__bloque">
-      <h3>Legal</h3>
-      <ul>
-        <li><a href="https://autogestion.produccion.gob.ar/consumidores" rel="noopener">Defensa del Consumidor</a></li>
-        <li><a href="https://www.argentina.gob.ar/aaip/datospersonales" rel="noopener">Protección de datos (Ley 25.326)</a></li>
-      </ul>
-    </div>
-    <div class="pie__legal">
+    <div class="cierre__legal">
       <p>© 2026 Sofía Rinaldi. Todos los derechos reservados.</p>
-      <p>Fotografías de demostración: Unsplash (Unsplash License), 1 de ellas bajo Unsplash+ License.</p>
+      <p>Demostración: Sofía Rinaldi es un negocio ficticio. Fotografías de demostración: Unsplash (Unsplash License).</p>
     </div>
   </div>
 </footer>
 
-<script src="main.js" defer></script>
 
 <div class="sc-demobar" role="complementary" aria-label="Aviso de demostración">
   <p class="sc-demobar__txt">
