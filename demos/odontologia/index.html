@@ -1,245 +1,266 @@
 <!DOCTYPE html>
 <html lang="es-AR" class="es-demo">
 <head>
-<script>document.documentElement.classList.add('js');</script>
+<script>(function(h){h.classList.add('js');var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(r){h.classList.add('reduced')}else{h.classList.add('pre');setTimeout(function(){h.classList.remove('pre')},9000)}})(document.documentElement)</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, follow">
-<title>Instituto Odontológico Rossi — ejemplo de página web para consultorios odontológicos | Soporte Cyclops</title>
+<title>Instituto Odontológico Rossi — ejemplo de página web para odontología | Soporte Cyclops</title>
 <meta name="description" content="Ejemplo real de página web para consultorios odontológicos, hecha por Soporte Cyclops. El Instituto Rossi es un negocio ficticio: la página muestra cómo quedaría la de tu consultorio.">
+<meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://www.soportecyclops.com.ar/demos/odontologia/">
-
 <meta property="og:type" content="website">
-<meta property="og:title" content="Instituto Odontológico Rossi | Belgrano">
-<meta property="og:description" content="Implantes de carga inmediata y diagnóstico 3D propio, en Belgrano.">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Instituto Rossi">
+<meta property="og:title" content="Instituto Odontológico Rossi | Implantes y diseño de sonrisa en Belgrano">
+<meta property="og:description" content="Implantes de carga inmediata, carillas y diagnóstico 3D en el instituto.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://www.soportecyclops.com.ar/demos/odontologia/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Portada de la web del Instituto Odontológico Rossi">
-
+<meta property="og:image:alt" content="Portada de la web de Instituto Rossi">
 <link rel="preload" as="font" type="font/woff2" href="fonts/rhd-700.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/rht-400.woff2" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0E7C7B">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#061214">
 <link rel="stylesheet" href="/demos/demobar.css">
 <link rel="stylesheet" href="/demos/transicion.css">
 
+  <script type="module" crossorigin src="./assets/index-B3YtWd8D.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BImxTfSL.css">
 </head>
 <body>
-<a href="#clinico" class="ir-al-grano">Saltar al contenido principal</a>
+<a href="#contenido" class="ir-al-grano">Saltar al contenido principal</a>
+<div class="progreso" aria-hidden="true"><i></i></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grano" aria-hidden="true"></div>
+<canvas id="estela" aria-hidden="true"></canvas>
+<div id="anillo" class="anillo" aria-hidden="true"></div>
 
-<a href="#clinico" class="directo">Saltar al contenido principal</a>
-
-<div class="franja">
-  <div class="caja franja__fila">
-    <p>Urgencias odontológicas y atención programada</p>
-    <p><a href="https://wa.me/5491187654321">WhatsApp 11 8765-4321</a></p>
-  </div>
-</div>
-
-<header class="encabezado">
-  <div class="caja encabezado__fila">
-    <a href="/" class="matricula" aria-label="Inicio — Instituto Odontológico Rossi">
-      <b>Inst. Rossi</b><span>Odontología de precisión</span>
-    </a>
-    <button class="desplegar" id="desplegar" aria-label="Abrir menú" aria-expanded="false" aria-controls="vias">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
-    </button>
-    <nav class="vias" id="vias" aria-label="Secciones">
-      <a href="#tratamientos">Tratamientos</a>
-      <a href="#protocolo">Cómo trabajamos</a>
-      <a href="#tecnologia">Tecnología 3D</a>
-      <a href="#logistica">Ubicación</a>
-      <a href="https://wa.me/5491187654321?text=Hola%2C%20quiero%20solicitar%20una%20evaluaci%C3%B3n" class="evaluacion">Solicitar evaluación</a>
-    </nav>
-  </div>
+<header class="barra" id="barra">
+  <a href="#inicio" class="sello" aria-label="Inicio — Instituto Rossi">
+    <b>Instituto Rossi</b>
+    <i>Odontología de precisión</i>
+  </a>
+  
+  <button class="hamburguesa" id="hamburguesa" aria-label="Abrir menú" aria-expanded="false" aria-controls="rutas">
+    <span class="hamburguesa__rayas" aria-hidden="true"><i></i><i></i></span>
+  </button>
+  <nav class="rutas" id="rutas" aria-label="Secciones"><a href="#metodo">Cómo trabajamos</a><a href="#armar">Armá tu tratamiento</a><a href="#equipo">Equipo</a><a href="#precios">Tratamientos</a><a href="#instalaciones">Instalaciones</a><a href="#turnero" class="turno">Agendar diagnóstico</a></nav>
 </header>
 
-<main id="clinico">
+<main id="contenido">
 
-  <section class="portal">
-    <div class="caja portal__grilla">
-      <div>
-        <p class="cinta">Centro odontológico en Belgrano</p>
-        <h1>Recuperá tu sonrisa. Sin dolor y con especialistas.</h1>
-        <p class="portal__texto">Aplicamos protocolos de <b>implantología de carga inmediata</b> y diseño de sonrisa digital. Entrás al instituto y te retirás con dientes fijos y funcionales en la misma visita.</p>
-        <a href="https://wa.me/5491187654321?text=Hola%2C%20quiero%20agendar%20un%20diagn%C3%B3stico" class="boton-clinico">Agendar diagnóstico</a>
-        <p class="firma-medica">Dirección médica: Dr. Hernán Rossi, M.N. 45892</p>
+  <section class="hero" id="inicio" aria-labelledby="h1">
+    <div class="hero__texto">
+      <p class="chapa">Belgrano · Dirección médica: Dr. Hernán Rossi, M.N. 45892</p>
+      <h1 id="h1"><span class="l" style="--i:0"><span>Recuperá tu</span></span><span class="l l--roja" style="--i:1"><span>sonrisa.</span></span><span class="l" style="--i:2"><span>Sin dolor.</span></span><span class="l l--roja" style="--i:3"><span>Con especialistas.</span></span></h1>
+      <p class="hero__lede">Implantología de carga inmediata y diseño de sonrisa digital. <b>Entrás al instituto y te retirás con dientes fijos y funcionales</b> en la misma visita.</p>
+      <div class="hero__acciones">
+        <a href="#turnero" class="golpe">Agendar diagnóstico</a>
+        <a href="https://wa.me/5491187654321?text=Hola%2C%20quiero%20agendar%20un%20diagn%C3%B3stico" class="enlace">o escribinos por WhatsApp</a>
       </div>
-      <figure class="portal__foto">
-        <img src="img/02-profesional-analizando-estudios-dentales-de.jpg" width="687" height="1031" alt="Profesional analizando estudios dentales en una pantalla" fetchpriority="high" decoding="async">
-      </figure>
+      <p class="estado" id="estado"><i aria-hidden="true"></i><span>Lunes a viernes 8:30 a 19</span></p>
+      <p class="libre" id="libre" hidden></p>
     </div>
+    <a href="#metodo" class="hero__baja" aria-label="Bajar"><span>Scroll</span><i aria-hidden="true"></i></a>
   </section>
 
-  <!-- ===== LA FICHA ===== -->
-  <section class="seccion" id="tratamientos">
-    <div class="caja">
-      <p class="rotulo-clinico">Especialidades clínicas</p>
-      <h2>Qué hacemos, cuánto lleva y qué anestesia necesita</h2>
-      <p class="seccion__entrada">Odontología multidisciplinaria enfocada en la estética, la función y la preservación de la estructura del diente. Los tiempos son los reales, no los del folleto.</p>
+  <div class="marquesina" aria-hidden="true">
+    <div class="marquesina__fila"><div class="marquesina__tira"><span>Tomografía 3D en el instituto</span><i></i><span>Cirugía guiada</span><i></i><span>Laboratorio propio</span><i></i><span>Presupuesto cerrado por escrito</span><i></i><span>Sedación consciente</span><i></i><span>Escáner intraoral</span><i></i><span>Tomografía 3D en el instituto</span><i></i><span>Cirugía guiada</span><i></i><span>Laboratorio propio</span><i></i><span>Presupuesto cerrado por escrito</span><i></i><span>Sedación consciente</span><i></i><span>Escáner intraoral</span><i></i><span>Tomografía 3D en el instituto</span><i></i><span>Cirugía guiada</span><i></i><span>Laboratorio propio</span><i></i><span>Presupuesto cerrado por escrito</span><i></i><span>Sedación consciente</span><i></i><span>Escáner intraoral</span><i></i><span>Tomografía 3D en el instituto</span><i></i><span>Cirugía guiada</span><i></i><span>Laboratorio propio</span><i></i><span>Presupuesto cerrado por escrito</span><i></i><span>Sedación consciente</span><i></i><span>Escáner intraoral</span><i></i></div></div>
+    <div class="marquesina__fila marquesina__fila--hueca"><div class="marquesina__tira"><span>Tomografía 3D en el instituto</span><i></i><span>Cirugía guiada</span><i></i><span>Laboratorio propio</span><i></i><span>Presupuesto cerrado por escrito</span><i></i><span>Sedación consciente</span><i></i><span>Escáner intraoral</span><i></i><span>Tomografía 3D en el instituto</span><i></i><span>Cirugía guiada</span><i></i><span>Laboratorio propio</span><i></i><span>Presupuesto cerrado por escrito</span><i></i><span>Sedación consciente</span><i></i><span>Escáner intraoral</span><i></i><span>Tomografía 3D en el instituto</span><i></i><span>Cirugía guiada</span><i></i><span>Laboratorio propio</span><i></i><span>Presupuesto cerrado por escrito</span><i></i><span>Sedación consciente</span><i></i><span>Escáner intraoral</span><i></i><span>Tomografía 3D en el instituto</span><i></i><span>Cirugía guiada</span><i></i><span>Laboratorio propio</span><i></i><span>Presupuesto cerrado por escrito</span><i></i><span>Sedación consciente</span><i></i><span>Escáner intraoral</span><i></i></div></div>
+  </div>
 
-      <table class="ficha">
-        <caption>Duraciones de referencia. El plan definitivo sale del diagnóstico 3D.</caption>
-        <thead>
-          <tr>
-            <th scope="col">Tratamiento</th>
-            <th scope="col">Sesiones</th>
-            <th scope="col">Duración total</th>
-            <th scope="col">Anestesia</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="surge">
-            <th scope="row">Implante de carga inmediata<small>Pernos de titanio Straumann o Neodent, con cirugía guiada por computadora.</small></th>
-            <td data-col="Sesiones">1 a 2</td>
-            <td data-col="Duración">24 h</td>
-            <td data-col="Anestesia"><span class="marca-si">Local o sedación</span></td>
-          </tr>
-          <tr class="surge">
-            <th scope="row">Rehabilitación de maxilar completo<small>Arcada completa sobre implantes, con corona de zirconio de alta resistencia.</small></th>
-            <td data-col="Sesiones">2 a 3</td>
-            <td data-col="Duración">4 a 6 semanas</td>
-            <td data-col="Anestesia"><span class="marca-si">Sedación consciente</span></td>
-          </tr>
-          <tr class="surge">
-            <th scope="row">Carillas de disilicato<small>Diseño de sonrisa digital. Ultrafinas, sin desgaste agresivo del diente natural.</small></th>
-            <td data-col="Sesiones">3</td>
-            <td data-col="Duración">3 semanas</td>
-            <td data-col="Anestesia"><span class="marca-no">Normalmente no</span></td>
-          </tr>
-          <tr class="surge">
-            <th scope="row">Odontología sin miedo<small>Anestesista en sala. Para cirugías múltiples o fobia severa al consultorio.</small></th>
-            <td data-col="Sesiones">según el plan</td>
-            <td data-col="Duración">según el plan</td>
-            <td data-col="Anestesia"><span class="marca-si">Sedación consciente</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ===== PROTOCOLO ===== -->
-  <section class="seccion seccion--fria" id="protocolo">
-    <div class="caja">
-      <p class="rotulo-clinico">Cómo trabajamos</p>
-      <h2>De la primera consulta al alta</h2>
-      <p class="seccion__entrada">Nunca empezamos un tratamiento sin las cuatro primeras etapas cerradas y presupuestadas por escrito.</p>
-      <ol class="protocolo">
-        <li class="surge"><b>Diagnóstico y tomografía</b><span>Tomógrafo Cone Beam 3D en el instituto. No te derivamos a otro centro a hacerte placas.</span></li>
-        <li class="surge"><b>Plan y presupuesto cerrado</b><span>Te entregamos el plan por escrito, con etapas, tiempos y costo total. Lo que firmás es lo que pagás.</span></li>
-        <li class="surge"><b>Cirugía guiada</b><span>La férula quirúrgica se diseña sobre tu tomografía. Mínimamente invasiva y con postoperatorio corto.</span></li>
-        <li class="surge"><b>Prótesis y ajuste</b><span>Escáner intraoral 3D: se terminaron las pastas de impresión. El laboratorio es propio.</span></li>
-        <li class="surge"><b>Controles</b><span>Tres controles incluidos durante el primer año, con historia clínica digital a tu disposición.</span></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ===== TECNOLOGÍA ===== -->
-  <section class="seccion" id="tecnologia">
-    <div class="caja aparato">
-      <div>
-        <p class="rotulo-clinico">Diagnóstico 3D in situ</p>
-        <h2>El tomógrafo está acá adentro</h2>
-        <p>Evaluamos tu volumen óseo en tiempo real, planificamos la cirugía con precisión milimétrica y eso es lo que hace que el postoperatorio sea corto y sin inflamación.</p>
-        <ul class="garantias">
-          <li>Esterilización bajo norma internacional, autoclave Clase B.</li>
-          <li>Escáner intraoral 3D en lugar de pastas de impresión.</li>
-          <li>Historia clínica digital, tuya, descargable cuando la pidas.</li>
-        </ul>
+  <section class="tiempos" id="metodo" aria-labelledby="h-hist">
+    <div class="tiempos__pin">
+      <div class="tiempos__col">
+        <p class="rotulo">De la primera consulta al alta</p>
+        <h2 id="h-hist">Cómo<br>trabajamos</h2>
+        <div class="tiempos__lista">
+          <article class="tiempo activo">
+            <b class="tiempo__n">01</b>
+            <h3>Diagnóstico y tomografía</h3>
+            <p>Tomógrafo Cone Beam 3D en el instituto. No te derivamos a otro centro a hacerte placas.</p>
+          </article>
+          <article class="tiempo">
+            <b class="tiempo__n">02</b>
+            <h3>Plan y presupuesto cerrado</h3>
+            <p>Te entregamos el plan por escrito, con etapas, tiempos y costo total. Lo que firmás es lo que pagás.</p>
+          </article>
+          <article class="tiempo">
+            <b class="tiempo__n">03</b>
+            <h3>Cirugía guiada</h3>
+            <p>La férula quirúrgica se diseña sobre tu tomografía. Mínimamente invasiva y con postoperatorio corto.</p>
+          </article>
+          <article class="tiempo">
+            <b class="tiempo__n">04</b>
+            <h3>Prótesis y controles</h3>
+            <p>Escáner intraoral 3D: se terminaron las pastas de impresión. Laboratorio propio y tres controles incluidos durante el primer año.</p>
+          </article>
+        </div>
+        <p class="tiempos__cuenta" aria-hidden="true"><span id="tiempo-actual">01</span> / 04</p>
+        <a href="#armar" class="saltar">Saltar el recorrido</a>
       </div>
-      <figure class="surge">
+      <div class="tiempos__escena" aria-hidden="true">
+        <div class="objeto-css"></div>
+        <div class="hud">
+          <p class="hud__linea"><span id="hud-fase">Tomografía</span><span id="hud-min">3D</span></p>
+          <div class="hud__barra"><i class=on style="--w:25"></i><i style="--w:25"></i><i style="--w:25"></i><i style="--w:25"></i></div>
+          <p class="hud__pie"><span>Presupuesto</span><span>cerrado</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="oficio" id="oficio" aria-labelledby="h-oficio">
+    <div class="oficio__cab">
+      <p class="rotulo entra">Diagnóstico 3D in situ</p>
+      <h2 id="h-oficio">El tomógrafo está<br>acá adentro</h2>
+      <p class="tramo__entrada entra">Evaluamos tu volumen óseo en tiempo real, planificamos la cirugía con precisión milimétrica y por eso el postoperatorio es corto y sin inflamación.</p>
+    </div>
+    <div class="oficio__grilla">
+      <figure class="oficio__foto oficio__foto--a">
         <img src="img/03-laboratorio-dental-y-microscopios-de.jpg" width="1168" height="781" alt="Laboratorio dental con microscopios y equipamiento de diseño digital" loading="lazy" decoding="async">
-        <figcaption>Laboratorio propio: la corona se diseña y se fresa acá, no se terceriza.</figcaption>
+        <figcaption>Laboratorio propio: la corona se diseña y se fresa acá.</figcaption>
       </figure>
-    </div>
+      <figure class="oficio__foto oficio__foto--b">
+        <img src="img/05-consultorio-dental-moderno-y-luminoso.jpg" width="1170" height="780" alt="Consultorio dental moderno y luminoso" loading="lazy" decoding="async">
+        <figcaption>Consultorios clínicos</figcaption>
+      </figure></div>
+    <ul class="oficio__cifras"><li class="oficio__cifra"><b>Clase B</b><span>autoclave, norma internacional</span></li><li class="oficio__cifra"><b>3D</b><span>escáner intraoral, sin pastas de impresión</span></li><li class="oficio__cifra"><b>1 año</b><span>tres controles incluidos</span></li></ul>
   </section>
 
-  <!-- ===== INSTALACIONES ===== -->
-  <section class="seccion seccion--fria">
-    <div class="caja">
-      <p class="rotulo-clinico">Instalaciones</p>
-      <h2>Dónde se hace cada cosa</h2>
-      <ul class="sala">
-        <li><figure class="surge"><img src="img/04-instrumental-odontologico-esteril.jpg" width="1170" height="780" alt="Instrumental odontológico estéril dispuesto sobre una bandeja" loading="lazy" decoding="async"><figcaption>Esterilización y quirófanos equipados</figcaption></figure></li>
-        <li><figure class="surge"><img src="img/05-consultorio-dental-moderno-y-luminoso.jpg" width="1170" height="780" alt="Consultorio dental moderno y luminoso" loading="lazy" decoding="async"><figcaption>Consultorios clínicos</figcaption></figure></li>
-        <li><figure class="surge"><img src="img/01-odontologo-realizando-un-procedimiento-de.jpg" width="1170" height="780" alt="Odontólogo realizando un procedimiento a un paciente" loading="lazy" decoding="async"><figcaption>Procedimientos con cirugía guiada</figcaption></figure></li>
-      </ul>
-    </div>
+  <section class="tramo armar" id="armar" aria-labelledby="h-armar">
+    <p class="rotulo entra">Antes de venir</p>
+    <h2 id="h-armar">Armá tu tratamiento</h2>
+    <p class="tramo__entrada entra">Contanos qué necesitás, qué tono de sonrisa buscás y si el consultorio te da miedo. Ves cuántas sesiones lleva, con qué anestesia y quién te atiende.</p>
+    <div class="corte entra"><div class="corte__escena armar__escena"></div><div class="corte__panel">
+      <fieldset class="corte__grupo"><legend>¿Qué necesitás?</legend><div class="chips"><label class="chip"><input type="radio" name="nec" value="pieza" checked><span>Reponer una pieza</span></label><label class="chip"><input type="radio" name="nec" value="arcada"><span>Arcada completa</span></label><label class="chip"><input type="radio" name="nec" value="estetica"><span>Mejorar la estética</span></label><label class="chip"><input type="radio" name="nec" value="miedo"><span>Cirugías múltiples</span></label></div></fieldset>
+      <fieldset class="corte__grupo"><legend>Tono de sonrisa</legend><div class="chips"><label class="chip"><input type="radio" name="tono" value="natural"><span>Natural</span></label><label class="chip"><input type="radio" name="tono" value="claro" checked><span>Claro</span></label><label class="chip"><input type="radio" name="tono" value="muyclaro"><span>Muy claro</span></label></div></fieldset>
+      <fieldset class="corte__grupo"><legend>El consultorio me da…</legend><div class="chips"><label class="chip"><input type="radio" name="miedo" value="no" checked><span>Tranquilidad</span></label><label class="chip"><input type="radio" name="miedo" value="si"><span>Mucho miedo</span></label></div></fieldset>
+      <ul class="corte__lectura" id="armar-lectura" aria-live="polite"></ul>
+      <button type="button" class="golpe" id="armar-reservar">Agendar mi diagnóstico <span aria-hidden="true">→</span></button>
+    </div></div>
   </section>
 
-  <!-- ===== LOGÍSTICA ===== -->
-  <section class="seccion" id="logistica">
-    <div class="caja">
-      <p class="rotulo-clinico">Ubicación y logística</p>
-      <h2>Av. Cabildo 2000, piso 3, Belgrano</h2>
-      <p class="seccion__entrada">En el núcleo comercial de Belgrano, esquina Juramento, con acceso directo por subte y Metrobus.</p>
-      <div class="logistica">
-        <div><h3>Dirección</h3><p>Av. Cabildo 2000, piso 3</p><p>Esquina Juramento, CABA</p></div>
-        <div><h3>Cómo llegar</h3><p>Subte D, Juramento, a 50 m</p><p>Metrobus 152, 68, 59, 60, 113</p></div>
-        <div><h3>Estacionamiento</h3><p>Parking Ciudad, Vuelta de Obligado 2050</p><p>2 horas sin cargo en cirugías</p></div>
-        <div><h3>Horarios</h3><p>Lunes a viernes, 8:30 a 19</p><p><a href="https://wa.me/5491187654321">WhatsApp 11 8765-4321</a></p></div>
+  <section class="tramo equipo" id="equipo" aria-labelledby="h-equipo">
+    <p class="rotulo entra">Equipo</p>
+    <h2 id="h-equipo">Elegí con quién atenderte</h2>
+    <p class="tramo__entrada entra">Cada especialista lleva su área. Si ya sabés cuál, reservás directo; si no, te sugerimos uno según lo que armaste arriba.</p>
+    <ul class="equipo__lista">
+      <li class="barbero entra"><span class="avatar avatar--grande" style="--tono:#3FD0C9" aria-hidden="true">DH</span><h3>Dr. Hernán Rossi</h3><p class="barbero__rol">Implantología · Dirección médica · M.N. 45892</p><p>Implantes de carga inmediata y rehabilitación de maxilar completo con cirugía guiada.</p><a href="#turnero" class="golpe golpe--fantasma" data-barbero="hernan">Reservar con Dr. Rossi</a></li>
+      <li class="barbero entra"><span class="avatar avatar--grande" style="--tono:#E8C27A" aria-hidden="true">DL</span><h3>Dra. Lucía Benítez</h3><p class="barbero__rol">Estética y diseño de sonrisa</p><p>Carillas de disilicato ultrafinas, sin desgaste agresivo del diente natural.</p><a href="#turnero" class="golpe golpe--fantasma" data-barbero="lucia">Reservar con Dra. Benítez</a></li>
+      <li class="barbero entra"><span class="avatar avatar--grande" style="--tono:#9AA9E0" aria-hidden="true">DT</span><h3>Dr. Tomás Aguirre</h3><p class="barbero__rol">Cirugía y sedación consciente</p><p>Cirugías múltiples y pacientes con fobia al consultorio, con anestesista en sala.</p><a href="#turnero" class="golpe golpe--fantasma" data-barbero="tomas">Reservar con Dr. Aguirre</a></li>
+    </ul>
+  </section>
+
+  <section class="tramo" id="precios" aria-labelledby="h-precios">
+    <p class="rotulo entra">Especialidades clínicas</p>
+    <h2 id="h-precios">Qué hacemos,<br>cuánto lleva</h2>
+    <p class="tramo__entrada entra">Duraciones de referencia. El plan definitivo sale del diagnóstico 3D y se entrega por escrito con el costo total.</p>
+    <ul class="pizarra">
+      <li class="renglon entra" style="--d:0">
+        <div class="renglon__linea">
+          <h3>Implante de carga inmediata</h3>
+          <span class="renglon__puntos" aria-hidden="true"></span>
+          <span class="renglon__precio"><b>1 a 2 sesiones</b><small>24 h · anestesia local o sedación</small></span>
+        </div>
+        <p>Pernos de titanio Straumann o Neodent, con cirugía guiada por computadora.</p>
+        <a class="renglon__reservar" href="#turnero" data-servicio="diag">Reservar este <span aria-hidden="true">→</span></a>
+      </li>
+      <li class="renglon entra" style="--d:1">
+        <div class="renglon__linea">
+          <h3>Rehabilitación de maxilar completo</h3>
+          <span class="renglon__puntos" aria-hidden="true"></span>
+          <span class="renglon__precio"><b>2 a 3 sesiones</b><small>4 a 6 semanas · sedación consciente</small></span>
+        </div>
+        <p>Arcada completa sobre implantes, con corona de zirconio de alta resistencia.</p>
+        <a class="renglon__reservar" href="#turnero" data-servicio="diag">Reservar este <span aria-hidden="true">→</span></a>
+      </li>
+      <li class="renglon entra" style="--d:2">
+        <div class="renglon__linea">
+          <h3>Carillas de disilicato</h3>
+          <span class="renglon__puntos" aria-hidden="true"></span>
+          <span class="renglon__precio"><b>3 sesiones</b><small>3 semanas · normalmente sin anestesia</small></span>
+        </div>
+        <p>Diseño de sonrisa digital. Ultrafinas, sin desgaste agresivo del diente natural.</p>
+        <a class="renglon__reservar" href="#turnero" data-servicio="diag">Reservar este <span aria-hidden="true">→</span></a>
+      </li>
+      <li class="renglon entra" style="--d:3">
+        <div class="renglon__linea">
+          <h3>Odontología sin miedo</h3>
+          <span class="renglon__puntos" aria-hidden="true"></span>
+          <span class="renglon__precio"><b>Según el plan</b><small>sedación consciente</small></span>
+        </div>
+        <p>Anestesista en sala. Para cirugías múltiples o fobia severa al consultorio.</p>
+        <a class="renglon__reservar" href="#turnero" data-servicio="diag">Reservar este <span aria-hidden="true">→</span></a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="tramo" id="instalaciones" aria-labelledby="h-inst">
+    <p class="rotulo entra">Instalaciones</p>
+    <h2 id="h-inst">Todo en un mismo lugar</h2>
+    <p class="tramo__entrada entra">Esterilización bajo norma internacional, escáner intraoral, historia clínica digital tuya y laboratorio propio.</p>
+    <ul class="cartera">
+      <li class="ficha entra"><h3>Esterilización y quirófanos</h3><p>Autoclave Clase B y quirófanos equipados para procedimientos con cirugía guiada.</p></li>
+      <li class="ficha entra"><h3>Historia clínica digital</h3><p>Tuya y descargable cuando la pidas, con tres controles incluidos durante el primer año.</p></li>
+      <li class="ficha entra"><h3>Cómo llegar</h3><p>Av. Cabildo 2000, piso 3, esquina Juramento. Subte D (Juramento) a 50 m y Metrobus. Parking Ciudad, Vuelta de Obligado 2050: 2 horas sin cargo en cirugías.</p></li>
+    </ul>
+  </section>
+  <section class="tramo turnero" id="turnero" aria-labelledby="h-turnero">
+    <p class="rotulo entra">Reservá</p>
+    <h2 id="h-turnero">Tu diagnóstico, en cinco pasos</h2>
+    <div class="turnero__app" id="turnero-app">
+      <div class="turnero__respaldo">
+        <p class="tramo__entrada">Agendá por WhatsApp. Te respondemos en el día hábil.</p>
+        <a href="https://wa.me/5491187654321?text=Hola%2C%20quiero%20agendar%20un%20diagn%C3%B3stico" class="golpe">Escribinos por WhatsApp</a>
       </div>
     </div>
   </section>
 
-  <!-- ===== DUDAS ===== -->
-  <section class="seccion seccion--fria">
-    <div class="caja">
-      <p class="rotulo-clinico">Dudas frecuentes</p>
-      <h2>Lo que más nos preguntan</h2>
-      <details class="duda">
-        <summary>¿Duele colocarse un implante dental?</summary>
-        <p>No. El procedimiento se hace con anestesia local de alta eficacia o sedación consciente, con anestesista en sala. Con cirugía guiada 3D el postoperatorio es mínimo y se controla con la medicación indicada.</p>
-      </details>
-      <details class="duda">
-        <summary>¿Trabajan con obras sociales o prepagas?</summary>
-        <p>Trabajamos de manera particular, para garantizar materiales importados y tiempos de atención propios. Te entregamos la factura y la historia clínica detallada para que gestiones el reintegro si tu plan lo contempla.</p>
-      </details>
-      <details class="duda">
-        <summary>¿Qué medios de pago ofrecen?</summary>
-        <p>Efectivo, transferencia y tarjetas de crédito con planes de financiación para tratamientos integrales de implantología y ortodoncia invisible.</p>
-      </details>
-    </div>
+  <section class="tramo" id="dudas" aria-labelledby="h-dudas">
+    <p class="rotulo entra">Antes de venir</p>
+    <h2 id="h-dudas">Dudas frecuentes</h2>
+    <details class="pregunta entra">
+      <summary>¿Duele colocarse un implante dental?</summary>
+      <p>No. El procedimiento se hace con anestesia local de alta eficacia o sedación consciente, con anestesista en sala. Con cirugía guiada 3D el postoperatorio es mínimo y se controla con la medicación indicada.</p>
+    </details>
+    <details class="pregunta entra">
+      <summary>¿Trabajan con obras sociales o prepagas?</summary>
+      <p>Trabajamos de manera particular, para garantizar materiales importados y tiempos de atención propios. Te entregamos la factura y la historia clínica detallada para que gestiones el reintegro si tu plan lo contempla.</p>
+    </details>
+    <details class="pregunta entra">
+      <summary>¿Qué medios de pago ofrecen?</summary>
+      <p>Efectivo, transferencia y tarjetas de crédito con planes de financiación para tratamientos integrales de implantología y ortodoncia invisible.</p>
+    </details>
   </section>
 
 </main>
 
-<footer class="base">
-  <div class="caja">
-    <div class="base__fila">
-      <div>
-        <span class="matricula"><b>Inst. Rossi</b><span>Odontología de precisión</span></span>
-        <p style="margin-top:.9rem">Odontología digital, implantes y estética en Buenos Aires.</p>
-        <p>Dr. Hernán Rossi — M.N. 45892</p>
-      </div>
-      <div>
-        <h3>Contacto</h3>
-        <p>Av. Cabildo 2000, piso 3</p>
-        <p><a href="https://wa.me/5491187654321">WhatsApp 11 8765-4321</a></p>
-        <p>Lunes a viernes, 8:30 a 19</p>
-      </div>
-      <div>
-        <h3>Legal</h3>
-        <p><a href="https://autogestion.produccion.gob.ar/consumidores" rel="noopener">Defensa del Consumidor</a></p>
-        <p><a href="https://www.argentina.gob.ar/aaip/datospersonales" rel="noopener">Protección de datos</a></p>
-      </div>
+<footer class="cierre" id="donde">
+  <div class="cierre__caja">
+    <h2>Av. Cabildo 2000, piso 3</h2>
+    <div class="cierre__datos">
+      <div><h3>Horarios</h3><p>Lunes a viernes, 8:30 a 19</p><p>Sábados y domingos, cerrado</p></div>
+      <div><h3>Contacto</h3><p><a href="https://wa.me/5491187654321">WhatsApp 11 8765-4321</a></p><p>Av. Cabildo 2000, piso 3, Belgrano, CABA</p><p>Dr. Hernán Rossi — M.N. 45892</p></div>
+      <div><h3>Legal</h3><p><a href="https://autogestion.produccion.gob.ar/consumidores" rel="noopener">Defensa del Consumidor</a></p><p><a href="https://www.argentina.gob.ar/aaip/datospersonales" rel="noopener">Protección de datos</a></p></div>
     </div>
-    <div class="base__legal">
-      <p>© 2026 Instituto Odontológico Rossi. Todos los derechos reservados.</p>
-      <p>Fotografías de demostración: Unsplash (Unsplash License), 2 de ellas bajo Unsplash+ License.</p>
+    <div class="mapa" id="mapa">
+      <iframe title="Mapa: Av. Cabildo 2000, Belgrano, Buenos Aires, Argentina" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+        src="https://www.google.com/maps?q=Av.+Cabildo+2000,+Belgrano,+Buenos+Aires,+Argentina&amp;z=16&amp;hl=es&amp;output=embed"></iframe>
+      <a class="golpe golpe--fantasma" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.+Cabildo+2000,+Belgrano,+Buenos+Aires,+Argentina" target="_blank" rel="noopener">Cómo llegar <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="cierre__legal">
+      <p>© 2026 Instituto Rossi. Todos los derechos reservados.</p>
+      <p>Demostración: el Instituto Odontológico Rossi es un negocio ficticio. Fotografías de demostración: Unsplash (Unsplash License).</p>
     </div>
   </div>
 </footer>
 
-<script src="main.js" defer></script>
 
 <div class="sc-demobar" role="complementary" aria-label="Aviso de demostración">
   <p class="sc-demobar__txt">
     <strong>Ejemplo de demostración.</strong>
-    <span>El Instituto Odontológico Rossi es un negocio ficticio. Esta página la hicimos para mostrar cómo quedaría la tuya.</span>
+    <span>Instituto Rossi es un negocio ficticio. Esta página la hicimos para mostrar cómo quedaría la tuya.</span>
   </p>
   <div class="sc-demobar__acts">
     <a class="sc-demobar__cta" href="https://wa.me/5491151758025?text=Hola%2C%20vi%20el%20ejemplo%20de%20odontologia%20y%20quiero%20una%20web%20para%20mi%20negocio" target="_blank" rel="noopener">Quiero una así</a>
