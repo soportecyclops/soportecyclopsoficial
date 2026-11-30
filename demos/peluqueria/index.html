@@ -1,205 +1,258 @@
 <!DOCTYPE html>
 <html lang="es-AR" class="es-demo">
 <head>
-<script>document.documentElement.classList.add('js');</script>
+<script>(function(h){h.classList.add('js');var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(r){h.classList.add('reduced')}else{h.classList.add('pre');setTimeout(function(){h.classList.remove('pre')},9000)}})(document.documentElement)</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, follow">
 <title>Atelier Recoleta — ejemplo de página web para peluquerías | Soporte Cyclops</title>
-<meta name="description" content="Ejemplo real de página web para peluquerías y estudios de colorimetría, hecha por Soporte Cyclops. Atelier Recoleta es un negocio ficticio: la página muestra cómo quedaría la de tu negocio.">
+<meta name="description" content="Ejemplo real de página web para peluquerías y estudios de color, hecha por Soporte Cyclops. Atelier Recoleta es un negocio ficticio: la página muestra cómo quedaría la de tu salón.">
+<meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://www.soportecyclops.com.ar/demos/peluqueria/">
-
 <meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Atelier Recoleta">
 <meta property="og:title" content="Atelier Recoleta | Hair Studio &amp; Colorimetría">
-<meta property="og:description" content="Rubios, balayage de autor y corrección de color en Recoleta.">
+<meta property="og:description" content="Rubios perfectos, balayages de autor y diagnóstico capilar previo. Atención con turno.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://www.soportecyclops.com.ar/demos/peluqueria/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Portada de la web de Atelier Recoleta">
-
 <link rel="preload" as="font" type="font/woff2" href="fonts/syne-800.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/hanken-400.woff2" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#FFFFFF">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#0c0a09">
 <link rel="stylesheet" href="/demos/demobar.css">
 <link rel="stylesheet" href="/demos/transicion.css">
 
+  <script type="module" crossorigin src="./assets/index-C42O8jzg.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-By5fMQwP.css">
 </head>
 <body>
-<a href="#principal" class="ir-al-grano">Saltar al contenido principal</a>
+<a href="#contenido" class="ir-al-grano">Saltar al contenido principal</a>
+<div class="progreso" aria-hidden="true"><i></i></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grano" aria-hidden="true"></div>
+<canvas id="estela" aria-hidden="true"></canvas>
+<div id="anillo" class="anillo" aria-hidden="true"></div>
 
-<a href="#principal" class="atajo">Saltar al contenido principal</a>
-
-<header class="cornisa">
-  <div class="lienzo cornisa__fila">
-    <a href="/" class="firma" aria-label="Inicio — Atelier Recoleta">Atelier Recoleta<span>Hair Studio &amp; Colorimetría</span></a>
-    <button class="abrir" id="abrir" aria-label="Abrir menú" aria-expanded="false" aria-controls="sendas">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
-    </button>
-    <nav class="sendas" id="sendas" aria-label="Secciones">
-      <a href="#muestrario">Muestrario</a>
-      <a href="#tecnicas">Qué hacemos</a>
-      <a href="#filosofia">La experiencia</a>
-      <a href="#donde">Dónde estamos</a>
-      <a href="https://wa.me/5491144556677?text=Hola%2C%20quiero%20reservar%20un%20diagn%C3%B3stico" class="cita-ya">Agendar cita</a>
-    </nav>
-  </div>
+<header class="barra" id="barra">
+  <a href="#inicio" class="sello" aria-label="Inicio — Atelier Recoleta">
+    <b>Atelier Recoleta</b>
+    <i>Hair Studio &amp; Colorimetría</i>
+  </a>
+  
+  <button class="hamburguesa" id="hamburguesa" aria-label="Abrir menú" aria-expanded="false" aria-controls="rutas">
+    <span class="hamburguesa__rayas" aria-hidden="true"><i></i><i></i></span>
+  </button>
+  <nav class="rutas" id="rutas" aria-label="Secciones"><a href="#metodo">Proceso</a><a href="#armar">Armá tu color</a><a href="#equipo">Estilistas</a><a href="#precios">Servicios</a><a href="#atelier">Atelier</a><a href="#turnero" class="turno">Reservar diagnóstico</a></nav>
 </header>
 
-<main id="principal">
+<main id="contenido">
 
-  <section class="apertura">
-    <div class="lienzo">
-      <p class="marca-seccion">Hair Studio &amp; Colorimetría · Recoleta</p>
-      <h1>Tu pelo es tu firma. Elevamos tu color.</h1>
-      <p class="apertura__bajo">Huimos del concepto de peluquería ruidosa. Creamos rubios perfectos, balayages de autor y diseños de color partiendo de un diagnóstico exhaustivo, preservando la salud de tu fibra capilar por sobre todo.</p>
-      <a href="https://wa.me/5491144556677?text=Hola%2C%20quiero%20reservar%20un%20diagn%C3%B3stico" class="accion">Reservar diagnóstico</a>
-      <p class="aviso">Atención con turno previo. Agenda abierta para el próximo mes.</p>
-    </div>
-  </section>
-
-  <!-- ===== EL MUESTRARIO ===== -->
-  <section id="muestrario">
-    <ul class="muestrario">
-      <li class="tono tono--platino"><b>Platino</b><span>Nivel 10</span></li>
-      <li class="tono tono--rubio"><b>Rubio miel</b><span>Nivel 8</span></li>
-      <li class="tono tono--cobrizo"><b>Cobrizo</b><span>Nivel 6.4</span></li>
-      <li class="tono tono--ceniza"><b>Ceniza</b><span>Nivel 7.1</span></li>
-      <li class="tono tono--chocolate"><b>Chocolate</b><span>Nivel 4</span></li>
-      <li class="tono tono--negro"><b>Negro azulado</b><span>Nivel 1.1</span></li>
-    </ul>
-    <div class="lienzo">
-      <p class="muestrario__pie">Los seis tonos base sobre los que trabajamos. El tuyo sale de combinarlos: en el diagnóstico definimos el nivel de partida, hasta dónde se puede aclarar sin riesgo y en cuántas sesiones.</p>
-    </div>
-  </section>
-
-  <!-- ===== TÉCNICAS ===== -->
-  <section class="bloque bloque--hueso" id="tecnicas">
-    <div class="lienzo">
-      <p class="marca-seccion">Arte y ciencia capilar</p>
-      <h2>Tres formas de trabajar tu pelo</h2>
-      <ul class="tecnicas">
-        <li class="tecnica tecnica--color sale">
-          <h3>Colorimetría avanzada</h3>
-          <p>Diseño de balayage, babylights y correcciones complejas. Buscamos el tono exacto que complementa tu piel y que se desgasta de forma pareja con los lavados.</p>
-        </li>
-        <li class="tecnica tecnica--salud sale">
-          <h3>Recuperación capilar</h3>
-          <p>Protocolos K18, Olaplex y rituales Kérastase. Restauramos los enlaces de la fibra antes, durante y después de cada proceso químico.</p>
-        </li>
-        <li class="tecnica tecnica--corte sale">
-          <h3>Arquitectura de corte</h3>
-          <p>Cortes de autor según tu visagismo y la textura natural del pelo, pensados para que se mantengan solos en casa.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ===== FILOSOFÍA ===== -->
-  <section class="bloque" id="filosofia">
-    <div class="lienzo par">
-      <div>
-        <p class="marca-seccion">Filosofía Atelier</p>
-        <h2>El lujo del tiempo y la atención uno a uno</h2>
-        <p>Tu cita es un ritual. Trabajamos a puertas cerradas con una agenda estricta para que el estilista esté enfocado únicamente en tu diseño. Café de especialidad y un ambiente de verdad silencioso.</p>
-        <ul class="reglas">
-          <li>Prueba de mecha y test de elasticidad obligatorios antes de cualquier aclaración.</li>
-          <li>Stock exclusivo de líneas L'Oréal Professionnel y Redken.</li>
-          <li>Asesoramiento de rutina en casa, con los productos que ya tenés.</li>
-        </ul>
+  <section class="hero" id="inicio" aria-labelledby="h1">
+    <div class="hero__texto">
+      <p class="chapa">Hair Studio &amp; Colorimetría · Recoleta</p>
+      <h1 id="h1"><span class="l" style="--i:0"><span>Tu pelo es</span></span><span class="l l--roja" style="--i:1"><span>tu firma.</span></span><span class="l" style="--i:2"><span>Elevamos</span></span><span class="l l--roja" style="--i:3"><span>tu color.</span></span></h1>
+      <p class="hero__lede">Huimos del concepto de peluquería ruidosa. Creamos <b>rubios perfectos, balayages de autor</b> y diseños de color desde un diagnóstico exhaustivo, preservando la salud de tu fibra por sobre todo.</p>
+      <div class="hero__acciones">
+        <a href="#turnero" class="golpe">Reservar diagnóstico</a>
+        <a href="https://wa.me/5491144556677?text=Hola%2C%20quiero%20reservar%20un%20diagn%C3%B3stico" class="enlace">o escribinos por WhatsApp</a>
       </div>
-      <figure class="par__foto sale">
-        <img src="img/02-interiorismo-calido-del-estudio-atelier.jpg" width="800" height="459" alt="Interior cálido del estudio, con sillones y espejos" loading="lazy" decoding="async">
-        <figcaption>Cuatro estaciones y nunca más de cuatro personas a la vez. Por eso la agenda es estricta.</figcaption>
-      </figure>
+      <p class="estado" id="estado"><i aria-hidden="true"></i><span>Martes a sábado 10 a 20 · Con turno previo</span></p>
+      <p class="libre" id="libre" hidden></p>
+    </div>
+    <a href="#metodo" class="hero__baja" aria-label="Bajar"><span>Scroll</span><i aria-hidden="true"></i></a>
+  </section>
+
+  <div class="marquesina" aria-hidden="true">
+    <div class="marquesina__fila"><div class="marquesina__tira"><span>Colorimetría</span><i></i><span>Balayage</span><i></i><span>Babylights</span><i></i><span>Corrección de color</span><i></i><span>K18</span><i></i><span>Olaplex</span><i></i><span>Kérastase</span><i></i><span>Visagismo</span><i></i><span>Colorimetría</span><i></i><span>Balayage</span><i></i><span>Babylights</span><i></i><span>Corrección de color</span><i></i><span>K18</span><i></i><span>Olaplex</span><i></i><span>Kérastase</span><i></i><span>Visagismo</span><i></i><span>Colorimetría</span><i></i><span>Balayage</span><i></i><span>Babylights</span><i></i><span>Corrección de color</span><i></i><span>K18</span><i></i><span>Olaplex</span><i></i><span>Kérastase</span><i></i><span>Visagismo</span><i></i><span>Colorimetría</span><i></i><span>Balayage</span><i></i><span>Babylights</span><i></i><span>Corrección de color</span><i></i><span>K18</span><i></i><span>Olaplex</span><i></i><span>Kérastase</span><i></i><span>Visagismo</span><i></i></div></div>
+    <div class="marquesina__fila marquesina__fila--hueca"><div class="marquesina__tira"><span>Colorimetría</span><i></i><span>Balayage</span><i></i><span>Babylights</span><i></i><span>Corrección de color</span><i></i><span>K18</span><i></i><span>Olaplex</span><i></i><span>Kérastase</span><i></i><span>Visagismo</span><i></i><span>Colorimetría</span><i></i><span>Balayage</span><i></i><span>Babylights</span><i></i><span>Corrección de color</span><i></i><span>K18</span><i></i><span>Olaplex</span><i></i><span>Kérastase</span><i></i><span>Visagismo</span><i></i><span>Colorimetría</span><i></i><span>Balayage</span><i></i><span>Babylights</span><i></i><span>Corrección de color</span><i></i><span>K18</span><i></i><span>Olaplex</span><i></i><span>Kérastase</span><i></i><span>Visagismo</span><i></i><span>Colorimetría</span><i></i><span>Balayage</span><i></i><span>Babylights</span><i></i><span>Corrección de color</span><i></i><span>K18</span><i></i><span>Olaplex</span><i></i><span>Kérastase</span><i></i><span>Visagismo</span><i></i></div></div>
+  </div>
+
+  <section class="tiempos" id="metodo" aria-labelledby="h-hist">
+    <div class="tiempos__pin">
+      <div class="tiempos__col">
+        <p class="rotulo">Arte y ciencia capilar</p>
+        <h2 id="h-hist">Cómo<br>trabajamos<br>tu color</h2>
+        <div class="tiempos__lista">
+          <article class="tiempo activo">
+            <b class="tiempo__n">01</b>
+            <h3>Diagnóstico de 20 minutos</h3>
+            <p>Evaluamos porosidad e historial químico de la fibra. Prueba de mecha y test de elasticidad obligatorios antes de cualquier aclaración.</p>
+          </article>
+          <article class="tiempo">
+            <b class="tiempo__n">02</b>
+            <h3>Diseño del color</h3>
+            <p>Balayage, babylights y correcciones complejas. Buscamos el tono exacto que complementa tu piel y que se desgasta de forma pareja con los lavados.</p>
+          </article>
+          <article class="tiempo">
+            <b class="tiempo__n">03</b>
+            <h3>Recuperación de la fibra</h3>
+            <p>Protocolos K18, Olaplex y rituales Kérastase. Restauramos los enlaces antes, durante y después de cada proceso químico.</p>
+          </article>
+          <article class="tiempo">
+            <b class="tiempo__n">04</b>
+            <h3>Arquitectura de corte</h3>
+            <p>Cortes de autor según tu visagismo y la textura natural del pelo, pensados para que se mantengan solos en casa.</p>
+          </article>
+        </div>
+        <p class="tiempos__cuenta" aria-hidden="true"><span id="tiempo-actual">01</span> / 04</p>
+        <a href="#armar" class="saltar">Saltar el recorrido</a>
+      </div>
+      <div class="tiempos__escena" aria-hidden="true">
+        <div class="objeto-css"></div>
+        <div class="hud">
+          <p class="hud__linea"><span id="hud-fase">Diagnóstico</span><span id="hud-min">20 min</span></p>
+          <div class="hud__barra"><i class=on style="--w:25"></i><i style="--w:25"></i><i style="--w:25"></i><i style="--w:25"></i></div>
+          <p class="hud__pie"><span>Atelier</span><span>a puertas cerradas</span></p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ===== DÓNDE ===== -->
-  <section class="bloque bloque--hueso" id="donde">
-    <div class="lienzo">
-      <p class="marca-seccion">Ubicación y contacto</p>
-      <h2>En el corazón de Recoleta</h2>
-      <figure class="par__foto sale" style="max-width:38rem">
+  <section class="oficio" id="oficio" aria-labelledby="h-oficio">
+    <div class="oficio__cab">
+      <p class="rotulo entra">Filosofía Atelier</p>
+      <h2 id="h-oficio">El lujo del tiempo<br>y la atención uno a uno</h2>
+      <p class="tramo__entrada entra">Tu cita es un ritual. Trabajamos a puertas cerradas con una agenda estricta para que el estilista esté enfocado únicamente en tu diseño. Café de especialidad y un ambiente de verdad silencioso.</p>
+    </div>
+    <div class="oficio__grilla">
+      <figure class="oficio__foto oficio__foto--a">
         <img src="img/01-estilista-disenando-balayage-en-estudio.jpg" width="800" height="534" alt="Estilista aplicando mechas de balayage a una clienta en el estudio" loading="lazy" decoding="async">
-        <figcaption>Un balayage completo lleva entre tres y cinco horas. Lo sabés antes de agendarlo.</figcaption>
+        <figcaption>Balayage de autor, aplicado a mano.</figcaption>
       </figure>
-      <div class="plano">
-        <div>
-          <h3>Dirección</h3>
-          <p>Av. Callao 1500 (y Las Heras)</p>
-          <p>Recoleta, CABA</p>
+      <figure class="oficio__foto oficio__foto--b">
+        <img src="img/02-interiorismo-calido-del-estudio-atelier.jpg" width="800" height="459" alt="Interior cálido del estudio, con sillones y espejos" loading="lazy" decoding="async">
+        <figcaption>Cuatro estaciones y nunca más de cuatro personas a la vez.</figcaption>
+      </figure></div>
+    <ul class="oficio__cifras"><li class="oficio__cifra"><b>4</b><span>estaciones, nunca más de cuatro personas</span></li><li class="oficio__cifra"><b>20 min</b><span>de diagnóstico antes de teñir</span></li><li class="oficio__cifra"><b>3 a 5 h</b><span>lleva un balayage completo</span></li></ul>
+  </section>
+
+  <section class="tramo armar" id="armar" aria-labelledby="h-armar">
+    <p class="rotulo entra">Antes de venir</p>
+    <h2 id="h-armar">Armá tu color</h2>
+    <p class="tramo__entrada entra">Elegí el tono, cómo lo querés (parejo o degradé) y cómo está tu pelo hoy. Ves el color en tu mecha, cuánto puede llevar y con quién conviene hablar. El plan real sale del diagnóstico.</p>
+    <div class="corte entra"><div class="corte__escena armar__escena"></div><div class="corte__panel">
+      <fieldset class="corte__grupo"><legend>Tono base</legend><div class="chips chips--tonos">
+        <label class="chip chip--tono"><input type="radio" name="tono" value="platino"><span><i style="--c:#DED3C4"></i>Platino</span></label>
+        <label class="chip chip--tono"><input type="radio" name="tono" value="rubio" checked><span><i style="--c:#C79A5B"></i>Rubio miel</span></label>
+        <label class="chip chip--tono"><input type="radio" name="tono" value="cobrizo"><span><i style="--c:#A6552C"></i>Cobrizo</span></label>
+        <label class="chip chip--tono"><input type="radio" name="tono" value="ceniza"><span><i style="--c:#8C8378"></i>Ceniza</span></label>
+        <label class="chip chip--tono"><input type="radio" name="tono" value="chocolate"><span><i style="--c:#4A3022"></i>Chocolate</span></label>
+        <label class="chip chip--tono"><input type="radio" name="tono" value="negro"><span><i style="--c:#1C1A18"></i>Negro azulado</span></label></div></fieldset>
+      <fieldset class="corte__grupo"><legend>Cómo lo querés</legend><div class="chips"><label class="chip"><input type="radio" name="forma" value="parejo"><span>Color parejo</span></label><label class="chip"><input type="radio" name="forma" value="degrade" checked><span>Degradé (balayage)</span></label></div></fieldset>
+      <fieldset class="corte__grupo"><legend>Tu pelo hoy</legend><div class="chips"><label class="chip"><input type="radio" name="hoy" value="oscuro" checked><span>Castaño o negro natural</span></label><label class="chip"><input type="radio" name="hoy" value="claro"><span>Rubio natural</span></label><label class="chip"><input type="radio" name="hoy" value="tenido"><span>Teñido previo</span></label><label class="chip"><input type="radio" name="hoy" value="deco"><span>Ya decolorado</span></label></div></fieldset>
+      <ul class="corte__lectura" id="armar-lectura" aria-live="polite"></ul>
+      <button type="button" class="golpe" id="armar-reservar">Reservar diagnóstico con este diseño <span aria-hidden="true">→</span></button>
+    </div></div>
+  </section>
+
+  <section class="tramo equipo" id="equipo" aria-labelledby="h-equipo">
+    <p class="rotulo entra">Estilistas</p>
+    <h2 id="h-equipo">Elegí con quién trabajar</h2>
+    <p class="tramo__entrada entra">Cada estilista lleva su especialidad. Si ya sabés cuál necesitás, reservás directo; si no, te sugerimos una según el color que armaste.</p>
+    <ul class="equipo__lista">
+      <li class="barbero entra"><span class="avatar avatar--grande" style="--tono:#D9B88F" aria-hidden="true">RA</span><h3>Rocío Aranda</h3><p class="barbero__rol">Colorimetría · Rubios y balayage</p><p>Rubios perfectos, balayages de autor y babylights. Diseña el color con tu piel y tu fibra.</p><a href="#turnero" class="golpe golpe--fantasma" data-barbero="rocio">Reservar con Rocío</a></li>
+      <li class="barbero entra"><span class="avatar avatar--grande" style="--tono:#A6552C" aria-hidden="true">DF</span><h3>Dani Ferrero</h3><p class="barbero__rol">Corrección y recuperación</p><p>Correcciones complejas y planes de recuperación con K18, Olaplex y Kérastase.</p><a href="#turnero" class="golpe golpe--fantasma" data-barbero="dani">Reservar con Dani</a></li>
+      <li class="barbero entra"><span class="avatar avatar--grande" style="--tono:#8C8378" aria-hidden="true">MS</span><h3>Maru Silva</h3><p class="barbero__rol">Arquitectura de corte</p><p>Cortes de autor según tu visagismo y la textura natural del pelo.</p><a href="#turnero" class="golpe golpe--fantasma" data-barbero="maru">Reservar con Maru</a></li>
+    </ul>
+  </section>
+
+  <section class="tramo" id="precios" aria-labelledby="h-precios">
+    <p class="rotulo entra">Servicios</p>
+    <h2 id="h-precios">Tres formas de<br>trabajar tu pelo</h2>
+    <p class="tramo__entrada entra">Los valores se definen en el diagnóstico: depende del largo, la densidad y el estado de tu fibra. Para balayage y corrección de color pedimos una seña del 30% para reservar el lugar.</p>
+    <ul class="pizarra">
+      <li class="renglon entra" style="--d:0">
+        <div class="renglon__linea">
+          <h3>Colorimetría avanzada</h3>
+          <span class="renglon__puntos" aria-hidden="true"></span>
+          <span class="renglon__precio"><b>A cotizar</b><small>según largo y estado</small></span>
         </div>
-        <div>
-          <h3>Cómo llegar</h3>
-          <p>Subte D (Callao) o H (Las Heras)</p>
-          <p>Colectivos 17, 124, 10, 59, 101, 37</p>
+        <p>Diseño de balayage, babylights y correcciones complejas. Un balayage completo lleva entre tres y cinco horas.</p>
+        <a class="renglon__reservar" href="#turnero" data-servicio="diag">Reservar este <span aria-hidden="true">→</span></a>
+      </li>
+      <li class="renglon entra" style="--d:1">
+        <div class="renglon__linea">
+          <h3>Recuperación capilar</h3>
+          <span class="renglon__puntos" aria-hidden="true"></span>
+          <span class="renglon__precio"><b>A cotizar</b><small>plan de 1 a 3 meses si hace falta</small></span>
         </div>
-        <div>
-          <h3>Estacionamiento</h3>
-          <p>Convenio en Av. Callao 1550</p>
-          <p>Una hora sin cargo con tu ticket</p>
+        <p>Protocolos K18, Olaplex y rituales Kérastase, antes, durante y después de cada proceso químico.</p>
+        <a class="renglon__reservar" href="#turnero" data-servicio="diag">Reservar este <span aria-hidden="true">→</span></a>
+      </li>
+      <li class="renglon entra" style="--d:2">
+        <div class="renglon__linea">
+          <h3>Arquitectura de corte</h3>
+          <span class="renglon__puntos" aria-hidden="true"></span>
+          <span class="renglon__precio"><b>A cotizar</b><small>según visagismo</small></span>
         </div>
-        <div>
-          <h3>Reservas</h3>
-          <p><a href="https://wa.me/5491144556677">WhatsApp 11 4455-6677</a></p>
-          <p><a href="mailto:turnos@atelierrecoleta.com.ar">turnos@atelierrecoleta.com.ar</a></p>
-        </div>
+        <p>Cortes de autor pensados para que se mantengan solos en casa.</p>
+        <a class="renglon__reservar" href="#turnero" data-servicio="diag">Reservar este <span aria-hidden="true">→</span></a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="tramo" id="atelier" aria-labelledby="h-atelier">
+    <p class="rotulo entra">Antes de teñir</p>
+    <h2 id="h-atelier">Lo que no negociamos</h2>
+    <p class="tramo__entrada entra">Cuatro estaciones y nunca más de cuatro personas a la vez. Por eso la agenda es estricta.</p>
+    <ul class="cartera">
+      <li class="ficha entra"><h3>Prueba de mecha y test</h3><p>Prueba de mecha y test de elasticidad obligatorios antes de cualquier aclaración.</p></li>
+      <li class="ficha entra"><h3>Stock exclusivo</h3><p>Líneas L'Oréal Professionnel y Redken, y asesoramiento de rutina en casa con los productos que ya tenés.</p></li>
+      <li class="ficha entra"><h3>Cómo llegar</h3><p>Av. Callao 1500 (y Las Heras), Recoleta. Subte D (Callao) o H (Las Heras). Estacionamiento con convenio en Av. Callao 1550: una hora sin cargo con tu ticket.</p></li>
+    </ul>
+  </section>
+  <section class="tramo turnero" id="turnero" aria-labelledby="h-turnero">
+    <p class="rotulo entra">Reservá</p>
+    <h2 id="h-turnero">Tu diagnóstico, en cinco pasos</h2>
+    <div class="turnero__app" id="turnero-app">
+      <div class="turnero__respaldo">
+        <p class="tramo__entrada">Reservá por WhatsApp. Atención con turno previo.</p>
+        <a href="https://wa.me/5491144556677?text=Hola%2C%20quiero%20reservar%20un%20diagn%C3%B3stico" class="golpe">Escribinos por WhatsApp</a>
       </div>
     </div>
   </section>
 
-  <!-- ===== CONSULTAS ===== -->
-  <section class="bloque">
-    <div class="lienzo">
-      <p class="marca-seccion">Consultas habituales</p>
-      <h2>Lo que conviene saber antes</h2>
-      <details class="consulta-item">
-        <summary>¿Por qué exigen un diagnóstico antes de teñir?</summary>
-        <p>Porque priorizamos la integridad del pelo. En la consulta inicial, de 20 minutos, evaluamos la porosidad y el historial químico de la fibra. Eso nos dice si el nivel de aclaración que querés es posible sin riesgo de corte químico.</p>
-      </details>
-      <details class="consulta-item">
-        <summary>¿Cuáles son las formas de pago?</summary>
-        <p>Efectivo, transferencia y tarjetas de crédito o débito. Para turnos de alta demanda, como balayage o corrección de color, pedimos una seña del 30% para blindar tu lugar en la agenda.</p>
-      </details>
-      <details class="consulta-item">
-        <summary>¿Trabajan con cabellos previamente dañados?</summary>
-        <p>Sí, somos especialistas en corrección. Si el test de mecha indica que el pelo no va a soportar una decoloración, armamos primero un plan de recuperación de uno a tres meses y recién después hacemos el color.</p>
-      </details>
-    </div>
+  <section class="tramo" id="dudas" aria-labelledby="h-dudas">
+    <p class="rotulo entra">Antes de venir</p>
+    <h2 id="h-dudas">Dudas frecuentes</h2>
+    <details class="pregunta entra">
+      <summary>¿Por qué exigen un diagnóstico antes de teñir?</summary>
+      <p>Porque priorizamos la integridad del pelo. En la consulta inicial, de 20 minutos, evaluamos la porosidad y el historial químico de la fibra. Eso nos dice si el nivel de aclaración que querés es posible sin riesgo de rotura.</p>
+    </details>
+    <details class="pregunta entra">
+      <summary>¿Cuáles son las formas de pago?</summary>
+      <p>Efectivo, transferencia y tarjetas de crédito o débito. Para turnos de alta demanda, como balayage o corrección de color, pedimos una seña del 30% para blindar tu lugar en la agenda.</p>
+    </details>
+    <details class="pregunta entra">
+      <summary>¿Trabajan con cabellos previamente dañados?</summary>
+      <p>Sí, somos especialistas en corrección. Si el test de mecha indica que el pelo no va a soportar una decoloración, armamos primero un plan de recuperación de uno a tres meses y recién después hacemos el color.</p>
+    </details>
   </section>
 
 </main>
 
-<footer class="zocalo">
-  <div class="lienzo">
-    <div class="zocalo__fila">
-      <div>
-        <span class="firma">Atelier Recoleta<span>Hair Studio &amp; Colorimetría</span></span>
-        <p style="margin-top:.9rem">Arte, ciencia capilar y exclusividad en Buenos Aires.</p>
-      </div>
-      <div>
-        <h3>Contacto</h3>
-        <p>Av. Callao 1500, Recoleta</p>
-        <p><a href="https://wa.me/5491144556677">WhatsApp 11 4455-6677</a></p>
-        <p>Martes a sábado, 10 a 20</p>
-      </div>
-      <div>
-        <h3>Legal</h3>
-        <p><a href="https://autogestion.produccion.gob.ar/consumidores" rel="noopener">Defensa del Consumidor</a></p>
-        <p><a href="https://www.argentina.gob.ar/aaip/datospersonales" rel="noopener">Protección de datos</a></p>
-      </div>
+<footer class="cierre" id="donde">
+  <div class="cierre__caja">
+    <h2>Av. Callao 1500, Recoleta</h2>
+    <div class="cierre__datos">
+      <div><h3>Horarios</h3><p>Martes a sábado, 10 a 20</p><p>Con turno previo</p><p>Domingo y lunes, cerrado</p></div>
+      <div><h3>Contacto</h3><p><a href="https://wa.me/5491144556677">WhatsApp 11 4455-6677</a></p><p>Av. Callao 1500 (y Las Heras), Recoleta, CABA</p><p>turnos@atelierrecoleta.com.ar</p></div>
+      <div><h3>Legal</h3><p><a href="https://autogestion.produccion.gob.ar/consumidores" rel="noopener">Defensa del Consumidor</a></p><p><a href="https://www.argentina.gob.ar/aaip/datospersonales" rel="noopener">Protección de datos</a></p></div>
     </div>
-    <div class="zocalo__legal">
-      <p>© 2026 Atelier Recoleta Hair Studio.</p>
-      <p>Fotografías de demostración: Unsplash (Unsplash License).</p>
+    <div class="mapa" id="mapa">
+      <iframe title="Mapa: Av. Callao 1500, Recoleta, Buenos Aires, Argentina" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+        src="https://www.google.com/maps?q=Av.+Callao+1500,+Recoleta,+Buenos+Aires,+Argentina&amp;z=16&amp;hl=es&amp;output=embed"></iframe>
+      <a class="golpe golpe--fantasma" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.+Callao+1500,+Recoleta,+Buenos+Aires,+Argentina" target="_blank" rel="noopener">Cómo llegar <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="cierre__legal">
+      <p>© 2026 Atelier Recoleta. Todos los derechos reservados.</p>
+      <p>Demostración: Atelier Recoleta es un negocio ficticio. Fotografías de demostración: Unsplash (Unsplash License).</p>
     </div>
   </div>
 </footer>
 
-<script src="main.js" defer></script>
 
 <div class="sc-demobar" role="complementary" aria-label="Aviso de demostración">
   <p class="sc-demobar__txt">
