@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mis mails llegan a spam o no llegan: por qué pasa | Soporte Cyclops</title>
+  <title>Mis mails llegan a spam o no llegan: por qué pasa</title>
   
-  <link rel="icon" href="/public/images/logo-icon.png" type="image/png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/public/images/icon-192.png">
+  <link rel="apple-touch-icon" href="/public/images/apple-touch-icon.png">
   <meta name="description" content="Los 3 registros que definen todo, otras causas frecuentes y cómo diagnosticarlo.">
   
   <!-- Open Graph / Redes Sociales -->
@@ -14,6 +16,10 @@
   <meta property="og:description" content="Los 3 registros que definen todo, otras causas frecuentes y cómo diagnosticarlo.">
   <meta property="og:url" content="https://www.soportecyclops.com.ar/blog/mails-que-no-llegan.html">
   <meta property="og:image" content="https://www.soportecyclops.com.ar/public/images/og-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mis mails llegan a spam o no llegan: por qué pasa">
+  <meta name="twitter:description" content="Los 3 registros que definen todo, otras causas frecuentes y cómo diagnosticarlo.">
+  <meta name="twitter:image" content="https://www.soportecyclops.com.ar/public/images/og-preview.jpg">
   
   <link rel="canonical" href="https://www.soportecyclops.com.ar/blog/mails-que-no-llegan.html">
   
@@ -40,12 +46,13 @@
   <link rel="stylesheet" href="/css/nav.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
 
   <!-- TU NAVBAR EXACTA -->
-  <nav class="navbar" id="navbar">
+  <nav class="navbar" id="navbar" aria-label="Principal">
     <div class="nav-container">
-      <a href="/" class="logo" aria-label="Soporte Cyclops - Inicio">
-        <img src="/public/images/logo-icon.png" alt="Soporte Cyclops" width="47" height="48">
+      <a href="/" class="logo">
+        <img src="/public/images/logo-icon.png" alt="" width="47" height="48">
         <span class="logo-text">Soporte<strong>Cyclops</strong></span>
       </a>
       <ul class="nav-menu" id="navMenu">
@@ -57,8 +64,8 @@
           <span class="nav-link" role="button" tabindex="0" aria-haspopup="true"><i class="fas fa-user-circle"></i>Accesos <i class="fas fa-chevron-down"></i></span>
           <div class="dropdown-menu">
             <a href="/login.html" class="dropdown-item" id="navSoporteLink" rel="nofollow"><i class="fas fa-tools"></i><span>Soporte Técnico<small>Gestión de tickets</small></span></a>
-            <a href="https://consorcio.soportecyclops.com.ar/login" target="_blank" rel="noopener" class="dropdown-item"><i class="fas fa-building"></i><span>Consorcios<small>Plataforma para edificios</small></span></a>
-            <a href="https://tienda.soportecyclops.com.ar/#login" target="_blank" rel="noopener" class="dropdown-item"><i class="fas fa-store"></i><span>Sistema Pronto<small>Gestión ERP Pymes</small></span></a>
+            <a href="https://consorcio.soportecyclops.com.ar/login" target="_blank" rel="nofollow noopener" class="dropdown-item"><i class="fas fa-building"></i><span>Consorcios<small>Plataforma para edificios</small></span></a>
+            <a href="https://tienda.soportecyclops.com.ar/#login" target="_blank" rel="nofollow noopener" class="dropdown-item"><i class="fas fa-store"></i><span>Sistema Pronto<small>Gestión ERP Pymes</small></span></a>
           </div>
         </li>
         <li><a href="/#contacto" class="nav-link nav-cta">Contacto</a></li>
@@ -91,7 +98,7 @@
 
   <div class="layout">
     <!-- ACÁ SE INYECTA EL CONTENIDO DEL ARTÍCULO (.md) -->
-    <main class="content">
+    <main id="main" class="content">
       <p>Mandás un presupuesto y el cliente dice que nunca le llegó. Lo encontró en spam, o directamente no apareció. Es de los problemas más caros de una pyme, porque no da error: el mail sale, vos lo ves en enviados, y del otro lado no está.</p>
 <div class="box box-info"><strong><i class="fas fa-lightbulb" aria-hidden="true"></i> Por qué pasa</strong>Los servidores que reciben tu correo evalúan si sos quien decís ser. Si tu dominio no tiene configurados los registros que autorizan a tu servidor a enviar en su nombre, el mensaje queda sospechoso por defecto. No es un problema de contenido: es de identidad.</div>
 <h2 id="sec-1">Los tres registros que definen todo</h2>
@@ -145,7 +152,7 @@
     <aside class="sidebar">
       <div class="side-card">
         <h4><i class="fas fa-list-ul"></i> En este artículo</h4>
-        <nav class="toc">
+        <nav class="toc" aria-label="Índice del artículo">
           <!-- El JS genera esto automáticamente leyendo los H2 -->
         </nav>
       </div>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +11,10 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.soportecyclops.com.ar/herramientas/almacenamiento-camaras.html">
 <meta property="og:image" content="https://www.soportecyclops.com.ar/public/images/og-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de disco para cámaras de seguridad">
+  <meta name="twitter:description" content="Cuántos TB necesitás según cantidad de cámaras, resolución y días de historial. Cálculo instantáneo y gratuito.">
+  <meta name="twitter:image" content="https://www.soportecyclops.com.ar/public/images/og-preview.jpg">
 <link rel="canonical" href="https://www.soportecyclops.com.ar/herramientas/almacenamiento-camaras.html">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de almacenamiento para cámaras de seguridad","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"ARS"},"description":"Calcula el disco necesario para un sistema de videovigilancia según cantidad de cámaras, resolución, compresión y días de grabación.","publisher":{"@type":"Organization","name":"Soporte Cyclops","url":"https://www.soportecyclops.com.ar"}}
@@ -22,6 +26,7 @@
 <link rel="stylesheet" href="base.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
 
 <nav class="topnav"><div class="in">
   <a href="../index.html" class="brand"><img src="../public/images/logo-icon.png" alt="">Soporte<span style="color:var(--blue)">Cyclops</span></a>
@@ -32,6 +37,7 @@
     <a href="../index.html#contacto" class="cta">Contacto</a>
   </div>
 </div></nav>
+  <main id="main">
 
 <div class="hero"><div class="in">
   <span class="tagline">Herramienta gratuita</span>
@@ -53,18 +59,18 @@
 
       <div class="row2">
         <div class="f">
-          <label>Cantidad de cámaras</label>
+          <label for="cams">Cantidad de cámaras</label>
           <input type="number" id="cams" value="4" min="1" max="64">
         </div>
         <div class="f">
-          <label>Días de historial</label>
+          <label for="dias">Días de historial</label>
           <input type="number" id="dias" value="15" min="1" max="365">
           <div class="hint">Recomendado: 15 a 30 días.</div>
         </div>
       </div>
 
       <div class="f">
-        <label>Resolución de las cámaras</label>
+        <label for="res">Resolución de las cámaras</label>
         <select id="res">
           <option value="2">2MP / 1080p — vigilancia general</option>
           <option value="4" selected>4MP — el punto dulce hogar y pyme</option>
@@ -74,7 +80,7 @@
       </div>
 
       <div class="f">
-        <label>Compresión del grabador</label>
+        <label for="codec">Compresión del grabador</label>
         <select id="codec">
           <option value="1">H.264 — equipos más antiguos</option>
           <option value="0.55" selected>H.265 / H.265+ — equipos actuales</option>
@@ -83,7 +89,7 @@
       </div>
 
       <div class="f">
-        <label>Cuadros por segundo (FPS)</label>
+        <label for="fps">Cuadros por segundo (FPS)</label>
         <select id="fps">
           <option value="0.6">12 fps — suficiente para vigilancia</option>
           <option value="1" selected>15-20 fps — estándar</option>
@@ -135,8 +141,9 @@
 
 </div>
 </div>
+  </main>
 
-<footer>
+  <footer>
   <p><a href="../index.html">soportecyclops.com.ar</a> · Instalación y configuración de cámaras en CABA y GBA · <a href="https://wa.me/5491151758025">+54 9 11 5175-8025</a></p>
 </footer>
 

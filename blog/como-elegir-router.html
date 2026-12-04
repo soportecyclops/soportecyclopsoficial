@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cómo elegir un router para tu casa u oficina sin pagar de más | Soporte Cyclops</title>
+  <title>Cómo elegir un router para tu casa u oficina sin pagar de más</title>
   
-  <link rel="icon" href="/public/images/logo-icon.png" type="image/png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/public/images/icon-192.png">
+  <link rel="apple-touch-icon" href="/public/images/apple-touch-icon.png">
   <meta name="description" content="Qué mirar de verdad al comprar, qué números de la caja son marketing, y cuándo no hace falta cambiarlo.">
   
   <!-- Open Graph / Redes Sociales -->
@@ -14,6 +16,10 @@
   <meta property="og:description" content="Qué mirar de verdad al comprar, qué números de la caja son marketing, y cuándo no hace falta cambiarlo.">
   <meta property="og:url" content="https://www.soportecyclops.com.ar/blog/como-elegir-router.html">
   <meta property="og:image" content="https://www.soportecyclops.com.ar/public/images/og-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cómo elegir un router para tu casa u oficina sin pagar de más">
+  <meta name="twitter:description" content="Qué mirar de verdad al comprar, qué números de la caja son marketing, y cuándo no hace falta cambiarlo.">
+  <meta name="twitter:image" content="https://www.soportecyclops.com.ar/public/images/og-preview.jpg">
   
   <link rel="canonical" href="https://www.soportecyclops.com.ar/blog/como-elegir-router.html">
   
@@ -40,12 +46,13 @@
   <link rel="stylesheet" href="/css/nav.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
 
   <!-- TU NAVBAR EXACTA -->
-  <nav class="navbar" id="navbar">
+  <nav class="navbar" id="navbar" aria-label="Principal">
     <div class="nav-container">
-      <a href="/" class="logo" aria-label="Soporte Cyclops - Inicio">
-        <img src="/public/images/logo-icon.png" alt="Soporte Cyclops" width="47" height="48">
+      <a href="/" class="logo">
+        <img src="/public/images/logo-icon.png" alt="" width="47" height="48">
         <span class="logo-text">Soporte<strong>Cyclops</strong></span>
       </a>
       <ul class="nav-menu" id="navMenu">
@@ -57,8 +64,8 @@
           <span class="nav-link" role="button" tabindex="0" aria-haspopup="true"><i class="fas fa-user-circle"></i>Accesos <i class="fas fa-chevron-down"></i></span>
           <div class="dropdown-menu">
             <a href="/login.html" class="dropdown-item" id="navSoporteLink" rel="nofollow"><i class="fas fa-tools"></i><span>Soporte Técnico<small>Gestión de tickets</small></span></a>
-            <a href="https://consorcio.soportecyclops.com.ar/login" target="_blank" rel="noopener" class="dropdown-item"><i class="fas fa-building"></i><span>Consorcios<small>Plataforma para edificios</small></span></a>
-            <a href="https://tienda.soportecyclops.com.ar/#login" target="_blank" rel="noopener" class="dropdown-item"><i class="fas fa-store"></i><span>Sistema Pronto<small>Gestión ERP Pymes</small></span></a>
+            <a href="https://consorcio.soportecyclops.com.ar/login" target="_blank" rel="nofollow noopener" class="dropdown-item"><i class="fas fa-building"></i><span>Consorcios<small>Plataforma para edificios</small></span></a>
+            <a href="https://tienda.soportecyclops.com.ar/#login" target="_blank" rel="nofollow noopener" class="dropdown-item"><i class="fas fa-store"></i><span>Sistema Pronto<small>Gestión ERP Pymes</small></span></a>
           </div>
         </li>
         <li><a href="/#contacto" class="nav-link nav-cta">Contacto</a></li>
@@ -91,7 +98,7 @@
 
   <div class="layout">
     <!-- ACÁ SE INYECTA EL CONTENIDO DEL ARTÍCULO (.md) -->
-    <main class="content">
+    <main id="main" class="content">
       <p>El router que te dejó el proveedor de internet cumple, pero es un equipo de gama básica pensado para el costo, no para tu casa ni tu oficina. Cuando aparecen zonas sin señal, cortes al hacer videollamadas o lentitud con varios dispositivos, muchas veces el problema es ese equipo. Esta guía es para elegir bien sin pagar de más.</p>
 <h2 id="sec-1">Lo primero: ¿necesitás cambiarlo?</h2>
 <ul>
@@ -147,7 +154,7 @@
     <aside class="sidebar">
       <div class="side-card">
         <h4><i class="fas fa-list-ul"></i> En este artículo</h4>
-        <nav class="toc">
+        <nav class="toc" aria-label="Índice del artículo">
           <!-- El JS genera esto automáticamente leyendo los H2 -->
         </nav>
       </div>

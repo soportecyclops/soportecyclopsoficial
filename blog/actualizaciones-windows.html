@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Actualizaciones de Windows: por qué no conviene postergarlas seis meses | Soporte Cyclops</title>
   
-  <link rel="icon" href="/public/images/logo-icon.png" type="image/png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/public/images/icon-192.png">
+  <link rel="apple-touch-icon" href="/public/images/apple-touch-icon.png">
   <meta name="description" content="Los tres tipos de actualización, cómo manejarlas sin que te compliquen y qué hacer si rompen algo.">
   
   <!-- Open Graph / Redes Sociales -->
@@ -14,6 +16,10 @@
   <meta property="og:description" content="Los tres tipos de actualización, cómo manejarlas sin que te compliquen y qué hacer si rompen algo.">
   <meta property="og:url" content="https://www.soportecyclops.com.ar/blog/actualizaciones-windows.html">
   <meta property="og:image" content="https://www.soportecyclops.com.ar/public/images/og-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Actualizaciones de Windows: por qué no conviene postergarlas seis meses">
+  <meta name="twitter:description" content="Los tres tipos de actualización, cómo manejarlas sin que te compliquen y qué hacer si rompen algo.">
+  <meta name="twitter:image" content="https://www.soportecyclops.com.ar/public/images/og-preview.jpg">
   
   <link rel="canonical" href="https://www.soportecyclops.com.ar/blog/actualizaciones-windows.html">
   
@@ -40,12 +46,13 @@
   <link rel="stylesheet" href="/css/nav.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
 
   <!-- TU NAVBAR EXACTA -->
-  <nav class="navbar" id="navbar">
+  <nav class="navbar" id="navbar" aria-label="Principal">
     <div class="nav-container">
-      <a href="/" class="logo" aria-label="Soporte Cyclops - Inicio">
-        <img src="/public/images/logo-icon.png" alt="Soporte Cyclops" width="47" height="48">
+      <a href="/" class="logo">
+        <img src="/public/images/logo-icon.png" alt="" width="47" height="48">
         <span class="logo-text">Soporte<strong>Cyclops</strong></span>
       </a>
       <ul class="nav-menu" id="navMenu">
@@ -57,8 +64,8 @@
           <span class="nav-link" role="button" tabindex="0" aria-haspopup="true"><i class="fas fa-user-circle"></i>Accesos <i class="fas fa-chevron-down"></i></span>
           <div class="dropdown-menu">
             <a href="/login.html" class="dropdown-item" id="navSoporteLink" rel="nofollow"><i class="fas fa-tools"></i><span>Soporte Técnico<small>Gestión de tickets</small></span></a>
-            <a href="https://consorcio.soportecyclops.com.ar/login" target="_blank" rel="noopener" class="dropdown-item"><i class="fas fa-building"></i><span>Consorcios<small>Plataforma para edificios</small></span></a>
-            <a href="https://tienda.soportecyclops.com.ar/#login" target="_blank" rel="noopener" class="dropdown-item"><i class="fas fa-store"></i><span>Sistema Pronto<small>Gestión ERP Pymes</small></span></a>
+            <a href="https://consorcio.soportecyclops.com.ar/login" target="_blank" rel="nofollow noopener" class="dropdown-item"><i class="fas fa-building"></i><span>Consorcios<small>Plataforma para edificios</small></span></a>
+            <a href="https://tienda.soportecyclops.com.ar/#login" target="_blank" rel="nofollow noopener" class="dropdown-item"><i class="fas fa-store"></i><span>Sistema Pronto<small>Gestión ERP Pymes</small></span></a>
           </div>
         </li>
         <li><a href="/#contacto" class="nav-link nav-cta">Contacto</a></li>
@@ -91,7 +98,7 @@
 
   <div class="layout">
     <!-- ACÁ SE INYECTA EL CONTENIDO DEL ARTÍCULO (.md) -->
-    <main class="content">
+    <main id="main" class="content">
       <p>"Actualizar y apagar" es el botón que todos posponen. Y hay motivos: las actualizaciones llegan en el peor momento, tardan, y de vez en cuando rompen algo. Pero postergarlas durante meses es una de las formas más comunes de terminar con un problema serio.</p>
 <div class="box box-info"><strong><i class="fas fa-lightbulb" aria-hidden="true"></i> No todas las actualizaciones son iguales</strong>Hay tres tipos: las de <strong>seguridad</strong> (mensuales, tapan agujeros que ya se están explotando), las de <strong>funciones</strong> (grandes, una o dos por año, cambian cosas del sistema) y las de <strong>controladores</strong> (para hardware específico). Las de seguridad no se postergan; las de funciones sí pueden esperar unas semanas.</div>
 <h2 id="sec-1">Por qué importan las de seguridad</h2>
@@ -139,7 +146,7 @@
     <aside class="sidebar">
       <div class="side-card">
         <h4><i class="fas fa-list-ul"></i> En este artículo</h4>
-        <nav class="toc">
+        <nav class="toc" aria-label="Índice del artículo">
           <!-- El JS genera esto automáticamente leyendo los H2 -->
         </nav>
       </div>

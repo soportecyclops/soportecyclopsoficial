@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pantalla azul en Windows: qué significa cada error | Soporte Cyclops</title>
+  <title>Pantalla azul en Windows: qué significa cada error</title>
   
-  <link rel="icon" href="/public/images/logo-icon.png" type="image/png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/public/images/icon-192.png">
+  <link rel="apple-touch-icon" href="/public/images/apple-touch-icon.png">
   <meta name="description" content="La tabla de códigos más frecuentes y el diagnóstico según cuándo aparece.">
   
   <!-- Open Graph / Redes Sociales -->
@@ -14,6 +16,10 @@
   <meta property="og:description" content="La tabla de códigos más frecuentes y el diagnóstico según cuándo aparece.">
   <meta property="og:url" content="https://www.soportecyclops.com.ar/blog/pantalla-azul-errores.html">
   <meta property="og:image" content="https://www.soportecyclops.com.ar/public/images/og-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pantalla azul en Windows: qué significa cada error">
+  <meta name="twitter:description" content="La tabla de códigos más frecuentes y el diagnóstico según cuándo aparece.">
+  <meta name="twitter:image" content="https://www.soportecyclops.com.ar/public/images/og-preview.jpg">
   
   <link rel="canonical" href="https://www.soportecyclops.com.ar/blog/pantalla-azul-errores.html">
   
@@ -40,12 +46,13 @@
   <link rel="stylesheet" href="/css/nav.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
 
   <!-- TU NAVBAR EXACTA -->
-  <nav class="navbar" id="navbar">
+  <nav class="navbar" id="navbar" aria-label="Principal">
     <div class="nav-container">
-      <a href="/" class="logo" aria-label="Soporte Cyclops - Inicio">
-        <img src="/public/images/logo-icon.png" alt="Soporte Cyclops" width="47" height="48">
+      <a href="/" class="logo">
+        <img src="/public/images/logo-icon.png" alt="" width="47" height="48">
         <span class="logo-text">Soporte<strong>Cyclops</strong></span>
       </a>
       <ul class="nav-menu" id="navMenu">
@@ -57,8 +64,8 @@
           <span class="nav-link" role="button" tabindex="0" aria-haspopup="true"><i class="fas fa-user-circle"></i>Accesos <i class="fas fa-chevron-down"></i></span>
           <div class="dropdown-menu">
             <a href="/login.html" class="dropdown-item" id="navSoporteLink" rel="nofollow"><i class="fas fa-tools"></i><span>Soporte Técnico<small>Gestión de tickets</small></span></a>
-            <a href="https://consorcio.soportecyclops.com.ar/login" target="_blank" rel="noopener" class="dropdown-item"><i class="fas fa-building"></i><span>Consorcios<small>Plataforma para edificios</small></span></a>
-            <a href="https://tienda.soportecyclops.com.ar/#login" target="_blank" rel="noopener" class="dropdown-item"><i class="fas fa-store"></i><span>Sistema Pronto<small>Gestión ERP Pymes</small></span></a>
+            <a href="https://consorcio.soportecyclops.com.ar/login" target="_blank" rel="nofollow noopener" class="dropdown-item"><i class="fas fa-building"></i><span>Consorcios<small>Plataforma para edificios</small></span></a>
+            <a href="https://tienda.soportecyclops.com.ar/#login" target="_blank" rel="nofollow noopener" class="dropdown-item"><i class="fas fa-store"></i><span>Sistema Pronto<small>Gestión ERP Pymes</small></span></a>
           </div>
         </li>
         <li><a href="/#contacto" class="nav-link nav-cta">Contacto</a></li>
@@ -91,7 +98,7 @@
 
   <div class="layout">
     <!-- ACÁ SE INYECTA EL CONTENIDO DEL ARTÍCULO (.md) -->
-    <main class="content">
+    <main id="main" class="content">
       <p>La pantalla azul asusta, pero en realidad es Windows protegiéndose: detectó algo que puede corromper datos y detuvo todo antes de que pase. Y a diferencia de lo que muchos creen, el mensaje no es genérico: el código que muestra apunta a una familia de causas bastante concreta.</p>
 <div class="box box-info"><strong><i class="fas fa-lightbulb" aria-hidden="true"></i> Lo primero que hay que anotar</strong>El texto en mayúsculas que aparece abajo, del estilo <code>MEMORY_MANAGEMENT</code> o <code>CRITICAL_PROCESS_DIED</code>. Ese código orienta el diagnóstico. Si el equipo reinicia demasiado rápido para leerlo, se puede recuperar del Visor de eventos de Windows.</div>
 <h2 id="sec-1">Los códigos más frecuentes</h2>
@@ -145,7 +152,7 @@
     <aside class="sidebar">
       <div class="side-card">
         <h4><i class="fas fa-list-ul"></i> En este artículo</h4>
-        <nav class="toc">
+        <nav class="toc" aria-label="Índice del artículo">
           <!-- El JS genera esto automáticamente leyendo los H2 -->
         </nav>
       </div>

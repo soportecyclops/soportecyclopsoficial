@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +11,10 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.soportecyclops.com.ar/herramientas/reparar-o-comprar.html">
 <meta property="og:image" content="https://www.soportecyclops.com.ar/public/images/og-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="¿Reparar o comprar? Calculadora para tu computadora">
+  <meta name="twitter:description" content="Seis preguntas y una recomendación clara: invertir en el equipo que tenés o reemplazarlo.">
+  <meta name="twitter:image" content="https://www.soportecyclops.com.ar/public/images/og-preview.jpg">
 <link rel="canonical" href="https://www.soportecyclops.com.ar/herramientas/reparar-o-comprar.html">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"¿Reparar o comprar? Calculadora de decisión","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"ARS"},"description":"Evalúa si conviene reparar o reemplazar una computadora según antigüedad, componentes, costo de reparación y soporte del sistema operativo.","publisher":{"@type":"Organization","name":"Soporte Cyclops","url":"https://www.soportecyclops.com.ar"}}
@@ -23,6 +27,7 @@
 <link rel="stylesheet" href="/css/reparar-o-comprar.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
 
 <nav class="topnav"><div class="in">
   <a href="../index.html" class="brand"><img src="../public/images/logo-icon.png" alt="">Soporte<span style="color:var(--blue)">Cyclops</span></a>
@@ -33,6 +38,7 @@
     <a href="../index.html#contacto" class="cta">Contacto</a>
   </div>
 </div></nav>
+  <main id="main">
 
 <div class="hero"><div class="in">
   <span class="tagline">Herramienta gratuita</span>
@@ -54,7 +60,7 @@
 
       <div class="row2">
         <div class="f">
-          <label>Antigüedad aproximada</label>
+          <label for="edad">Antigüedad aproximada</label>
           <select id="edad">
             <option value="1">Menos de 3 años</option>
             <option value="2" selected>3 a 5 años</option>
@@ -63,7 +69,7 @@
           </select>
         </div>
         <div class="f">
-          <label>Tipo</label>
+          <label for="tipo">Tipo</label>
           <select id="tipo">
             <option value="pc">PC de escritorio</option>
             <option value="nb" selected>Notebook</option>
@@ -72,7 +78,7 @@
       </div>
 
       <div class="f">
-        <label>¿Qué disco tiene?</label>
+        <label for="disco">¿Qué disco tiene?</label>
         <select id="disco">
           <option value="hdd">Disco mecánico (arranca lento, hace ruido leve)</option>
           <option value="ssd" selected>SSD (arranca en segundos)</option>
@@ -81,7 +87,7 @@
       </div>
 
       <div class="f">
-        <label>Memoria RAM</label>
+        <label for="ram">Memoria RAM</label>
         <select id="ram">
           <option value="4">4 GB</option>
           <option value="8" selected>8 GB</option>
@@ -91,7 +97,7 @@
       </div>
 
       <div class="f">
-        <label>¿Cuál es el problema principal?</label>
+        <label for="falla">¿Cuál es el problema principal?</label>
         <select id="falla">
           <option value="lento" selected>Anda lento, pero funciona</option>
           <option value="bateria">Batería o cargador</option>
@@ -113,7 +119,7 @@
       </div>
 
       <div class="f">
-        <label>¿Ya lo reparaste en el último año?</label>
+        <label for="prev">¿Ya lo reparaste en el último año?</label>
         <select id="prev">
           <option value="no" selected>No</option>
           <option value="si">Sí, una o más veces</option>
@@ -152,8 +158,9 @@
 
 </div>
 </div>
+  </main>
 
-<footer>
+  <footer>
   <p><a href="../index.html">soportecyclops.com.ar</a> · Diagnóstico y reparación en CABA y GBA, sin que traslades tu equipo · <a href="https://wa.me/5491151758025">+54 9 11 5175-8025</a></p>
 </footer>
 
