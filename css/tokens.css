@@ -186,3 +186,8 @@ h1, h2, h3, h4 {
 p, li, dd {
   text-wrap: pretty;
 }
+
+/* Enlace "Saltar al contenido": sólo visible al recibir foco por teclado */
+.skip-link { position: absolute; top: var(--s-2); left: var(--s-2); z-index: 1000; padding: var(--s-3) var(--s-4); min-height: var(--tap); background: var(--blue-dark); color: var(--white); border-radius: var(--radius-sm); font-weight: 700; text-decoration: none; transform: translateY(-200%); }
+.skip-link:focus { transform: translateY(0); }
+main:focus { outline: none; }

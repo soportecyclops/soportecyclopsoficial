@@ -36,7 +36,7 @@ pendiente. Leerlo al empezar; actualizarlo al terminar.
 ## Estructura
 
 - `index.html` y páginas de nivel raíz: públicas
-- `blog/<slug>/index.html`: 337 artículos, mismo esqueleto
+- `blog/<slug>/index.html`: 82 artículos, mismo esqueleto
 - `herramientas/`: calculadoras interactivas (tienen su `base.css`)
 - `css/tokens.css`: fuente única de tokens
 - `css/main.css`: hoja de la home (ojo: tiene BOM y mojibake por arreglar)

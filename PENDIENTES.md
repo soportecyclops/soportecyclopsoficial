@@ -203,3 +203,30 @@ cambiados y siempre los guarda en LF.
 Herramientas de verificación usadas (scratchpad, no versionadas): capturas
 y diferencia de píxeles con la librería Playwright del repo; el MCP de
 Playwright no conectó en esta sesión.
+
+## Auditoría SEO / accesibilidad — 2026-12-03
+
+Informe completo: `AUDITORIA-SEO-2026-12-03.md` (en `C:\Webs`).
+
+### Hecho en el repo
+- Enlace «Saltar al contenido» + `<main id="main">` en las páginas públicas; `lang es-AR`.
+- Logo: nombre accesible = texto visible; `aria-label` en los `<nav>` cuando hay más de uno.
+- Contraste: pie, `.mod-nota`, `.verified`, etiquetas de sección, botones de compartir.
+- JSON-LD del negocio unificado (`@id` `#negocio`), `Service` en servicios-hogares, metas/OG/Twitter completas.
+- Íconos: `favicon.ico` (48), `icon-192`, `apple-touch-icon`, `logo-512` (escalados desde 54×56: conviene un logo mayor/vectorial).
+- `sitemap.xml`: sin `soporte.html` (noindex), con `lastmod` desde git. Canónica de `/blog/` corregida.
+- `vercel.json`: cabeceras de seguridad, `X-Robots-Tag` en páginas privadas, caché de `/public/`.
+
+### Pendiente (depende del dueño / fuera del repo)
+- Presentar el sitemap en Search Console y Bing Webmaster.
+- Redirección apex → www: pasar de 307 a 301/308 (Vercel/Cloudflare).
+- `consorcio.` y `tienda.`: `X-Robots-Tag: noindex` en Cloudflare; no exponer el servidor de desarrollo de consorcio.
+- Analítica (GA4 / Clarity / Cloudflare Web Analytics): hace falta el ID.
+- Perfil de Google Business: categorías, área de servicio, horarios, enlace con UTM, reseñas, publicaciones.
+- Landings por zona (mayor palanca de alcance): requieren zonas y casos reales.
+
+### Pendiente en el código
+- Orden de encabezados (h4 tras h2) en servicios*, presencia-web, nosotros, faq, opiniones.
+- Landmarks `region` en héroes de blog, banner de cookies y botón de WhatsApp.
+- Contraste: botón `#wa` de almacenamiento-camaras, `.sel .d`, login.
+- Rendimiento: precarga de la imagen LCP de nosotros, Font Awesome/Google Fonts autoalojados.

@@ -115,7 +115,7 @@
     .mod-card h3{font-family:'Space Grotesk',sans-serif;font-size:var(--t-h3);font-weight:800;color:var(--blue-dark,var(--blue-dark));margin-bottom:8px}
     .mod-card p{font-size:var(--t-small);color:var(--gray-500);line-height:1.65;margin-bottom:12px}
     .mod-precio{display:inline-block;background:#eff6ff;color:var(--blue-hover);font-weight:800;font-size:var(--t-small);padding:5px 13px;border-radius:20px}
-    .mod-nota{font-size:var(--t-label);color:var(--gray-400);margin-top:10px;display:block}
+    .mod-nota{font-size:var(--t-label);color:var(--gray-500);margin-top:10px;display:block}
     .mod-badge{position:absolute;top:14px;right:14px;background:#dcfce7;color:#166534;font-size:var(--t-label);font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:10px}
     .confianza-strip{margin-top:26px;background:var(--blue-dark,var(--blue-dark));border-radius:16px;padding:26px 28px;color:white;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
     .conf-item{display:flex;gap:12px;align-items:flex-start}

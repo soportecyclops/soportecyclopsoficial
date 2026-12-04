@@ -991,7 +991,7 @@ footer {
 }
 .footer-section p {
     font-size: var(--t-small);
-    opacity: 0.7;
+    opacity: 0.85;
     line-height: 1.65;
 }
 .footer-section ul { list-style: none; }
@@ -1029,7 +1029,7 @@ footer {
     padding-top: 24px;
     text-align: center;
     font-size: var(--t-label);
-    opacity: 0.5;
+    opacity: 0.8;
 }
 
 /* ===================== WHATSAPP FLOAT ===================== */
@@ -2128,3 +2128,5 @@ a.pain-chip:hover::after{opacity:.7;margin-left:13px}
     .proceso-paso h3, .proceso-paso p { grid-column: 1; }
     .aporta { padding: var(--s-5); }
 }
+
+.garantias-strip .section-tag { color: var(--blue-200); }
