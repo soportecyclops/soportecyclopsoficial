@@ -28,6 +28,24 @@ corresponde; esto es un técnico con nombre, no una corporación.
 "líderes en", "de vanguardia", "experiencia 360". Em-dash decorativo.
 Frases de tres golpes ("Rápido. Seguro. Confiable.").
 
+**Señales de texto generado (16/12/2026, de "Signs of AI writing" de
+Wikipedia).** Evitar en cualquier texto nuevo del sitio, metas y JSON-LD:
+- Inflar la importancia: "es un testimonio de", "juega un rol clave",
+  "marca un antes y un después", "refleja", "subraya", "destaca".
+- Cierres con gerundio que comentan: "..., garantizando tu tranquilidad",
+  "..., aportando valor".
+- Vocabulario de IA: "clave", "crucial", "fundamental", "robusto",
+  "integral", "potenciar", "sumergirse", "panorama", "vibrante", "meticuloso".
+- "No solo X, sino también Y", "no es X, es Y", "X en lugar de Y" en serie.
+- Regla de tres por costumbre (tres adjetivos, tres sustantivos, tres frases).
+- Atribuciones vagas: "los expertos dicen", "según estudios".
+- Em-dash como coma; títulos en Mayúscula Inicial En Cada Palabra; negrita
+  de adorno; listas con encabezado en negrita en cada ítem; comillas curvas
+  en el código.
+- Frases de chat: "¡Claro!", "espero que te sirva", "en resumen", "en conclusión".
+- Usar "sirve como" o "cuenta con" donde va "es" o "tiene".
+Lo que va: verbo simple, dato concreto, una idea por oración.
+
 **Permitido y buscado**: el dato concreto. "11 años en infraestructura
 corporativa". "Vamos a tu casa". "Presupuesto antes de tocar nada".
 "Si no se arregla, no se cobra" (si es verdad).
