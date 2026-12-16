@@ -109,6 +109,18 @@ check('alta con email inválido: se guarda sin correo', x.ok === true);
 let ultimo; for (let i = 0; i < 70; i++) ultimo = post({}, { email:'otro' + i + '@ejemplo.com' });
 check('alta de diagnóstico: corta pasado el tope por hora', ultimo.ok === false && ultimo.error === 'demasiados_pedidos', ultimo);
 
+// v4.6, segunda parte: limpieza de lo que manda el chatbot público
+// (XSS almacenado en el panel de admin e inyección de fórmulas en Sheets).
+const l = ctx.limpiarDiagPublico_({ severidad: '<img src=x onerror=alert(1)>', nombre: '=IMPORTXML("http://x","//a")',
+  sintoma: 'a'.repeat(5000), pasos: ['=1+1', 'ok'], estado: 'cerrado', diagNum: 'DIAG-FALSO', extra: { a: 1 } });
+check('severidad desconocida pasa a "media"', l.severidad === 'media', l.severidad);
+check('fórmula neutralizada con apóstrofo', l.nombre.startsWith("'="), l.nombre.slice(0, 12));
+check('texto recortado a 2000', l.sintoma.length === 2000);
+check('fórmula neutralizada dentro de listas', l.pasos[0] === "'=1+1");
+check('estado y número no los pone el visitante', !('estado' in l) && !('diagNum' in l));
+check('objetos anidados descartados', !('extra' in l));
+check('severidad válida se conserva', ctx.limpiarDiagPublico_({ severidad: 'ALTA' }).severidad === 'alta');
+
 const antes = llamadasGoogle;
 get({ action:'admin_llamados', credential:'TOK_ADMIN' }); get({ action:'admin_llamados', credential:'TOK_ADMIN' });
 check('token en caché: no vuelve a consultar a Google', llamadasGoogle === antes, { llamadas: llamadasGoogle - antes });

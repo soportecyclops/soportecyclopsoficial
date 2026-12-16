@@ -276,9 +276,18 @@ Todo sigue en el historial de git si hace falta recuperarlo.
 - Cloudflare: Email Address Obfuscation apagada (generaba el enlace roto `/cdn-cgi/l/email-protection` en todas las páginas y el script `email-decode.min.js`). Minimum TLS Version subida de 1.0 a 1.2.
 - Informe Wakaris revisado con causa y arreglo de los 13 hallazgos: `C:\Webs\INFORME-WAKARIS-2026-12-16.md`.
 
+### Panel de admin — 2026-12-16 (sin commit)
+- **Roto en producción**: todas las acciones admin devuelven `error_verificacion` y el panel muestra todo en cero. Causa: Google rechaza `UrlFetchApp.fetch` ("No cuentas con el permiso … script.external_request"); el `catch` de `verificarToken_` lo convertía en `error_verificacion`. Pasa con las versiones publicadas (v4.3 y v4.2), no con la v4.6, que no está publicada.
+- `Code.gs`: nueva `autorizarPermisos()` para disparar la pantalla de permisos desde el editor.
+- XSS almacenado corregido: la severidad del chatbot público se mostraba sin escapar en el panel (`badgeSev`/`badgeEstado`) y podía robar el ID token de admin. `admin.html` escapa y limpia clases (`claseSegura`); `Code.gs` limpia lo público con `limpiarDiagPublico_` y `textoSeguro_` (fórmulas de Sheets, largo, severidad válida, estado y número los pone el servidor). Prueba: 27/27.
+- `admin.html` avisa una vez si el servidor no puede verificar, en vez de mostrar ceros.
+
+- **Resuelto el mismo día**: permisos aceptados por el dueño (`autorizarPermisos` respondió 400, lo esperado). `Code.gs` v4.6 pegado en el proyecto "Soporte Cyclops Diags" (idéntico al repo, comprobado por hash; `Portal.gs` sin tocar) y publicado como **versión 18** en las dos implementaciones: "v4.6 seguridad 16122026" (`AKfycbzl…`, admin y chatbot) y "Versión 10" (`AKfycbwY…`, login, portal y blog). Las dos responden `Cyclops API v4.6`; el panel volvió a traer datos (21 diagnósticos, 2 citas, 7 clientes) y el portal responde. `login.html` ya no manda el `&email=` de transición.
+- Quedan otras 4 implementaciones activas en el proyecto con versiones viejas ("Sin título" v16, "Code v4.2" v14 `AKfycbxLAM…`, "Admin apps script" v9, "v2.4 - Fix PDF" v8). Ningún archivo del repo las usa; siguen exponiendo código anterior. Archivarlas si nada externo las llama.
+
 ### Pendiente (dueño)
-- **Publicar `Code.gs` v4.6** (seguridad, hecho en el repo el 16/12, sin publicar). Pasos: abrir el proyecto en script.google.com, comprobar que tenga el archivo con `portalGet_`/`portalPost_` (no está en el repo), pegar `Code.gs`, y en Implementar > Gestionar implementaciones editar **las dos** implementaciones con "Nueva versión" (no crear una nueva: cambiaría la URL). Comprobar abriendo cada URL `/exec` sin parámetros: tiene que decir `Cyclops API v4.6`. Al 16/12 respondían v4.3 (`AKfycbzl…`, admin y chatbot) y **v4.2** (`AKfycbwY…`, login, portal y blog).
-- Después de publicar: quitar el `&email=` de transición en `login.html` (`onGoogleSignIn`, está comentado).
+- ~~**Publicar `Code.gs` v4.6**~~ (hecho el 16/12, ver arriba) (seguridad, hecho en el repo el 16/12, sin publicar). Pasos: abrir el proyecto en script.google.com, comprobar que tenga el archivo con `portalGet_`/`portalPost_` (no está en el repo), pegar `Code.gs`, y en Implementar > Gestionar implementaciones editar **las dos** implementaciones con "Nueva versión" (no crear una nueva: cambiaría la URL). Comprobar abriendo cada URL `/exec` sin parámetros: tiene que decir `Cyclops API v4.6`. Al 16/12 respondían v4.3 (`AKfycbzl…`, admin y chatbot) y **v4.2** (`AKfycbwY…`, login, portal y blog).
+- ~~Quitar el `&email=` de transición en `login.html`~~ (hecho el 16/12).
 - Política de privacidad: titular, CUIT y domicilio (Ley 25.326, art. 6).
 - Aviso de cookies: el texto dice que se analiza tráfico con cookies y no es así; corregir o quitar.
 - Imagen del héroe (`foto-tecnico-rack.jpg`, 208 KB) en AVIF/WebP con `srcset`: LCP móvil 3,3 s.

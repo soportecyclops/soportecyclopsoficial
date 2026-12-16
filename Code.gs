@@ -226,6 +226,8 @@ function doPost(e) {
     // que prueba varias veces.
     var puedeEnviarMail = emailDiag && dentroDelLimite_("mail_" + emailDiag, 3, 86400);
 
+    payload = limpiarDiagPublico_(payload);
+
     var diagNum = generarDiagNumServidor();
     payload.diagNum = diagNum;
 
@@ -409,6 +411,20 @@ function verificarCredencial_(cred) {
 // librería de JWT/RSA y bajar las claves públicas de Google y validarlas a
 // mano es código delicado. tokeninfo es el endpoint oficial de Google y
 // valida firma y vencimiento; acá se revisan audiencia, emisor y email.
+// ── Permisos (16/12/2026) ────────────────────────────────────────────
+// El 16/12 el panel de admin mostraba todo en cero: cada acción devolvía
+// "error_verificacion" porque Google rechazaba UrlFetchApp.fetch con "No
+// cuentas con el permiso ... script.external_request". El script se ejecuta
+// como el dueño, y el dueño nunca había aceptado ese permiso (o Google lo
+// revocó). Las versiones publicadas no piden permisos solas: hay que correr
+// una función desde el editor para que aparezca la pantalla de Google.
+// Para eso existe esta función: elegirla en el editor, "Ejecutar", aceptar.
+// No toca la planilla ni manda correos; sólo consulta una URL pública.
+function autorizarPermisos() {
+  var r = UrlFetchApp.fetch("https://oauth2.googleapis.com/tokeninfo?id_token=x", { muteHttpExceptions: true });
+  Logger.log("UrlFetchApp OK, respuesta " + r.getResponseCode() + " (400 es lo esperado: el token es de prueba)");
+}
+
 // La caché (5 min como mucho, nunca más allá del vencimiento) evita una
 // llamada a Google por cada pedido del panel. La clave es el SHA-256 del
 // token, no el token, para no dejarlo guardado en texto plano.
@@ -456,6 +472,44 @@ function dentroDelLimite_(clave, maximo, ventanaSeg) {
   var n = Number(cache.get("lim_" + clave) || 0) + 1;
   cache.put("lim_" + clave, String(n), ventanaSeg);
   return n <= maximo;
+}
+
+// v4.6: todo lo que manda el chatbot público pasa por acá antes de tocar la
+// hoja, el PDF o el correo. Por qué hace falta:
+// - XSS almacenado: el panel de admin mostraba la severidad sin escapar. Un
+//   visitante podía mandar código en ese campo, que corría en la sesión del
+//   admin y se llevaba su ID token. El panel ya escapa (admin.html v4.6),
+//   pero se corta también acá: si algún día otra pantalla olvida escapar,
+//   el dato ya viene limpio.
+// - Inyección de fórmulas: setValue("=IMPORTXML(...)") crea una fórmula
+//   en Sheets que puede mandar datos de la planilla a un servidor ajeno.
+//   Se antepone un apóstrofo, que Sheets toma como "esto es texto".
+// - Tamaño: un texto de varios MB llenaba la hoja y el PDF. 2000
+//   caracteres alcanza de sobra para cualquier respuesta del chatbot.
+// Opción descartada: rechazar el pedido si trae algo raro. El chatbot lo
+// usan clientes reales; se prefiere guardar el dato limpio y no perderlo.
+var SEVERIDADES_ = { baja: 1, media: 1, alta: 1, critica: 1 };
+
+function textoSeguro_(v, max) {
+  var s = String(v == null ? "" : v).slice(0, max || 2000);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return s;
+}
+
+function limpiarDiagPublico_(p) {
+  var limpio = {};
+  Object.keys(p || {}).forEach(function (k) {
+    var v = p[k];
+    if (Array.isArray(v)) limpio[k] = v.slice(0, 30).map(function (x) { return textoSeguro_(x, 500); });
+    else if (v !== null && typeof v === "object") return;   // no se esperan objetos anidados
+    else limpio[k] = textoSeguro_(v, 2000);
+  });
+  var sev = String(limpio.severidad || "").toLowerCase();
+  limpio.severidad = SEVERIDADES_[sev] ? sev : "media";
+  // Estado y número los pone el servidor, nunca el visitante.
+  delete limpio.estado;
+  delete limpio.diagNum;
+  return limpio;
 }
 
 // Lo usa registro_cliente para no pisar datos de un cliente que ya existe.
@@ -1393,19 +1447,21 @@ function registro_cliente(p) {
   // datos propios con la cuenta de Google, que es donde corresponde.
   if (clienteExiste_(email)) return jsonResponse({ ok: true });
 
+  // v4.6: textoSeguro_ por la misma razón que en el chatbot (fórmulas y
+  // tamaño): es un formulario público que escribe directo en la hoja.
   actualizarPerfilCompleto({
     email: email,
-    nombre: nombre,
-    telefono: telefono,
-    direccion: p.direccion || "",
-    localidad: p.localidad || "",
-    cp: p.cp || "",
-    empresa: p.empresa || "",
-    nota: p.nota || ""
+    nombre: textoSeguro_(nombre, 200),
+    telefono: textoSeguro_(telefono, 50),
+    direccion: textoSeguro_(p.direccion || "", 300),
+    localidad: textoSeguro_(p.localidad || "", 100),
+    cp: textoSeguro_(p.cp || "", 20),
+    empresa: textoSeguro_(p.empresa || "", 200),
+    nota: textoSeguro_(p.nota || "", 1000)
   });
 
   var busq = buscarEnAccesos('cliente', email);
-  if (!busq.encontrado) getHojaAccesos('cliente').appendRow([nombre, email]);
+  if (!busq.encontrado) getHojaAccesos('cliente').appendRow([textoSeguro_(nombre, 200), email]);
 
   return jsonResponse({ ok: true });
 }

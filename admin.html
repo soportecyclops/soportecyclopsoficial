@@ -824,7 +824,7 @@ function initApp() {
   // Sidebar user
   const av = document.getElementById('sbAvatar');
   av.innerHTML = adminUser.picture
-    ? `<img src="${adminUser.picture}" alt="${esc(adminUser.name)}">`
+    ? `<img src="${esc(adminUser.picture)}" alt="${esc(adminUser.name)}">`
     : adminUser.name.charAt(0);
   document.getElementById('sbUserName').textContent = adminUser.name.split(' ')[0];
 
@@ -905,6 +905,14 @@ function revisarSesion(d) {
     showToast('Tu sesión venció. Volvé a iniciar sesión.', 'error');
     sessionStorage.removeItem('cyclops_user');
     setTimeout(() => { window.location.href = 'login.html'; }, 1500);
+  } else if (d && d.error === 'error_verificacion' && !revisarSesion.avisado) {
+    // 16/12/2026: el Apps Script no pudo consultar a Google (le faltaba el
+    // permiso de UrlFetchApp) y el panel mostraba todo en cero sin decir
+    // nada, como si no hubiera datos. No es la sesión del usuario: no se lo
+    // manda al login, se avisa una vez por carga para no tapar la pantalla
+    // con un aviso por cada pedido que falla.
+    revisarSesion.avisado = true;
+    showToast('El servidor no pudo verificar la sesión: los datos no se cargaron. Revisá los permisos del Apps Script.', 'error');
   }
   return d;
 }
@@ -1088,7 +1096,7 @@ function renderRecentCitas() {
     ? `<div class="table-empty"><i class="fas fa-calendar"></i>Sin citas próximas</div>`
     : `<table><thead><tr><th>Fecha</th><th>Cliente</th><th>Estado</th></tr></thead><tbody>
         ${upcoming.map(c=>`<tr>
-          <td style="font-size:var(--t-label);white-space:nowrap">${formatFechaCorta(c.fecha)} ${c.hora||''}</td>
+          <td style="font-size:var(--t-label);white-space:nowrap">${formatFechaCorta(c.fecha)} ${esc(c.hora||'')}</td>
           <td>${esc(c.nombre||'—')}</td>
           <td>${badgeEstado(c.estado||'pendiente')}</td>
         </tr>`).join('')}
@@ -1350,10 +1358,10 @@ function renderCitasTable(citas) {
       <thead><tr><th>Fecha / Hora</th><th>Cliente</th><th>Servicio</th><th>Dirección</th><th>Estado</th><th>N° Diag</th><th>Acciones</th></tr></thead>
       <tbody>
         ${citas.map((c,i)=>`<tr>
-          <td style="white-space:nowrap;font-size:var(--t-label)"><strong>${formatFechaCorta(c.fecha)}</strong><br><span style="color:var(--gray-400)">${c.hora||''}</span></td>
+          <td style="white-space:nowrap;font-size:var(--t-label)"><strong>${formatFechaCorta(c.fecha)}</strong><br><span style="color:var(--gray-400)">${esc(c.hora||'')}</span></td>
           <td>
             <div style="font-weight:600;font-size:var(--t-small)">${esc(c.nombre||'—')}</div>
-            <div style="font-size:var(--t-label);color:var(--gray-400)">${esc(c.telefono||'')} ${c.email?'· '+c.email:''}</div>
+            <div style="font-size:var(--t-label);color:var(--gray-400)">${esc(c.telefono||'')} ${c.email?'· '+esc(c.email):''}</div>
           </td>
           <td style="font-size:var(--t-label);max-width:160px">${esc(c.servicio||'—')}</td>
           <td style="font-size:var(--t-label);color:var(--gray-500)">${esc(c.direccion||'—')}</td>
@@ -2060,7 +2068,7 @@ function renderLlamadosTable(data) {
       <thead><tr><th>Fecha/Hora</th><th>Tipo</th><th>Cliente</th><th>Contacto</th><th>Notas</th></tr></thead>
       <tbody>
         ${data.map(l=>`<tr>
-          <td style="white-space:nowrap;font-size:var(--t-label)">${formatFechaCorta(l.fecha)} ${l.hora||''}</td>
+          <td style="white-space:nowrap;font-size:var(--t-label)">${formatFechaCorta(l.fecha)} ${esc(l.hora||'')}</td>
           <td>${iconos[l.tipo]||'📞'} <span style="font-size:var(--t-label);text-transform:capitalize">${esc(l.tipo||'llamado')}</span></td>
           <td style="font-weight:600;font-size:var(--t-small)">${esc(l.nombre||'—')}</td>
           <td style="font-size:var(--t-label);color:var(--gray-500)">${esc(l.contacto||'—')}</td>
@@ -2151,16 +2159,28 @@ function formatFechaCorta(str) {
   } catch(e) { return s.substring(0,10); }
 }
 
+// v4.6 (16/12/2026): estado y severidad llegan de la planilla, y la
+// severidad la escribía el chatbot público tal cual la mandaba el
+// visitante. Antes el valor desconocido se insertaba sin escapar (y dentro
+// del atributo class), así que un diagnóstico armado a mano podía ejecutar
+// código en esta sesión y llevarse el ID token de admin de sessionStorage.
+// Ahora: la clase sólo admite letras, números y guiones, y el texto se
+// escapa. El servidor (Code.gs v4.6, limpiarDiagPublico_) también filtra,
+// pero esta pantalla no depende de eso: las filas viejas ya están guardadas.
+function claseSegura(s) {
+  return String(s || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+}
+
 function badgeEstado(estado) {
-  const e = (estado||'').toLowerCase().replace(/\s+/g,'-');
+  const e = claseSegura((estado||'').replace(/\s+/g,'-'));
   const labels = { nuevo:'Nuevo', pendiente:'Pendiente', confirmada:'Confirmada', 'en-proceso':'En proceso', completada:'Completada', resuelto:'Resuelto', cerrado:'Cerrado', cancelada:'Cancelada' };
-  return `<span class="badge badge-${e}">${labels[e]||estado}</span>`;
+  return `<span class="badge badge-${e}">${labels[e]||esc(estado)}</span>`;
 }
 
 function badgeSev(sev) {
-  const s = (sev||'media').toLowerCase();
+  const s = claseSegura(sev||'media');
   const labels = { critica:'🔴 Crítica', alta:'🟠 Alta', media:'🟡 Media', baja:'🟢 Baja' };
-  return `<span class="badge badge-${s}">${labels[s]||sev}</span>`;
+  return `<span class="badge badge-${s}">${labels[s]||esc(sev)}</span>`;
 }
 
 function startClock() {
@@ -2299,7 +2319,7 @@ function pintarSemana() {
     html += `<div class="sem-dia ${esHoy ? 'hoy' : ''}">
       <div class="d">${DIAS_COR[d.getDay()]}</div><div class="n">${d.getDate()}</div>` +
       (delDia.length
-        ? delDia.map(c => `<div class="sem-cita ${(c.estado||'pendiente').toLowerCase()}" onclick="editarCita(${c.rowIndex})" title="${esc(c.servicio||'')}">
+        ? delDia.map(c => `<div class="sem-cita ${claseSegura(c.estado||'pendiente')}" onclick="editarCita(${c.rowIndex})" title="${esc(c.servicio||'')}">
             <b>${esc(c.hora || '')} · ${esc((c.nombre || c.email || '').split(' ')[0])}</b>
             <span>${esc((c.servicio || '').substring(0, 22))}</span></div>`).join('')
         : '<div class="sem-vacio">—</div>') +
@@ -2376,7 +2396,7 @@ function verCliente(email) {
       d.map(x => `<tr><td><a href="#" onclick="verDiag('${esc(x.diagNum)}');return false">${esc(x.diagNum)}</a></td>
         <td style="white-space:nowrap">${esc(x.fecha || '')}</td>
         <td>${esc((x.sintoma || x.resumen || '').substring(0, 60))}</td>
-        <td><span class="badge badge-${(x.estado||'nuevo').toLowerCase().replace(/ /g,'-')}">${esc(x.estado || 'nuevo')}</span></td></tr>`).join('') +
+        <td><span class="badge badge-${claseSegura((x.estado||'nuevo').replace(/ /g,'-'))}">${esc(x.estado || 'nuevo')}</span></td></tr>`).join('') +
       '</tbody></table>'
     : '<p style="padding:16px;color:var(--gray-500);font-size:var(--t-small)">Este cliente todavía no tiene tickets registrados.</p>';
   document.getElementById('clienteDetail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
