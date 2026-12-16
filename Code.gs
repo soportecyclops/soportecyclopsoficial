@@ -1,6 +1,26 @@
 // ============================================================
-// Soporte Cyclops — Apps Script v4.5
+// Soporte Cyclops — Apps Script v4.6
 // ============================================================
+// CHANGELOG v4.6 (16/12/2026, seguridad):
+// Origen: revisión de seguridad del 16/12 (informe en C:\Webs\
+// INFORME-WAKARIS-2026-12-16.md, última sección). Varias acciones respondían
+// sin credencial y exponían o dejaban modificar datos de clientes.
+// [SEC]    verificar_acceso usa el email del ID token de Google
+//          (verificarToken_), no el que llega por parámetro
+// [DEL]    diags_por_email, buscar_diag y update_perfil: sólo los usaba
+//          cliente.html (portal viejo, roto y sin enlaces), que se borró
+// [SEC]    registro_cliente: sólo crea clientes nuevos, no pisa existentes
+// [SEC]    Alta de diagnóstico: límite global por hora y 3 correos por día
+//          por destinatario
+// [SEC]    Errores internos ya no se devuelven al navegador
+// [DEL]    Acciones sin uso get_all_diags y ultimo_num (+ obtenerUltimoNumDia)
+// [DEL]    Funciones test* (testPDF y testDocumentos escribían datos reales
+//          en Drive y en la hoja Documentos cada vez que se corrían)
+// PUBLICAR: pegar este archivo en el editor de Apps Script y crear una nueva
+// versión en Implementar > Gestionar implementaciones, en LAS DOS
+// implementaciones (AKfycbzl… la usan admin y chatbot; AKfycbwY… login,
+// portal y blog). Si se crea una implementación nueva cambia la URL.
+// ------------------------------------------------------------
 // CHANGELOG v4.5:
 // [ADD]    registro_cliente: formulario público de inscripción (login.html)
 //          — obligatorios nombre/telefono/email, resto opcional
@@ -28,7 +48,6 @@
 // [KEEP]   v4.1: actualizarEstadoDiag usa colMap (robusto)
 // [KEEP]   v4.1: guardarDiagnostico usa colMap (robusto)
 // [RESTORE] enviarEmailCliente: HTML completo con resumen y adjunto (de v4.0)
-// [RESTORE] testPDF: test manual de generación de PDF (de v4.0)
 // [KEEP]   Todo el resto de v4.0 intacto
 // ============================================================
 
@@ -130,14 +149,21 @@ function listarAccesos(tipo) {
 // ── doPost ────────────────────────────────────────────────────
 function doPost(e) {
   try {
-    var _q = portalPost_(e); if (_q) return _q;
+    // portalPost_/portalGet_ (portal de clientes, preguntas del blog) están en
+    // otro archivo del proyecto de Apps Script que NO está en este repo.
+    // v4.6: se comprueba que existan antes de llamarlas. Si alguien pega este
+    // archivo en un proyecto sin ese otro archivo, falla sólo el portal y no
+    // todo el script (admin, chatbot y login seguirían andando).
+    var _q = (typeof portalPost_ === "function") ? portalPost_(e) : null; if (_q) return _q;
 
     var raw     = e.parameter.payload || (e.postData && e.postData.contents) || "{}";
     var payload = JSON.parse(raw);
 
+    // v4.6: "update_perfil" se quitó (ver el comentario en doGet). Si llega
+    // un pedido con ese action_type cae en el alta de diagnóstico de abajo,
+    // que tiene límite de pedidos; por eso se rechaza acá explícitamente.
     if (payload.action_type === "update_perfil") {
-      actualizarPerfilCompleto(payload);
-      return jsonResponse({ ok: true });
+      return jsonResponse({ ok: false, error: "accion_retirada" });
     }
 
     if (payload.action_type === "update_estado") {
@@ -175,7 +201,31 @@ function doPost(e) {
     if (actionAdmin === "eliminar_documento")   return admin_eliminar_documento(e.parameter);
     if (actionAdmin === "registro_cliente")     return registro_cliente(e.parameter);
 
-    // Guardar diagnóstico nuevo desde chatbot
+    // Guardar diagnóstico nuevo desde chatbot. Tiene que ser público (lo usa
+    // cualquier visitante sin cuenta), así que no se puede pedir credencial.
+    // Riesgo que se cubre: cada alta crea un PDF en Drive y manda un correo
+    // con adjunto desde la cuenta de Google al email que escriba el visitante.
+    // Sin límite, un script podía usar la cuenta para mandar spam (y que
+    // Gmail la bloquee: el tope de una cuenta personal es ~100 correos/día).
+    //
+    // 60 altas por hora en total: el uso real es de unas pocas por día, así
+    // que 60 no lo toca nunca y corta un abuso antes de llegar al tope de
+    // Gmail. Se eligió un tope global y no por IP porque Apps Script no
+    // expone la IP del visitante.
+    if (!dentroDelLimite_("diag_global", 60, 3600)) {
+      return jsonResponse({ ok: false, error: "demasiados_pedidos" });
+    }
+    // Antes se aceptaba cualquier texto (incluido "No provisto"); ahora sólo
+    // un email con forma de email, el resto se trata como "sin email".
+    var emailDiag = String(payload.email || "").toLowerCase().trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailDiag)) emailDiag = "";
+    // Como mucho 3 correos por día a una misma dirección. Pasado el tope el
+    // diagnóstico se guarda igual (el cliente real no pierde nada: lo ve en
+    // pantalla y le llega al técnico); sólo no se le reenvía el PDF. Se
+    // prefirió esto a rechazar el alta para no romperle el chatbot a alguien
+    // que prueba varias veces.
+    var puedeEnviarMail = emailDiag && dentroDelLimite_("mail_" + emailDiag, 3, 86400);
+
     var diagNum = generarDiagNumServidor();
     payload.diagNum = diagNum;
 
@@ -190,13 +240,13 @@ function doPost(e) {
     payload.pdf_url = pdfUrl;
     guardarDiagnostico(payload);
 
-    if (payload.email && payload.email !== "No provisto" && payload.email !== "") {
+    if (emailDiag) {
       actualizarCliente(payload);
       if (AUTO_REGISTRO) {
-        var busq = buscarEnAccesos('cliente', payload.email);
-        if (!busq.encontrado) getHojaAccesos('cliente').appendRow([payload.nombre || "", payload.email]);
+        var busq = buscarEnAccesos('cliente', emailDiag);
+        if (!busq.encontrado) getHojaAccesos('cliente').appendRow([payload.nombre || "", emailDiag]);
       }
-      if (pdfBlob && payload.email) {
+      if (pdfBlob && puedeEnviarMail) {
         try { enviarEmailCliente(payload, pdfBlob); } catch (mailErr) { Logger.log("Email error: " + mailErr.toString()); }
       }
     }
@@ -204,20 +254,24 @@ function doPost(e) {
     return jsonResponse({ ok: true, diagNum: diagNum, pdfUrl: pdfUrl });
 
   } catch (err) {
+    // El detalle queda en el registro de ejecuciones de Apps Script. Al
+    // navegador va un código genérico: el texto del error podía mostrar
+    // nombres de hojas, columnas o rutas internas.
     Logger.log("doPost error: " + err.toString());
-    return jsonResponse({ ok: false, error: err.toString() });
+    return jsonResponse({ ok: false, error: "error_interno" });
   }
 }
 
 // ── doGet ─────────────────────────────────────────────────────
 function doGet(e) {
-  var _p = portalGet_(e); if (_p) return _p;
+  // Ver el comentario de portalPost_ en doPost.
+  var _p = (typeof portalGet_ === "function") ? portalGet_(e) : null; if (_p) return _p;
 
   var action = e && e.parameter && e.parameter.action;
 
   // SEC: lecturas de administración exigen credential de admin
   var ACCIONES_ADMIN_GET = {
-    get_all_diags: 1, admin_todos_diags: 1, admin_todas_citas: 1, admin_llamados: 1,
+    admin_todos_diags: 1, admin_todas_citas: 1, admin_llamados: 1,
     get_clientes_autorizados: 1, get_admins: 1, siguiente_numero_doc: 1,
     listar_documentos: 1, listar_clientes_completo: 1
   };
@@ -226,32 +280,18 @@ function doGet(e) {
     if (_rechazoG) return _rechazoG;
   }
 
-  if (action === "diags_por_email") {
-    var email = e.parameter.email || "";
-    if (AUTO_REGISTRO && email) {
-      var busq = buscarEnAccesos('cliente', email);
-      if (!busq.encontrado) getHojaAccesos('cliente').appendRow(["", email]);
-    }
-    return jsonResponse({ ok: true, diagnosticos: obtenerDiagsPorEmail(email) });
-  }
-
-  if (action === "buscar_diag") {
-    var diagNum = (e.parameter.diagNum || "").trim().toUpperCase();
-    var diag    = buscarDiagPorNumero(diagNum);
-    if (diag) {
-      if (!verificarCredencial_(e.parameter.credential).ok) { delete diag.email; if (diag.nombre) diag.nombre = diag.nombre.split(" ")[0]; }
-      return jsonResponse({ ok: true, diagnostico: diag });
-    }
-    return jsonResponse({ ok: false, error: "No encontrado" });
-  }
-
-  if (action === "get_all_diags") {
-    return jsonResponse({ ok: true, diagnosticos: obtenerTodosLosDiags() });
-  }
-
-  if (action === "ultimo_num") {
-    return jsonResponse({ ok: true, ultimoNum: obtenerUltimoNumDia(), fecha: getFechaHoy() });
-  }
+  // v4.6: se quitaron "diags_por_email" y "buscar_diag" (y "update_perfil" en
+  // doPost). Los usaba sólo cliente.html, el portal viejo, que ya nadie
+  // enlazaba y que además no funcionaba (dos mostrarPortal en el mismo
+  // <script> se llamaban a sí mismas). Respondían sin pedir credencial:
+  // con el email de un cliente se leían todos sus diagnósticos o se
+  // cambiaban su teléfono y dirección. Se eligió borrarlas y no protegerlas
+  // porque una acción sin uso es superficie de ataque sin beneficio. El
+  // portal actual (cliente_panel.html) va por portalGet_/portalPost_ y
+  // siempre manda el ID token.
+  // Las funciones obtenerDiagsPorEmail y buscarDiagPorNumero se mantienen:
+  // portalGet_ vive en otro archivo del proyecto de Apps Script que no está
+  // en este repo y podría usarlas.
 
   if (action === "admin_todos_diags") {
     return jsonResponse({ ok: true, diagnosticos: obtenerTodosLosDiags() });
@@ -263,10 +303,18 @@ function doGet(e) {
     return jsonResponse({ ok: true, llamados: obtenerTodosLosLlamados() });
   }
 
-  // v4.0: verificar_acceso
+  // v4.0: verificar_acceso — lo llama login.html después del botón de Google.
+  // v4.6: el rol se calcula sobre el email del ID token, no sobre uno que
+  // llegue como parámetro. Antes cualquiera podía preguntar el rol de un
+  // email ajeno (y saber quién es cliente) y, con AUTO_REGISTRO, darlo de
+  // alta en la hoja de accesos. Ahora sólo se puede registrar a uno mismo.
+  // Nota: un email de la hoja "Administradores" recibe rol 'admin' acá (lo
+  // manda a admin.html), pero las acciones de admin del servidor sólo
+  // aceptan ADMIN_EMAILS. Es así desde v4.0; no se tocó.
   if (action === "verificar_acceso") {
-    var emailV = (e.parameter.email || "").toLowerCase().trim();
-    if (!emailV) return jsonResponse({ ok: false, rol: 'ninguno' });
+    var tokV = verificarToken_(e.parameter.credential);
+    if (!tokV.ok) return jsonResponse({ ok: false, rol: 'ninguno', error: tokV.error });
+    var emailV = tokV.email;
     if (esAdmin(emailV)) return jsonResponse({ ok: true, rol: 'admin' });
     var esAdminSheet   = buscarEnAccesos('admin', emailV).encontrado;
     if (esAdminSheet) return jsonResponse({ ok: true, rol: 'admin' });
@@ -298,7 +346,10 @@ function doGet(e) {
     return jsonResponse(listar_clientes_completo());
   }
 
-  return jsonResponse({ ok: true, info: "Cyclops API v4.3" });
+  // Respuesta por defecto. La versión sirve para comprobar desde el
+  // navegador (abriendo la URL /exec sin parámetros) qué código quedó
+  // publicado en cada implementación.
+  return jsonResponse({ ok: true, info: "Cyclops API v4.6" });
 }
 
 // ── Gestión de usuarios v4.0 ──────────────────────────────────
@@ -344,10 +395,28 @@ var GOOGLE_CLIENT_ID = "554493281183-kq61svbdeh0t0gmrbdrokqn7t87jvsa7.apps.googl
 var ADMIN_VERIFICADO_ = "";
 
 function verificarCredencial_(cred) {
+  var r = verificarToken_(cred);
+  if (!r.ok) return r;
+  if (!esAdmin(r.email)) return { ok: false, error: "no_autorizado" };
+  return r;
+}
+
+// Valida un ID token de Google de cualquier usuario (cliente o admin) y
+// devuelve su email verificado. No mira roles: eso lo decide quien llama.
+// v4.6: separado de verificarCredencial_ para poder identificar a un
+// cliente sin exigir que sea admin (verificar_acceso).
+// Por qué tokeninfo y no verificar la firma acá: Apps Script no trae una
+// librería de JWT/RSA y bajar las claves públicas de Google y validarlas a
+// mano es código delicado. tokeninfo es el endpoint oficial de Google y
+// valida firma y vencimiento; acá se revisan audiencia, emisor y email.
+// La caché (5 min como mucho, nunca más allá del vencimiento) evita una
+// llamada a Google por cada pedido del panel. La clave es el SHA-256 del
+// token, no el token, para no dejarlo guardado en texto plano.
+function verificarToken_(cred) {
   cred = String(cred || "");
   if (!cred) return { ok: false, error: "sin_credencial" };
   var cache = CacheService.getScriptCache();
-  var key = "adm_" + Utilities.base64EncodeWebSafe(
+  var key = "tok_" + Utilities.base64EncodeWebSafe(
     Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, cred));
   var hit = cache.get(key);
   if (hit) return { ok: true, email: hit };
@@ -369,9 +438,37 @@ function verificarCredencial_(cred) {
   if (t.iss !== "accounts.google.com" && t.iss !== "https://accounts.google.com") return { ok: false, error: "no_autorizado" };
   if (String(t.email_verified) !== "true") return { ok: false, error: "no_autorizado" };
   var email = String(t.email || "").toLowerCase().trim();
-  if (!esAdmin(email)) return { ok: false, error: "no_autorizado" };
+  if (!email) return { ok: false, error: "no_autorizado" };
   cache.put(key, email, Math.max(1, Math.min(300, exp - ahora)));
   return { ok: true, email: email };
+}
+
+// Límite simple de pedidos por clave y ventana (segundos). Devuelve true si
+// todavía está dentro del límite. Frena el envío masivo de correos y altas.
+// Por qué CacheService y no una hoja: es memoria, no gasta cuota de
+// SpreadsheetApp y vence sola. Contras aceptados: el contador no es atómico
+// (dos pedidos simultáneos pueden contar uno), cada put renueva el
+// vencimiento (la ventana se corre mientras siga el abuso) y Google puede
+// vaciar la caché antes de tiempo. Para frenar un script que manda cientos
+// de pedidos alcanza; no es una cuenta exacta.
+function dentroDelLimite_(clave, maximo, ventanaSeg) {
+  var cache = CacheService.getScriptCache();
+  var n = Number(cache.get("lim_" + clave) || 0) + 1;
+  cache.put("lim_" + clave, String(n), ventanaSeg);
+  return n <= maximo;
+}
+
+// Lo usa registro_cliente para no pisar datos de un cliente que ya existe.
+// Mira la hoja Clientes (la de datos de contacto), que es la que
+// actualizarPerfilCompleto modificaría.
+function clienteExiste_(email) {
+  var hoja = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_CLIENTES);
+  var datos = hoja.getDataRange().getValues();
+  var e = String(email || "").toLowerCase().trim();
+  for (var i = 1; i < datos.length; i++) {
+    if (String(datos[i][0]).toLowerCase().trim() === e) return true;
+  }
+  return false;
 }
 
 // Devuelve null si el pedido es de un admin; si no, la respuesta de rechazo.
@@ -849,17 +946,6 @@ function getFechaHoy() {
   return dd + mm + aa;
 }
 
-function obtenerUltimoNumDia() {
-  var ss    = SpreadsheetApp.getActiveSpreadsheet();
-  var hoja  = ss.getSheetByName(SHEET_CONTADOR);
-  var fecha = getFechaHoy();
-  var datos = hoja.getDataRange().getValues();
-  for (var i = 1; i < datos.length; i++) {
-    if (String(datos[i][0]) === fecha) return Number(datos[i][1]);
-  }
-  return 0;
-}
-
 // ════════════════════════════════════════════════════════════
 // SHEET — CLIENTES historial (v2.4, sin cambios)
 // ════════════════════════════════════════════════════════════
@@ -1178,64 +1264,6 @@ function admin_guardar_documento(p) {
   return jsonResponse({ ok: true });
 }
 
-// ════════════════════════════════════════════════════════════
-// TESTS
-// ════════════════════════════════════════════════════════════
-
-function testV42() {
-  Logger.log("=== TEST v4.2 ===");
-  asegurarColumnasDiag();
-  var hoja = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_DIAG);
-  var cab  = hoja.getRange(1, 1, 1, hoja.getLastColumn()).getValues()[0];
-  Logger.log("Columnas actuales: " + cab.filter(Boolean).join(", "));
-
-  var diags = obtenerTodosLosDiags();
-  Logger.log("Total diags: " + diags.length);
-  if (diags.length > 0) {
-    Logger.log("Primer diag — rowIndex: " + diags[0].rowIndex + " | diagNum: " + diags[0].diagNum);
-    Logger.log("Último diag — rowIndex: " + diags[diags.length-1].rowIndex + " | diagNum: " + diags[diags.length-1].diagNum);
-  }
-  return "OK";
-}
-
-function testAccesos() {
-  Logger.log("=== TEST ACCESOS ===");
-  var ss = getAccesosSpreadsheet();
-  Logger.log("Planilla accesos: " + ss.getName());
-  Logger.log("Hoja clientes: " + getHojaAccesos('cliente').getName());
-  Logger.log("Hoja admins: " + getHojaAccesos('admin').getName());
-  Logger.log("Clientes: " + listarAccesos('cliente').length);
-  Logger.log("Admins: " + listarAccesos('admin').length);
-  var r1 = buscarEnAccesos('admin', 'juanpabloalza@gmail.com');
-  Logger.log("Buscar juanpabloalza en admin: " + JSON.stringify(r1));
-  return "OK";
-}
-
-function testPDF() {
-  var payload = {
-    diagNum:     "DIAG-TEST-0001",
-    fecha:       new Date().toLocaleString("es-AR"),
-    nombre:      "Test Automatico",
-    email:       "contacto@soportecyclops.com.ar",
-    servicio:    "Soporte Informatico",
-    sintoma:     "Prueba de generacion de PDF",
-    equipo:      "PC de escritorio",
-    duracion:    "Hoy mismo",
-    resumen:     "Equipo: PC de escritorio. Sintoma: Prueba. Tiempo: Hoy mismo.",
-    riskWarning: "Este es un diagnostico de prueba.",
-    severidad:   "baja",
-    pasos:       "1. Verificar conexiones. | 2. Reiniciar equipo. | 3. Contactar tecnico."
-  };
-  try {
-    var r = generarPDFBlob(payload);
-    Logger.log("PDF generado OK — URL: " + r.url);
-    return "OK — " + r.url;
-  } catch (e) {
-    Logger.log("Error: " + e.toString());
-    return "ERROR: " + e.toString();
-  }
-}
-
 // POST action=actualizar_documento — actualiza un documento existente (por Numero), sin consumir correlativo nuevo
 function admin_actualizar_documento(p) {
   var hoja = getHojaDocumentos();
@@ -1347,6 +1375,23 @@ function registro_cliente(p) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return jsonResponse({ ok: false, error: "Email inválido" });
   }
+  // v4.6: 30 altas por hora en total. Frena que un script llene las hojas
+  // Clientes y Accesos con miles de filas falsas; un negocio de este tamaño
+  // no recibe 30 registros reales en una hora.
+  if (!dentroDelLimite_("registro_global", 30, 3600)) {
+    return jsonResponse({ ok: false, error: "Demasiados registros. Probá en un rato." });
+  }
+
+  // v4.6: el alta es pública (formulario de login.html, sin cuenta de
+  // Google), así que no puede modificar a un cliente que ya existe: antes,
+  // con sólo saber su email, cualquiera le cambiaba teléfono y dirección.
+  // Si el email ya está no se toca nada. La respuesta es la misma que en un
+  // alta nueva a propósito: un mensaje distinto ("ya registrado") dejaría
+  // averiguar quién es cliente probando emails.
+  // Opción descartada: pedir el token de Google en el formulario. Habría
+  // que rehacer el registro en login.html, y el portal ya deja editar los
+  // datos propios con la cuenta de Google, que es donde corresponde.
+  if (clienteExiste_(email)) return jsonResponse({ ok: true });
 
   actualizarPerfilCompleto({
     email: email,
@@ -1363,24 +1408,4 @@ function registro_cliente(p) {
   if (!busq.encontrado) getHojaAccesos('cliente').appendRow([nombre, email]);
 
   return jsonResponse({ ok: true });
-}
-
-function testDocumentos() {
-  Logger.log("=== TEST DOCUMENTOS v4.3 ===");
-  var fecha = getFechaHoyDDMMYYYY();
-  var r1 = obtenerSiguienteNumeroDoc({ tipo: "presupuesto", fecha: fecha, peek: "1" });
-  Logger.log("Próximo número (peek): " + JSON.stringify(r1));
-  var r2 = admin_guardar_documento({
-    numero: fecha + "-001",
-    tipo: "presupuesto",
-    fecha: fecha,
-    cliente: JSON.stringify({ nombre: "Cliente Test", telefono: "11-0000-0000" }),
-    equipo: JSON.stringify({}),
-    diagnostico: "Prueba de guardado",
-    items: JSON.stringify([{ desc: "Item test", cant: 1, precio: 1000 }]),
-    subtotal: 1000, iva: 0, total: 1000,
-    observaciones: "Test automático"
-  });
-  Logger.log("Guardado: " + r2.getContent());
-  return "OK";
 }

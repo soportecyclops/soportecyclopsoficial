@@ -249,6 +249,22 @@ Informe y guía: `GUIA-SEO-LOCAL-2026-12-16.md` (en `C:\Webs`).
 - `rel="nofollow"` en los enlaces a `consorcio.`/`tienda.` de 404, login y el botón de pronto.
 - `PRODUCT.md`: lista de señales de texto generado por IA a evitar.
 
+### Seguridad del Apps Script — 2026-12-16 (sin commit)
+- `Code.gs` v4.6: `verificar_acceso` toma el email del ID token de Google (antes, del parámetro: cualquiera consultaba o daba de alta emails ajenos). `registro_cliente` sólo crea clientes nuevos. Alta de diagnóstico con tope de 60/hora y 3 correos/día por destinatario. Errores internos ya no van al navegador. Chequeo de que `portalGet_`/`portalPost_` existan.
+- Borradas las acciones `diags_por_email`, `buscar_diag`, `update_perfil` (leían y cambiaban datos de clientes sin credencial), `get_all_diags`, `ultimo_num` y las funciones `test*` (dos escribían datos reales).
+- Borrados `cliente.html` + `css/cliente.css`: portal viejo sin enlaces y roto (dos `mostrarPortal` en el mismo `<script>` se llamaban a sí mismas). Redirección 301 `/cliente(.html)` → `/login.html` en `vercel.json`.
+- Borrado `documentos-apps-script.gs`: instrucciones de instalación viejas, ya integradas en `Code.gs`.
+- `login.html` manda el ID token a `verificar_acceso`.
+- Prueba: `node tests/code-gs.prueba.js Code.gs` (20 reglas; con el código anterior fallan 9).
+
+### Limpieza — 2026-12-16 (sin commit)
+Todo sigue en el historial de git si hace falta recuperarlo.
+- Borrados, sin referencias en ningún archivo: `css/proyectos.css` (la reemplazó `proyectos-pagina.css`), `data/news.json`, `data/services.json`.
+- Borrado `blog-test/`: plantilla eleventy vieja, no se publicaba (87 archivos versionados más 22 MB de `node_modules` y 3,5 MB de `_site` generados).
+- Borrado `docs/capturas/` (8,9 MB de capturas antes/después). Las menciones a esas capturas en las sesiones anteriores de este archivo quedan como registro histórico.
+- `.gitignore` y `.vercelignore` sin las reglas de `blog-test/`; `docs/` sigue ignorado por Vercel por las dudas.
+- Se quedan: `googlebd53b05077bd0f90.html` (verificación de Search Console) y las fotos sin usar de `public/images/` (`foto-about`, `foto-hero-bg`, `foto-tecnico-camara`, `foto-tecnico-cctv`, `foto-tecnico-desk`, `icon-48`, `logo-nav`): son fotos reales de trabajo, para usarlas en la web (DESIGN.md §10).
+
 ### Hecho fuera del repo (16/12, puntos 8 y 10)
 - Search Console (propiedad prefijo `https://www.soportecyclops.com.ar/`): sitemap enviado por primera vez; indexación pedida para home, servicios, las 4 de segmento, `/blog/` y `faq.html`. Informe: 107 indexadas, 10 no (2 404 inofensivos: `/blog/politica-de-privacidad…` viejo y `/100` del texto "puntaje/100").
 - Bing Webmaster: sitio importado desde Search Console, sitemap en proceso.
@@ -257,7 +273,16 @@ Informe y guía: `GUIA-SEO-LOCAL-2026-12-16.md` (en `C:\Webs`).
 - Cloudflare, AI Crawler and Agent access policies: Search, Training y Agents en Allow. El robots.txt publicado ya no bloquea GPTBot, ClaudeBot, Google-Extended, etc.
 - `consorcio.…/@vite/client` ya no expone el servidor de desarrollo.
 
+- Cloudflare: Email Address Obfuscation apagada (generaba el enlace roto `/cdn-cgi/l/email-protection` en todas las páginas y el script `email-decode.min.js`). Minimum TLS Version subida de 1.0 a 1.2.
+- Informe Wakaris revisado con causa y arreglo de los 13 hallazgos: `C:\Webs\INFORME-WAKARIS-2026-12-16.md`.
+
 ### Pendiente (dueño)
+- **Publicar `Code.gs` v4.6** (seguridad, hecho en el repo el 16/12, sin publicar). Pasos: abrir el proyecto en script.google.com, comprobar que tenga el archivo con `portalGet_`/`portalPost_` (no está en el repo), pegar `Code.gs`, y en Implementar > Gestionar implementaciones editar **las dos** implementaciones con "Nueva versión" (no crear una nueva: cambiaría la URL). Comprobar abriendo cada URL `/exec` sin parámetros: tiene que decir `Cyclops API v4.6`. Al 16/12 respondían v4.3 (`AKfycbzl…`, admin y chatbot) y **v4.2** (`AKfycbwY…`, login, portal y blog).
+- Después de publicar: quitar el `&email=` de transición en `login.html` (`onGoogleSignIn`, está comentado).
+- Política de privacidad: titular, CUIT y domicilio (Ley 25.326, art. 6).
+- Aviso de cookies: el texto dice que se analiza tráfico con cookies y no es así; corregir o quitar.
+- Imagen del héroe (`foto-tecnico-rack.jpg`, 208 KB) en AVIF/WebP con `srcset`: LCP móvil 3,3 s.
+- CSP en `vercel.json` (primero Report-Only), DMARC a `quarantine`, `<header>`, `llms.txt`.
 - Punto 7: perfil de empresa de Google.
 - Activar 2FA en Vercel (lo pide el panel).
 - Revisar Search Console en una semana: estado del sitemap y de las 8 URLs pedidas.

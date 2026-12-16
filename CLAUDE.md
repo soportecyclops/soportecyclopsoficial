@@ -40,7 +40,8 @@ pendiente. Leerlo al empezar; actualizarlo al terminar.
 - `herramientas/`: calculadoras interactivas (tienen su `base.css`)
 - `css/tokens.css`: fuente única de tokens
 - `css/main.css`: hoja de la home (ojo: tiene BOM y mojibake por arreglar)
-- `data/*.json`: contenido de blog, noticias y servicios
+- `data/blog-articles.json`: índice del blog que usa el buscador (`js/blog-buscador.js`)
+- `tests/`: pruebas que no se publican; `node tests/code-gs.prueba.js Code.gs` antes de publicar el Apps Script
 - `admin*.html`, `cliente*.html`, `login.html`: privadas, `noindex`
 
 ## Chat y WhatsApp

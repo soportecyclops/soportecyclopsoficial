@@ -35,6 +35,11 @@
       "statusCode": 301
     },
     {
+      "source": "/cliente(\\.html)?",
+      "destination": "/login.html",
+      "statusCode": 301
+    },
+    {
       "source": "/:pagina(consorcio|faq|nosotros|opiniones|politica-de-privacidad|presencia-web-para-pymes|proyectos|servicios-hogares|servicios-obras|servicios-profesionales|servicios-pymes|servicios|soporte)",
       "destination": "/:pagina.html",
       "statusCode": 301
@@ -68,7 +73,7 @@
       ]
     },
     {
-      "source": "/(admin|admin-blog|admin-portal|cliente|cliente_panel|login)(\\.html)?",
+      "source": "/(admin|admin-blog|admin-portal|cliente_panel|login)(\\.html)?",
       "headers": [
         {
           "key": "X-Robots-Tag",

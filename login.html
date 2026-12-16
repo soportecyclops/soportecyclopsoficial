@@ -253,7 +253,19 @@
         mostrarLoading(true);
         ocultarError();
 
-        const res  = await fetch(APPS_SCRIPT_URL + '?action=verificar_acceso&email=' + encodeURIComponent(p.email));
+        // Se manda el ID token completo: desde Code.gs v4.6 el servidor lo
+        // valida con Google y saca el email de ahí. Confiar en un email que
+        // manda el navegador dejaba que cualquiera consultara (o diera de
+        // alta) emails ajenos.
+        // Va por GET, como el resto del portal: Apps Script no deja leer
+        // cabeceras como Authorization, y el token vence en una hora.
+        // TRANSICIÓN: el email también se manda, sólo para que el login siga
+        // andando mientras esta implementación tenga código anterior a v4.6
+        // (al 16/12/2026 responde v4.2). v4.6 lo ignora. Cuando la URL /exec
+        // sin parámetros responda "Cyclops API v4.6", borrar '&email=…'.
+        const res  = await fetch(APPS_SCRIPT_URL + '?action=verificar_acceso'
+          + '&credential=' + encodeURIComponent(response.credential)
+          + '&email=' + encodeURIComponent(p.email));
         const data = await res.json();
 
         mostrarLoading(false);

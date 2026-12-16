@@ -24,8 +24,6 @@ desktop.ini
 *.bak
 *BACKUP*/
 
-# Salida generada por 11ty en la prueba de blog-test
-blog-test/_site/
 test-results/
 playwright-report/
 
