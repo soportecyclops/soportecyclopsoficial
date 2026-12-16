@@ -871,7 +871,12 @@ function showSection(id, btn) {
   currentSection = id;
   document.getElementById('topbarTitle').textContent = SECTION_TITLES[id] || id;
 
-  if (id === 'diagnosticos' && allDiags.length === 0) loadDiagnosticos();
+  // 16/12/2026: el dashboard ya trae los diagnósticos a allDiags, así que
+  // con la condición vieja ("cargar sólo si está vacío") la tabla nunca se
+  // dibujaba y quedaba "Cargando tickets..." para siempre. No se veía porque
+  // el dashboard venía vacío por el permiso de UrlFetchApp. Igual que
+  // Agenda: si ya hay datos, se pinta con ellos sin volver a pedirlos.
+  if (id === 'diagnosticos') { if (allDiags.length === 0) loadDiagnosticos(); else { filterDiags(); renderDiagStats(); } }
   if (id === 'agenda') { if (allCitas.length === 0) loadCitas(); else pintarSemana(); }
   if (id === 'llamados'     && allLlamados.length === 0) loadLlamados();
   if (id === 'usuarios') loadUsuarios();
