@@ -230,3 +230,27 @@ Informe completo: `AUDITORIA-SEO-2026-12-03.md` (en `C:\Webs`).
 - Landmarks `region` en héroes de blog, banner de cookies y botón de WhatsApp.
 - Contraste: botón `#wa` de almacenamiento-camaras, `.sel .d`, login.
 - Rendimiento: precarga de la imagen LCP de nosotros, Font Awesome/Google Fonts autoalojados.
+
+## SEO de contenido — 2026-12-16 (rama `seo-diciembre`, sin commit)
+
+Informe y guía: `GUIA-SEO-LOCAL-2026-12-16.md` (en `C:\Webs`).
+
+### Hecho en el repo
+- Blog, 82 artículos × 2 copias (`blog/<slug>.html` y `blog/<slug>/index.html`):
+  - Párrafo `.art-servicio` antes del `.cta-box` con enlace a la página de servicio que corresponde (antes sólo 1 de 83 enlazaba a servicios).
+  - Meta description, `og:description` y `twitter:description` nuevas, 130–158 caracteres.
+  - `<title>` de 60 caracteres o menos (44 pasaban), igual en las dos copias; el sufijo `| Soporte Cyclops` sólo si entra.
+  - `BlogPosting` con `datePublished`/`dateModified` (fecha visible del artículo), `image`, autor `Person` (Juan Pablo Alza → `nosotros.html`), `publisher` con `@id #negocio`, `inLanguage`, `articleSection`.
+  - Corregido "de lectura de lectura" y el `<p><div class="cta-box">` inválido; `&amp;quot;` doble en 2 artículos.
+- `blog/index.html`: título y descripción nuevos.
+- `index.html`: description de 155, sin `meta keywords`, título y OG sin em-dash.
+- `servicios.html`: JSON-LD `Service` con `OfferCatalog` de 7 servicios; títulos sin em-dash en servicios, faq, opiniones y proyectos.
+- `sitemap.xml`: + proyectos, pronto, consorcio, politica-de-privacidad (101 URLs).
+- `rel="nofollow"` en los enlaces a `consorcio.`/`tienda.` de 404, login y el botón de pronto.
+- `PRODUCT.md`: lista de señales de texto generado por IA a evitar.
+
+### Pendiente (dueño)
+- Puntos 7–10 de la guía: perfil de Google, Search Console/Bing, AI Crawl Control en Cloudflare.
+- Datos por zona (casos, tiempos, fotos) para las 3 primeras páginas de zona.
+- `og:image` propia por artículo (hoy los 83 comparten `og-preview.jpg`).
+- `data/blog-articles.json` (`resumen`) no se tocó: el buscador sigue mostrando el resumen viejo.
