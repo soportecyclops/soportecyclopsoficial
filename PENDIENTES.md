@@ -231,7 +231,7 @@ Informe completo: `AUDITORIA-SEO-2026-12-03.md` (en `C:\Webs`).
 - Contraste: botón `#wa` de almacenamiento-camaras, `.sel .d`, login.
 - Rendimiento: precarga de la imagen LCP de nosotros, Font Awesome/Google Fonts autoalojados.
 
-## SEO de contenido — 2026-12-16 (rama `seo-diciembre`, sin commit)
+## SEO de contenido — 2026-12-16 (commit c781999, merge 6b64f24 en main)
 
 Informe y guía: `GUIA-SEO-LOCAL-2026-12-16.md` (en `C:\Webs`).
 
@@ -249,8 +249,18 @@ Informe y guía: `GUIA-SEO-LOCAL-2026-12-16.md` (en `C:\Webs`).
 - `rel="nofollow"` en los enlaces a `consorcio.`/`tienda.` de 404, login y el botón de pronto.
 - `PRODUCT.md`: lista de señales de texto generado por IA a evitar.
 
+### Hecho fuera del repo (16/12, puntos 8 y 10)
+- Search Console (propiedad prefijo `https://www.soportecyclops.com.ar/`): sitemap enviado por primera vez; indexación pedida para home, servicios, las 4 de segmento, `/blog/` y `faq.html`. Informe: 107 indexadas, 10 no (2 404 inofensivos: `/blog/politica-de-privacidad…` viejo y `/100` del texto "puntaje/100").
+- Bing Webmaster: sitio importado desde Search Console, sitemap en proceso.
+- Cloudflare: "Share site and page insights" (ex Crawler Hints / IndexNow) ya estaba activo.
+- Vercel (proyecto `soportecyclopsoficial`): redirección `soportecyclops.com.ar` → `www` pasada de 307 a 308.
+- Cloudflare, AI Crawler and Agent access policies: Search, Training y Agents en Allow. El robots.txt publicado ya no bloquea GPTBot, ClaudeBot, Google-Extended, etc.
+- `consorcio.…/@vite/client` ya no expone el servidor de desarrollo.
+
 ### Pendiente (dueño)
-- Puntos 7–10 de la guía: perfil de Google, Search Console/Bing, AI Crawl Control en Cloudflare.
+- Punto 7: perfil de empresa de Google.
+- Activar 2FA en Vercel (lo pide el panel).
+- Revisar Search Console en una semana: estado del sitemap y de las 8 URLs pedidas.
 - Datos por zona (casos, tiempos, fotos) para las 3 primeras páginas de zona.
 - `og:image` propia por artículo (hoy los 83 comparten `og-preview.jpg`).
 - `data/blog-articles.json` (`resumen`) no se tocó: el buscador sigue mostrando el resumen viejo.
