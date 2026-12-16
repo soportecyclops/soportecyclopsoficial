@@ -877,7 +877,9 @@ function showSection(id, btn) {
   // el dashboard venía vacío por el permiso de UrlFetchApp. Igual que
   // Agenda: si ya hay datos, se pinta con ellos sin volver a pedirlos.
   if (id === 'diagnosticos') { if (allDiags.length === 0) loadDiagnosticos(); else { filterDiags(); renderDiagStats(); } }
-  if (id === 'agenda') { if (allCitas.length === 0) loadCitas(); else pintarSemana(); }
+  // Mismo caso en Agenda: pintarSemana() sólo dibuja la grilla de la semana;
+  // la lista de citas quedaba en "Cargando citas..." (16/12/2026).
+  if (id === 'agenda') { if (allCitas.length === 0) loadCitas(); else { renderCitasTable(allCitas); pintarSemana(); } }
   if (id === 'llamados'     && allLlamados.length === 0) loadLlamados();
   if (id === 'usuarios') loadUsuarios();
   if (id === 'clientes') loadClientes();
