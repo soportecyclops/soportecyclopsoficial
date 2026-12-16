@@ -3,7 +3,7 @@
 // Por qué existe: Code.gs no se puede correr fuera de Google y se publica a
 // mano desde el editor de Apps Script. Esta prueba carga el archivo en Node
 // con dobles de SpreadsheetApp, CacheService, UrlFetchApp, etc., y comprueba
-// las reglas de acceso de la v4.6 (16/12/2026): qué responde sin token, con
+// las reglas de acceso de la v4.6 y v4.7 (16/12/2026): qué responde sin token, con
 // token de cliente y con token de admin, que el alta pública no pise datos y
 // que los límites de pedidos y de correos corten.
 //
@@ -32,7 +32,10 @@ const hojas = {
 };
 function hoja(n){ hojas[n] = hojas[n] || [['h']]; const d = hojas[n];
   return { getDataRange:()=>({getValues:()=>d}), appendRow:r=>d.push(r),
-    getRange:(f,c)=>({setValue:v=>{d[f-1][c-1]=v;}, getValues:()=>[d[0]]}),
+    getRange:(f,c,nf,nc)=>({setValue:v=>{d[f-1][c-1]=v;},
+      getValues:()=> nf ? d.slice(f-1, f-1+nf).map(x=>x.slice(c-1, c-1+(nc||1))) : [d[0]],
+      setValues:vs=>vs.forEach((x,i)=>{ d[f-1+i] = x.slice(); })}),
+    getLastRow:()=>d.length, clearContents(){ d.length = 0; d.push([]); },
     getLastColumn:()=>d[0].length, getName:()=>n, insertColumnAfter(){}, getMaxColumns:()=>d[0].length }; }
 const libro = { getSheetByName: hoja, insertSheet: hoja, getName:()=>'libro' };
 const cache = {};
@@ -120,6 +123,20 @@ check('fórmula neutralizada dentro de listas', l.pasos[0] === "'=1+1");
 check('estado y número no los pone el visitante', !('estado' in l) && !('diagNum' in l));
 check('objetos anidados descartados', !('extra' in l));
 check('severidad válida se conserva', ctx.limpiarDiagPublico_({ severidad: 'ALTA' }).severidad === 'alta');
+
+// v4.7: accesos rápidos del panel (lectura y guardado sólo admin; sólo http/https).
+x = get({ action:'admin_accesos' });
+check('admin_accesos sin token: rechaza', x.ok === false, x);
+x = post({ action:'admin_guardar_accesos', accesos:'[]' });
+check('admin_guardar_accesos sin token: rechaza', x.ok === false, x);
+x = post({ action:'admin_guardar_accesos', credential:'TOK_ADMIN', accesos: JSON.stringify([{ titulo:'Malo', url:'javascript:alert(1)' }]) });
+check('admin_guardar_accesos rechaza javascript:', x.ok === false && x.error === 'acceso_invalido', x);
+x = post({ action:'admin_guardar_accesos', credential:'TOK_ADMIN', accesos: JSON.stringify([
+  { titulo:'Zoho Mail', detalle:'Correo', url:'https://mail.zoho.com/zm/', icono:'fas fa-envelope', color:'azul' },
+  { titulo:'=HOJA', url:'http://192.168.0.200', icono:'x" onclick="y', color:'fucsia' }]) });
+check('admin_guardar_accesos guarda y limpia icono, color y fórmula', x.ok && x.accesos.length === 2 && x.accesos[1].icono === 'fas fa-link' && x.accesos[1].color === 'gris' && x.accesos[1].titulo === "'=HOJA", x);
+x = get({ action:'admin_accesos', credential:'TOK_ADMIN' });
+check('admin_accesos devuelve lo guardado', x.ok && x.accesos[0].url === 'https://mail.zoho.com/zm/', x);
 
 const antes = llamadasGoogle;
 get({ action:'admin_llamados', credential:'TOK_ADMIN' }); get({ action:'admin_llamados', credential:'TOK_ADMIN' });

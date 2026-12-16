@@ -283,6 +283,8 @@ Todo sigue en el historial de git si hace falta recuperarlo.
 - `admin.html` avisa una vez si el servidor no puede verificar, en vez de mostrar ceros.
 
 - **Resuelto el mismo día**: permisos aceptados por el dueño (`autorizarPermisos` respondió 400, lo esperado). `Code.gs` v4.6 pegado en el proyecto "Soporte Cyclops Diags" (idéntico al repo, comprobado por hash; `Portal.gs` sin tocar) y publicado como **versión 18** en las dos implementaciones: "v4.6 seguridad 16122026" (`AKfycbzl…`, admin y chatbot) y "Versión 10" (`AKfycbwY…`, login, portal y blog). Las dos responden `Cyclops API v4.6`; el panel volvió a traer datos (21 diagnósticos, 2 citas, 7 clientes) y el portal responde. `login.html` ya no manda el `&email=` de transición.
+- Tickets y Agenda del panel quedaban en "Cargando…" cuando el dashboard ya había traído los datos (no se veía con el panel vacío). Corregido en `showSection` (commits 7fed66d y a433bfa).
+- **Accesos rápidos editables** (`Code.gs` v4.7): botón "Editar accesos" en el panel; las tarjetas se guardan en la hoja "Accesos" de la planilla (`admin_accesos` / `admin_guardar_accesos`, sólo admin, sólo URLs http/https, icono y color de lista cerrada). Mientras no se guarde nada se muestran las de siempre más **Zoho Mail** (`https://mail.zoho.com/zm/`). Publicado: versión 19 en "Versión 10" (portal) y versión 20 en "v4.7 accesos rapidos 16122026" (admin), mismo código. Prueba: 32/32.
 - Quedan otras 4 implementaciones activas en el proyecto con versiones viejas ("Sin título" v16, "Code v4.2" v14 `AKfycbxLAM…`, "Admin apps script" v9, "v2.4 - Fix PDF" v8). Ningún archivo del repo las usa; siguen exponiendo código anterior. Archivarlas si nada externo las llama.
 
 ### Pendiente (dueño)

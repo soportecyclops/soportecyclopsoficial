@@ -372,41 +372,26 @@
       </div>
 
       <!-- ═══ ACCESOS RÁPIDOS ═══ -->
+      <!-- 16/12/2026: las tarjetas se arman desde JS (renderAccesos) con la
+           lista guardada en la hoja "Accesos" de la planilla, o con
+           ACCESOS_DEFECTO si todavía no se guardó nada. Antes eran HTML fijo:
+           sumar un acceso (Zoho Mail) pedía editar este archivo. -->
       <div class="section" id="sec-accesos">
-        <div class="sec-header"><div class="sec-title">Accesos Rápidos</div></div>
-        <div class="quick-grid">
-          <a class="quick-card" href="https://calendar.google.com" target="_blank">
-            <div class="quick-card-icon" style="background:#fef2f2;color:#dc2626"><i class="fas fa-calendar-alt"></i></div>
-            <span>Google Calendar</span><small>Agenda completa</small>
-          </a>
-          <a class="quick-card" href="https://drive.google.com" target="_blank">
-            <div class="quick-card-icon" style="background:#eff6ff;color:var(--blue)"><i class="fab fa-google-drive"></i></div>
-            <span>Google Drive</span><small>Archivos y docs</small>
-          </a>
-          <a class="quick-card" href="https://docs.google.com/spreadsheets" target="_blank">
-            <div class="quick-card-icon" style="background:#f0fdf4;color:#16a34a"><i class="fas fa-table"></i></div>
-            <span>Google Sheets</span><small>Datos y tickets</small>
-          </a>
-          <a class="quick-card" href="https://wa.me/5491151758025" target="_blank">
-            <div class="quick-card-icon" style="background:#f0fdf4;color:#16a34a"><i class="fab fa-whatsapp"></i></div>
-            <span>WhatsApp</span><small>+54 9 11 5175-8025</small>
-          </a>
-          <a class="quick-card" href="https://mail.google.com" target="_blank">
-            <div class="quick-card-icon" style="background:#fefce8;color:#ca8a04"><i class="fas fa-envelope"></i></div>
-            <span>Gmail</span><small>Correo</small>
-          </a>
-          <a class="quick-card" href="http://192.168.0.200" target="_blank">
-            <div class="quick-card-icon" style="background:var(--purple-bg);color:var(--purple)"><i class="fas fa-robot"></i></div>
-            <span>Chatbot Server</span><small>192.168.0.200</small>
-          </a>
-          <a class="quick-card" href="http://192.168.0.201" target="_blank">
-            <div class="quick-card-icon" style="background:#f0fdf4;color:#16a34a"><i class="fas fa-server"></i></div>
-            <span>N.O.M.A.D.</span><small>192.168.0.201</small>
-          </a>
-          <a class="quick-card" href="index.html">
-            <div class="quick-card-icon" style="background:var(--gray-100);color:var(--gray-600)"><i class="fas fa-globe"></i></div>
-            <span>Sitio Web</span><small>soportecyclops.com.ar</small>
-          </a>
+        <div class="sec-header">
+          <div class="sec-title">Accesos Rápidos</div>
+          <button class="btn btn-secondary" id="accesosEditarBtn" onclick="abrirEditorAccesos()"><i class="fas fa-pen"></i> Editar accesos</button>
+        </div>
+        <div class="quick-grid" id="accesosGrid"></div>
+        <div class="accesos-editor" id="accesosEditor" hidden>
+          <p class="accesos-ayuda">Cada fila es una tarjeta, en el orden en que aparece. La dirección tiene que empezar con http:// o https://.</p>
+          <div id="accesosFilas"></div>
+          <p class="accesos-error" id="accesosError" role="alert" hidden></p>
+          <div class="accesos-acciones">
+            <button class="btn btn-secondary" onclick="agregarAcceso()"><i class="fas fa-plus"></i> Agregar acceso</button>
+            <span class="accesos-espacio"></span>
+            <button class="btn btn-secondary" onclick="cerrarEditorAccesos()">Cancelar</button>
+            <button class="btn btn-primary" id="accesosGuardarBtn" onclick="guardarAccesos()"><i class="fas fa-check"></i> Guardar cambios</button>
+          </div>
         </div>
       </div>
 
@@ -884,6 +869,7 @@ function showSection(id, btn) {
   if (id === 'usuarios') loadUsuarios();
   if (id === 'clientes') loadClientes();
   if (id === 'documentos') initDocumentos();
+  if (id === 'accesos') loadAccesos();
 }
 
 function refreshCurrentSection() {
@@ -2128,6 +2114,150 @@ document.addEventListener('click', e => {
 // ══════════════════════════════════════════════════════════
 // TOAST
 // ══════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════════════════
+// ACCESOS RÁPIDOS (16/12/2026)
+// ══════════════════════════════════════════════════════════
+// La lista se guarda en la hoja "Accesos" de la planilla (Code.gs v4.7,
+// admin_accesos / admin_guardar_accesos), así es la misma en cualquier PC.
+// Mientras no se guarde nada, se usa ACCESOS_DEFECTO: las tarjetas que
+// estaban fijas en el HTML más Zoho Mail. El sitio web va con la URL
+// completa porque el servidor sólo acepta http(s)://.
+const ACCESOS_DEFECTO = [
+  { titulo:'Google Calendar', detalle:'Agenda completa',     url:'https://calendar.google.com',          icono:'fas fa-calendar-alt',  color:'rojo' },
+  { titulo:'Google Drive',    detalle:'Archivos y docs',     url:'https://drive.google.com',             icono:'fab fa-google-drive',  color:'azul' },
+  { titulo:'Google Sheets',   detalle:'Datos y tickets',     url:'https://docs.google.com/spreadsheets', icono:'fas fa-table',         color:'verde' },
+  { titulo:'WhatsApp',        detalle:'+54 9 11 5175-8025',  url:'https://wa.me/5491151758025',          icono:'fab fa-whatsapp',      color:'verde' },
+  { titulo:'Gmail',           detalle:'Correo',              url:'https://mail.google.com',              icono:'fas fa-envelope',      color:'amarillo' },
+  { titulo:'Zoho Mail',       detalle:'Correo del dominio',  url:'https://mail.zoho.com/zm/',            icono:'fas fa-at',            color:'azul' },
+  { titulo:'Chatbot Server',  detalle:'192.168.0.200',       url:'http://192.168.0.200',                 icono:'fas fa-robot',         color:'violeta' },
+  { titulo:'N.O.M.A.D.',      detalle:'192.168.0.201',       url:'http://192.168.0.201',                 icono:'fas fa-server',        color:'verde' },
+  { titulo:'Sitio Web',       detalle:'soportecyclops.com.ar', url:'https://www.soportecyclops.com.ar/', icono:'fas fa-globe',         color:'gris' }
+];
+// Iconos y colores de lista cerrada: el servidor rechaza cualquier otro
+// (lo guardado termina en un atributo class) y así el editor no pide
+// escribir nombres de Font Awesome a mano.
+const ACCESOS_ICONOS = [
+  ['fas fa-link','Enlace'], ['fas fa-envelope','Sobre'], ['fas fa-at','Arroba'], ['fas fa-calendar-alt','Calendario'],
+  ['fab fa-google-drive','Drive'], ['fas fa-table','Planilla'], ['fab fa-whatsapp','WhatsApp'], ['fas fa-robot','Robot'],
+  ['fas fa-server','Servidor'], ['fas fa-globe','Web'], ['fas fa-folder','Carpeta'], ['fas fa-chart-line','Gráfico'],
+  ['fas fa-shield-halved','Escudo'], ['fas fa-cloud','Nube'], ['fas fa-network-wired','Red'], ['fas fa-video','Cámara'],
+  ['fas fa-file-invoice-dollar','Factura'], ['fas fa-users','Personas'], ['fas fa-comments','Chat'], ['fas fa-gear','Ajustes']
+];
+const ACCESOS_COLORES = [['azul','Azul'], ['verde','Verde'], ['rojo','Rojo'], ['amarillo','Amarillo'], ['violeta','Violeta'], ['gris','Gris']];
+
+let accesos = ACCESOS_DEFECTO, accesosEdit = [], accesosCargados = false;
+
+// Un href con javascript: ejecutaría código al hacer clic: sólo http(s).
+function urlAccesoValida(u) { return /^https?:\/\/\S+$/i.test(String(u || '').trim()); }
+
+async function loadAccesos() {
+  renderAccesos();
+  if (accesosCargados) return;
+  try {
+    const resp = await apiGet('admin_accesos');
+    if (resp.ok) {
+      accesosCargados = true;
+      if (Array.isArray(resp.accesos)) { accesos = resp.accesos; renderAccesos(); }
+    }
+  } catch (e) { /* sin conexión: quedan los accesos por defecto */ }
+}
+
+function renderAccesos() {
+  document.getElementById('accesosGrid').innerHTML = accesos.length
+    ? accesos.map(a => `<a class="quick-card" href="${urlAccesoValida(a.url) ? esc(a.url) : '#'}" target="_blank" rel="noopener">
+        <div class="quick-card-icon qc-${claseSegura(a.color)}"><i class="${esc(a.icono)}"></i></div>
+        <span>${esc(a.titulo)}</span><small>${esc(a.detalle)}</small></a>`).join('')
+    : '<div class="table-empty"><i class="fas fa-link"></i>Sin accesos. Tocá "Editar accesos" para agregar uno.</div>';
+}
+
+function abrirEditorAccesos() {
+  accesosEdit = accesos.map(a => ({ ...a }));
+  document.getElementById('accesosGrid').hidden = true;
+  document.getElementById('accesosEditarBtn').hidden = true;
+  document.getElementById('accesosEditor').hidden = false;
+  document.getElementById('accesosError').hidden = true;
+  renderEditorAccesos();
+}
+
+function cerrarEditorAccesos() {
+  document.getElementById('accesosEditor').hidden = true;
+  document.getElementById('accesosGrid').hidden = false;
+  document.getElementById('accesosEditarBtn').hidden = false;
+}
+
+function renderEditorAccesos() {
+  const opciones = (lista, actual) => lista.map(([v, l]) => `<option value="${v}"${v === actual ? ' selected' : ''}>${l}</option>`).join('');
+  const ult = accesosEdit.length - 1;
+  document.getElementById('accesosFilas').innerHTML = accesosEdit.map((a, i) => `
+    <div class="acceso-fila">
+      <div class="quick-card-icon qc-${claseSegura(a.color)}" aria-hidden="true"><i class="${esc(a.icono)}"></i></div>
+      <div class="field"><label for="acc-t-${i}">Nombre</label>
+        <input id="acc-t-${i}" value="${esc(a.titulo)}" maxlength="60" oninput="editarAcceso(${i},'titulo',this.value)"></div>
+      <div class="field"><label for="acc-d-${i}">Detalle</label>
+        <input id="acc-d-${i}" value="${esc(a.detalle)}" maxlength="80" oninput="editarAcceso(${i},'detalle',this.value)"></div>
+      <div class="field acceso-url"><label for="acc-u-${i}">Dirección</label>
+        <input id="acc-u-${i}" type="url" value="${esc(a.url)}" placeholder="https://" maxlength="500" oninput="editarAcceso(${i},'url',this.value)"></div>
+      <div class="field"><label for="acc-i-${i}">Icono</label>
+        <select id="acc-i-${i}" onchange="editarAcceso(${i},'icono',this.value,true)">${opciones(ACCESOS_ICONOS, a.icono)}</select></div>
+      <div class="field"><label for="acc-c-${i}">Color</label>
+        <select id="acc-c-${i}" onchange="editarAcceso(${i},'color',this.value,true)">${opciones(ACCESOS_COLORES, a.color)}</select></div>
+      <div class="acceso-botones">
+        <button class="btn btn-secondary btn-sm" onclick="moverAcceso(${i},-1)" ${i === 0 ? 'disabled' : ''} aria-label="Subir ${esc(a.titulo)}"><i class="fas fa-arrow-up"></i></button>
+        <button class="btn btn-secondary btn-sm" onclick="moverAcceso(${i},1)" ${i === ult ? 'disabled' : ''} aria-label="Bajar ${esc(a.titulo)}"><i class="fas fa-arrow-down"></i></button>
+        <button class="btn btn-danger btn-sm" onclick="quitarAcceso(${i})" aria-label="Quitar ${esc(a.titulo)}"><i class="fas fa-trash"></i></button>
+      </div>
+    </div>`).join('') || '<div class="table-empty">Sin accesos. Agregá uno.</div>';
+}
+
+// Los campos de texto no redibujan el editor (se perdería el foco al
+// escribir); icono y color sí, para que la vista previa cambie.
+function editarAcceso(i, campo, valor, redibujar) {
+  accesosEdit[i][campo] = valor;
+  if (redibujar) renderEditorAccesos();
+}
+function moverAcceso(i, d) {
+  const j = i + d;
+  [accesosEdit[i], accesosEdit[j]] = [accesosEdit[j], accesosEdit[i]];
+  renderEditorAccesos();
+}
+function quitarAcceso(i) { accesosEdit.splice(i, 1); renderEditorAccesos(); }
+function agregarAcceso() {
+  accesosEdit.push({ titulo:'', detalle:'', url:'https://', icono:'fas fa-link', color:'azul' });
+  renderEditorAccesos();
+  document.getElementById('acc-t-' + (accesosEdit.length - 1)).focus();
+}
+
+async function guardarAccesos() {
+  const err = document.getElementById('accesosError');
+  document.querySelectorAll('#accesosFilas [aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
+  const malo = accesosEdit.findIndex(a => !String(a.titulo).trim() || !urlAccesoValida(a.url));
+  if (malo >= 0) {
+    const campo = !String(accesosEdit[malo].titulo).trim() ? 't' : 'u';
+    const el = document.getElementById(`acc-${campo}-${malo}`);
+    el.setAttribute('aria-invalid', 'true'); el.focus();
+    err.textContent = `Fila ${malo + 1}: ` + (campo === 't' ? 'falta el nombre.' : 'la dirección tiene que empezar con http:// o https://.');
+    err.hidden = false;
+    return;
+  }
+  const btn = document.getElementById('accesosGuardarBtn');
+  btn.dataset.loading = ''; btn.innerHTML = '<i class="fas fa-spinner"></i> Guardando…';
+  try {
+    const resp = await apiPost({ action: 'admin_guardar_accesos', accesos: JSON.stringify(accesosEdit) });
+    if (resp.ok) {
+      accesos = resp.accesos; accesosCargados = true;
+      renderAccesos(); cerrarEditorAccesos();
+      showToast('Accesos guardados', 'success');
+    } else {
+      err.textContent = 'No se guardó: ' + (resp.error === 'acceso_invalido' ? `revisá la fila ${resp.fila}.` : (resp.error || 'error desconocido') + '. Probá de nuevo.');
+      err.hidden = false;
+    }
+  } catch (e) {
+    err.textContent = 'No se pudo conectar con el servidor. Probá de nuevo.'; err.hidden = false;
+  } finally {
+    delete btn.dataset.loading; btn.innerHTML = '<i class="fas fa-check"></i> Guardar cambios';
+  }
+}
+
 function showToast(msg, type = 'info') {
   const icons = { success:'✓', error:'✗', warning:'⚠', info:'ℹ' };
   const t = document.createElement('div');

@@ -283,6 +283,36 @@
     .quick-card span { font-size: var(--t-small); font-weight: 600; color: var(--gray-700); }
     .quick-card small { font-size: var(--t-label); color: var(--gray-400); }
 
+    /* Accesos rápidos editables (16/12/2026). Los colores son una lista
+       cerrada (Code.gs la valida) y salen de las variables de esta hoja.
+       El azul no tiene variable de fondo: se mezcla al 12% con blanco en
+       vez de sumar un color literal nuevo. */
+    .qc-rojo     { background: var(--red-bg);    color: var(--red); }
+    .qc-verde    { background: var(--green-bg);  color: var(--green); }
+    .qc-amarillo { background: var(--amber-bg);  color: var(--amber); }
+    .qc-violeta  { background: var(--purple-bg); color: var(--purple); }
+    .qc-azul     { background: color-mix(in srgb, var(--blue) 12%, var(--white)); color: var(--blue); }
+    .qc-gris     { background: var(--gray-100);  color: var(--gray-600); }
+    .accesos-editor { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: var(--s-5); }
+    .accesos-ayuda { font-size: var(--t-small); color: var(--gray-600); margin-bottom: var(--s-4); }
+    .acceso-fila {
+      display: grid; grid-template-columns: var(--tap) 1fr 1fr 2fr 1fr 1fr auto;
+      gap: var(--s-3); align-items: end; padding: var(--s-3) 0; border-top: 1px solid var(--gray-100);
+    }
+    .acceso-fila .field { margin-bottom: 0; }
+    .acceso-fila .field input[aria-invalid="true"] { border-color: var(--red); }
+    .acceso-botones { display: flex; gap: var(--s-1); }
+    .accesos-error { color: var(--red); font-size: var(--t-small); margin-top: var(--s-3); }
+    .accesos-acciones { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-4); }
+    /* main.css estira .btn-primary al 100%; acá va en la misma fila que Cancelar. */
+    .accesos-acciones .btn { width: auto; }
+    .accesos-espacio { flex: 1; }
+    [data-loading] { pointer-events: none; opacity: .7; }
+    @media (max-width: 900px) {
+      .acceso-fila { grid-template-columns: 1fr 1fr; }
+      .acceso-fila .quick-card-icon, .acceso-fila .acceso-url { grid-column: 1 / -1; }
+    }
+
     /* ── AGENDA CALENDAR EMBED ── */
     .cal-wrap { background: white; border: 1px solid var(--gray-200); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
     .cal-wrap iframe { width: 100%; height: 600px; border: none; display: block; }

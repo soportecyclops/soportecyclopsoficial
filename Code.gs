@@ -1,6 +1,11 @@
 // ============================================================
-// Soporte Cyclops — Apps Script v4.6
+// Soporte Cyclops — Apps Script v4.7
 // ============================================================
+// CHANGELOG v4.7 (16/12/2026):
+// [ADD] admin_accesos (GET) y admin_guardar_accesos (POST), sólo admin:
+//       las tarjetas de "Accesos rápidos" del panel se guardan en la hoja
+//       "Accesos". Ver leerAccesos_ más abajo.
+// ------------------------------------------------------------
 // CHANGELOG v4.6 (16/12/2026, seguridad):
 // Origen: revisión de seguridad del 16/12 (informe en C:\Webs\
 // INFORME-WAKARIS-2026-12-16.md, última sección). Varias acciones respondían
@@ -181,7 +186,8 @@ function doPost(e) {
       admin_editar_diag: 1, admin_nuevo_diag: 1, admin_nueva_cita: 1,
       admin_editar_cita: 1, admin_nuevo_llamado: 1, nuevo_usuario: 1,
       editar_usuario: 1, eliminar_usuario: 1, guardar_documento: 1,
-      actualizar_documento: 1, eliminar_documento: 1
+      actualizar_documento: 1, eliminar_documento: 1,
+      admin_guardar_accesos: 1
     };
     if (ACCIONES_ADMIN_POST.hasOwnProperty(actionAdmin)) {
       var _rechazoP = exigirAdmin_(e.parameter);
@@ -199,6 +205,7 @@ function doPost(e) {
     if (actionAdmin === "guardar_documento")   return admin_guardar_documento(e.parameter);
     if (actionAdmin === "actualizar_documento") return admin_actualizar_documento(e.parameter);
     if (actionAdmin === "eliminar_documento")   return admin_eliminar_documento(e.parameter);
+    if (actionAdmin === "admin_guardar_accesos") return admin_guardar_accesos_(e.parameter);
     if (actionAdmin === "registro_cliente")     return registro_cliente(e.parameter);
 
     // Guardar diagnóstico nuevo desde chatbot. Tiene que ser público (lo usa
@@ -275,7 +282,8 @@ function doGet(e) {
   var ACCIONES_ADMIN_GET = {
     admin_todos_diags: 1, admin_todas_citas: 1, admin_llamados: 1,
     get_clientes_autorizados: 1, get_admins: 1, siguiente_numero_doc: 1,
-    listar_documentos: 1, listar_clientes_completo: 1
+    listar_documentos: 1, listar_clientes_completo: 1,
+    admin_accesos: 1
   };
   if (action && ACCIONES_ADMIN_GET.hasOwnProperty(action)) {
     var _rechazoG = exigirAdmin_(e.parameter);
@@ -301,6 +309,10 @@ function doGet(e) {
   if (action === "admin_todas_citas") {
     return jsonResponse({ ok: true, citas: obtenerTodasLasCitas() });
   }
+  if (action === "admin_accesos") {
+    return jsonResponse({ ok: true, accesos: leerAccesos_() });
+  }
+
   if (action === "admin_llamados") {
     return jsonResponse({ ok: true, llamados: obtenerTodosLosLlamados() });
   }
@@ -351,7 +363,7 @@ function doGet(e) {
   // Respuesta por defecto. La versión sirve para comprobar desde el
   // navegador (abriendo la URL /exec sin parámetros) qué código quedó
   // publicado en cada implementación.
-  return jsonResponse({ ok: true, info: "Cyclops API v4.6" });
+  return jsonResponse({ ok: true, info: "Cyclops API v4.7" });
 }
 
 // ── Gestión de usuarios v4.0 ──────────────────────────────────
@@ -411,6 +423,54 @@ function verificarCredencial_(cred) {
 // librería de JWT/RSA y bajar las claves públicas de Google y validarlas a
 // mano es código delicado. tokeninfo es el endpoint oficial de Google y
 // valida firma y vencimiento; acá se revisan audiencia, emisor y email.
+// ── Accesos rápidos del panel (16/12/2026, v4.7) ──────────────────────
+// Las tarjetas de "Accesos rápidos" de admin.html se editan desde el panel
+// y se guardan en la hoja "Accesos" de esta planilla, para verlas iguales
+// desde cualquier PC o celular. Opción descartada: localStorage, que sólo
+// vale para un navegador y se pierde al borrar sus datos.
+// Si la hoja no existe, leerAccesos_ devuelve null y el panel muestra su
+// lista por defecto: no hace falta crear nada a mano.
+// Se valida acá aunque sólo escribe un admin, porque lo guardado termina
+// en un href: sólo http(s) (javascript: o data: ejecutarían código al hacer
+// clic), icono y color de una lista fija, y textos cortos.
+var SHEET_ACCESOS = "Accesos";
+var COLORES_ACCESO_ = { rojo: 1, azul: 1, verde: 1, amarillo: 1, violeta: 1, gris: 1 };
+
+function leerAccesos_() {
+  var hoja = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_ACCESOS);
+  if (!hoja || hoja.getLastRow() < 2) return null;
+  return hoja.getRange(2, 1, hoja.getLastRow() - 1, 5).getValues()
+    .filter(function (f) { return f[0] && f[2]; })
+    .map(function (f) {
+      return { titulo: String(f[0]), detalle: String(f[1]), url: String(f[2]),
+               icono: String(f[3]), color: String(f[4]) };
+    });
+}
+
+function admin_guardar_accesos_(p) {
+  var lista;
+  try { lista = JSON.parse(p.accesos || "[]"); } catch (err) { return jsonResponse({ ok: false, error: "formato_invalido" }); }
+  if (!Array.isArray(lista) || lista.length > 40) return jsonResponse({ ok: false, error: "formato_invalido" });
+  var filas = [];
+  for (var i = 0; i < lista.length; i++) {
+    var a = lista[i] || {};
+    var titulo = String(a.titulo || "").trim().slice(0, 60);
+    var url = String(a.url || "").trim().slice(0, 500);
+    if (!titulo || !/^https?:\/\/[^\s]+$/i.test(url)) {
+      return jsonResponse({ ok: false, error: "acceso_invalido", fila: i + 1 });
+    }
+    var icono = /^fa[bsr]? fa-[a-z0-9-]+$/.test(String(a.icono || "")) ? String(a.icono) : "fas fa-link";
+    var color = COLORES_ACCESO_[a.color] ? a.color : "gris";
+    filas.push([textoSeguro_(titulo, 60), textoSeguro_(String(a.detalle || "").trim(), 80), url, icono, color]);
+  }
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var hoja = ss.getSheetByName(SHEET_ACCESOS) || ss.insertSheet(SHEET_ACCESOS);
+  hoja.clearContents();
+  hoja.getRange(1, 1, 1, 5).setValues([["Título", "Detalle", "URL", "Icono", "Color"]]);
+  if (filas.length) hoja.getRange(2, 1, filas.length, 5).setValues(filas);
+  return jsonResponse({ ok: true, accesos: leerAccesos_() || [] });
+}
+
 // ── Permisos (16/12/2026) ────────────────────────────────────────────
 // El 16/12 el panel de admin mostraba todo en cero: cada acción devolvía
 // "error_verificacion" porque Google rechazaba UrlFetchApp.fetch con "No
