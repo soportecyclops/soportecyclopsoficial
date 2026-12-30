@@ -12,6 +12,20 @@ en GitHub.
 
 ## Pendiente
 
+### Servicios y precios unificados (30/12, rama `claude/project-thread-581b0q`)
+Hecho en la rama, con las opciones recomendadas a Juan. **Falta que Juan confirme cada dato antes de mergear.**
+- [x] Factura C en `faq.html`, `politica-de-privacidad.html` y `chatbot.js` (`servicios-pymes.html` ya lo decía).
+- [x] Consulta inicial sin cargo; diagnóstico en taller $10.000, se descuenta si se acepta el trabajo: `index.html`, `faq.html`, `servicios.html`, `soporte.html`, `chatbot.js`.
+- [x] CCTV: control técnico a distancia (que cámaras y grabador funcionen), sin mirar imágenes ni responder a robos.
+- [x] Automatización de procesos, aparte de la domótica: pestaña y tarjeta en `servicios.html` (`#procesos`), pestaña en `servicios-pymes.html`, opción `info_procesos` en `chatbot.js`.
+- [ ] Confirmar factura, CCTV y automatizaciones.
+- [x] Alarmas: se sacó "monitoreo 24/7 con respuesta" de `servicios.html` y `chatbot.js`. Juan contestó "supongo que no" a si trabaja con una central; reponerlo si lo corrige.
+- [x] `chatbot.js` y `herramientas/reparar-o-comprar.html` calculaban remoto y visita en dólares (USD 10 y 20); ahora muestran $20.000 y $30.000 por hora, como `servicios.html`.
+- [x] Confirmado por Juan (30/12): si el equipo no tiene arreglo, el diagnóstico no se cobra; la visita técnica a domicilio sí. Aplicado también en `nosotros.html`.
+- [x] Servidor de Iris: 192.168.0.200 pasó a 192.168.88.252, actualizado en `admin.html` y `CLAUDE.md`.
+- [ ] N.O.M.A.D. sigue como 192.168.0.201 en `admin.html`: falta la IP nueva. Si los accesos ya se guardaron desde el panel, cambiar también ahí la de Iris.
+- [ ] Iris: llevar los mismos datos a `05-catalogo.md` en el servidor (no está en el repo).
+
 ### Seguridad de Code.gs / admin.html (27/11, rama `iris-primero`)
 - [x] Código: `Code.gs` verifica el ID token de Google (tokeninfo: aud, iss, exp, email verificado, email en ADMIN_EMAILS) en todas las acciones admin de lectura y escritura; `admin.html` manda `credential` en `apiGet`/`apiPost` y vuelve al login si la sesión vence.
 - [x] (URL nueva aplicada 27/11) **Pegar `Code.gs` en Apps Script y crear una implementación nueva** (la URL vieja pudo leerse sin login); cambiar `CONFIG.APPS_SCRIPT_URL` en `admin.html`, `appsScriptUrl` en `chatbot.js` y `APPS_SCRIPT_URL` en `cliente.html`. Tiene que existir `portalGet_`/`portalPost_` en otro archivo del proyecto.
