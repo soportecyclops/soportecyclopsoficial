@@ -488,7 +488,7 @@ function initChatbot() {
                         critico  ? "🚨 **Situación crítica** — No usar el equipo hasta la revisión. Cada uso reduce las chances de recuperar los datos."
                         : urgente ? "⚠️ **Atención prioritaria recomendada** — El problema puede agravarse con el uso normal."
                                   : "✅ El problema tiene solución y puede programarse con flexibilidad horaria.",
-                        "🔍 Diagnóstico técnico completo antes de cualquier presupuesto, **sin cargo**.",
+                        "🔍 Consulta inicial **sin cargo**. Si el equipo va al taller, el diagnóstico cuesta $10.000 y se descuenta si aceptás el trabajo.",
                         causas && causas.length > 0 ? "🔬 **Causas más frecuentes:** " + causas[0] + (causas[1] ? " También puede ser: " + causas[1] + "." : ".") : "🔬 Evaluaremos todas las causas posibles en el diagnóstico.",
                         modalidadLinea,
                         "⏱️ Tiempo estimado de resolución: 2 a 6 horas según la complejidad.",
@@ -559,7 +559,7 @@ function initChatbot() {
                         cabezal && !esLaser ? "🖨️ **Posible cabezal obstruido** — Realizamos ciclo de limpieza profunda. Si el cabezal está dañado, evaluamos reemplazo vs. costo de equipo nuevo." : esLaser ? "🖨️ **Impresora láser** — Revisamos rodillo de fusión, tóner y tambor fotosensible." : "🔌 Revisamos driver, puerto USB, configuración del servicio de impresión y conectividad.",
                         "🔬 **Causas más frecuentes en este caso:** " + causas[0] + ". También puede ser: " + causas[1] + ".",
                         esEmpresarial ? "🏢 **Entorno de alto volumen** — Evaluamos plan de mantenimiento preventivo para evitar paradas de producción." : "💡 Asesoramos sobre mantenimiento preventivo para extender la vida útil del equipo.",
-                        "🏠 Vamos a tu domicilio, o retiramos el equipo en tu casa con orden de trabajo firmada — vos no trasladás nada. Diagnóstico sin cargo."
+                        "🏠 Vamos a tu domicilio, o retiramos el equipo en tu casa con orden de trabajo firmada — vos no trasladás nada. Consulta inicial sin cargo; diagnóstico en taller $10.000, se descuenta si aceptás el trabajo."
                     ],
                     servicio:"Soporte Informático — Periféricos"
                 };
@@ -1224,11 +1224,19 @@ function initChatbot() {
                 { text:"📞 Telefonía IP / VoIP",              next:"iniciar_diag_voip" },
                 { text:"📷 Cámaras de Seguridad (CCTV)",     next:"iniciar_diag_camaras" },
                 { text:"🚨 Alarmas / Control de Acceso",      next:"iniciar_diag_alarmas" },
-                { text:"🏠 Domótica / Automatización",        next:"iniciar_diag_domotica" },
+                { text:"🏠 Domótica",                         next:"iniciar_diag_domotica" },
+                { text:"⚙️ Automatización de procesos",       next:"info_procesos" },
                 { text:"🛡️ Ciberseguridad",                  next:"iniciar_diag_ciber" },
                 { text:"🔋 UPS / Protección de Energía",     next:"iniciar_diag_ups" },
                 { text:"💼 Software / Sistemas empresariales",next:"iniciar_diag_software" },
                 { text:"🌐 Presencia web para mi negocio",   action:"whatsapp_web" }
+            ]
+        },
+        'info_procesos': {
+            message: "⚙️ **Automatización de procesos**\n\nPara pymes, comercios y estudios: respuestas de WhatsApp, turnos con recordatorio, mails de seguimiento y planillas que se cargan solas.\n\nContanos qué tarea repetís y te pasamos un presupuesto antes de empezar.",
+            options: [
+                { text:"💬 Hablar con el asistente virtual", action:"whatsapp_urgente" },
+                { text:"🏠 Me interesa la domótica",         next:"iniciar_diag_domotica" }
             ]
         },
         'consulta_urgente': {
@@ -1305,7 +1313,7 @@ function initChatbot() {
             return;
         }
         if (m.includes('precio') || m.includes('costo') || m.includes('cuanto') || m.includes('cuánto') || m.includes('cobran') || m.includes('presupuesto') || m.includes('vale')) {
-            addMessage("💰 **Política de precios:**\n\n✅ Diagnóstico en taller $10.000, se descuenta si aceptás el trabajo\n✅ Presupuesto detallado antes de empezar — sin sorpresas\n✅ Diagnóstico honesto: si el equipo no tiene solución viable, te lo decimos antes de cobrar\n\n**Tarifas:**\n💻 Remoto o en taller: $20.000 por hora\n🏠 A domicilio: $30.000 por hora\n📦 Más de 4 horas: precio especial por volumen\n\n**Garantía:** 30 días en todos los trabajos. El presupuesto lo acordamos siempre antes de tocar nada.", 'bot', [{text:"📅 Solicitar presupuesto", action:"agendar_consulta"}, {text:"💬 Hablar con el asistente virtual", action:"whatsapp_urgente"}]);
+            addMessage("💰 **Política de precios:**\n\n✅ Consulta inicial sin cargo\n✅ Diagnóstico en taller $10.000, se descuenta si aceptás el trabajo\n✅ Presupuesto detallado antes de empezar — sin sorpresas\n✅ Diagnóstico honesto: si el equipo no tiene solución viable, te lo decimos antes de cobrar\n\n**Tarifas:**\n💻 Remoto o en taller: $20.000 por hora\n🏠 A domicilio: $30.000 por hora\n📦 Más de 4 horas: precio especial por volumen\n\n**Garantía:** 30 días en todos los trabajos. El presupuesto lo acordamos siempre antes de tocar nada.", 'bot', [{text:"📅 Solicitar presupuesto", action:"agendar_consulta"}, {text:"💬 Hablar con el asistente virtual", action:"whatsapp_urgente"}]);
             return;
         }
         if (m.includes('zona') || m.includes('cobertura') || m.includes('donde llegan') || m.includes('dónde llegan') || m.includes('llegan a') || m.includes('atienden en')) {
@@ -1317,7 +1325,7 @@ function initChatbot() {
             return;
         }
         if (m.includes('factura') || m.includes('cuit') || m.includes('fiscal') || m.includes('monotributo') || m.includes('responsable inscripto')) {
-            addMessage("🧾 **Facturación:**\n\nSí, emitimos comprobante fiscal. Consultanos el tipo de facturación disponible según tu situación impositiva.", 'bot', [{text:"💬 Consultar al asistente virtual", action:"whatsapp_urgente"}]);
+            addMessage("🧾 **Facturación:**\n\nSí, emitimos **Factura C** en todos los trabajos.", 'bot', [{text:"💬 Consultar al asistente virtual", action:"whatsapp_urgente"}]);
             return;
         }
         if (m.includes('abono') || m.includes('mensual') || m.includes('mantenimiento preventivo') || m.includes('soporte mensual') || m.includes('contrato')) {
@@ -1330,6 +1338,12 @@ function initChatbot() {
         }
 
         // ── Categorías de servicio ─────────────────────────────────
+        // Automatización de negocio: va primero para que "sistema" o "red" no la capturen.
+        var hablaDeCasa = /dom[oó]tica|alexa|google home|smart home|luces|enchufe|persiana|cortina|casa|hogar/.test(m);
+        if (!hablaDeCasa && /automatiz|procesos/.test(m)) {
+            processFlow('info_procesos');
+            return;
+        }
         if (m.includes('ups') || m.includes('corte de luz') || m.includes('pico de tension') || m.includes('pico de tensión') || m.includes('bateria del ups') || m.includes('batería del ups') || m.includes('no aguanta la carga')) {
             addMessage("🔋 **UPS y Protección de Energía**\n\nInstalamos, asesoramos y hacemos mantenimiento de UPS para hogares, oficinas y servidores.\n\n💡 Un UPS no solo protege ante cortes — el tipo correcto también regula bajones y picos de tensión sin gastar la batería.\n\n¿Hacemos un diagnóstico para recomendarte el equipo correcto?", 'bot', [{text:"🔋 Sí, diagnóstico UPS", next:"iniciar_diag_ups"}, {text:"💡 Guía sobre UPS", action:"link_blog_ups"}, {text:"💬 Hablar con el asistente virtual", action:"whatsapp_urgente"}]);
             return;
@@ -1359,7 +1373,7 @@ function initChatbot() {
             return;
         }
         if (m.includes('cámara') || m.includes('camara') || m.includes('cctv') || m.includes('vigilancia') || m.includes('dvr') || m.includes('nvr') || m.includes('no graba') || m.includes('imagen nocturna')) {
-            addMessage("📷 **Cámaras de Seguridad / CCTV**\n\nInstalamos y reparamos sistemas IP y analógicos con acceso remoto desde el celular.\n\n💡 ¿Sabías que las cámaras WiFi son cómodas pero las IP por cable son más confiables y de mejor calidad para vigilancia real?\n\n¿Hacemos un diagnóstico?", 'bot', [{text:"📷 Diagnóstico CCTV", next:"iniciar_diag_camaras"}, {text:"💡 Guía de cámaras", action:"link_blog_camaras"}, {text:"💬 Hablar con el asistente virtual", action:"whatsapp_urgente"}]);
+            addMessage("📷 **Cámaras de Seguridad / CCTV**\n\nInstalamos y reparamos sistemas IP y analógicos con acceso remoto desde el celular. También ofrecemos control técnico a distancia: revisamos que cámaras y grabador funcionen y te avisamos si algo falla. No miramos las imágenes ni respondemos ante robos.\n\n💡 ¿Sabías que las cámaras WiFi son cómodas pero las IP por cable son más confiables y de mejor calidad para vigilancia real?\n\n¿Hacemos un diagnóstico?", 'bot', [{text:"📷 Diagnóstico CCTV", next:"iniciar_diag_camaras"}, {text:"💡 Guía de cámaras", action:"link_blog_camaras"}, {text:"💬 Hablar con el asistente virtual", action:"whatsapp_urgente"}]);
             return;
         }
         if (m.includes('wifi') || m.includes('wi-fi') || m.includes('internet lento') || m.includes('señal débil') || m.includes('red') || m.includes('router') || m.includes('modem') || m.includes('sin internet') || m.includes('no conecta')) {
@@ -1370,7 +1384,7 @@ function initChatbot() {
             addMessage("🚨 **Alarmas y Control de Acceso**\n\nInstalamos y reparamos sistemas de alarma, cercos eléctricos y control de acceso.\n\n💡 Una alarma con falsas alarmas frecuentes termina siendo ignorada — revisamos los sensores antes de que pase algo real.\n\n¿Hacemos un diagnóstico?", 'bot', [{text:"🚨 Diagnóstico de alarma", next:"iniciar_diag_alarmas"}, {text:"💬 Hablar con el asistente virtual", action:"whatsapp_urgente"}]);
             return;
         }
-        if (m.includes('domotica') || m.includes('domótica') || m.includes('automatización') || m.includes('automatizacion') || m.includes('alexa') || m.includes('google home') || m.includes('smart home') || m.includes('luces inteligentes') || m.includes('enchufes inteligentes')) {
+        if (m.includes('domotica') || m.includes('domótica') || m.includes('automatiz') || m.includes('alexa') || m.includes('google home') || m.includes('smart home') || m.includes('luces inteligentes') || m.includes('enchufes inteligentes')) {
             addMessage("🏠 **Domótica y Automatización**\n\nAutomatizamos hogares y oficinas: iluminación, climatización, persianas, enchufes y seguridad.\n\n⚡ En la mayoría de los casos instalamos sin romper paredes — tecnología inalámbrica que se integra a tu infraestructura actual.\n\n¿Hacemos un diagnóstico?", 'bot', [{text:"🏠 Diagnóstico de domótica", next:"iniciar_diag_domotica"}, {text:"💬 Hablar con el asistente virtual", action:"whatsapp_urgente"}]);
             return;
         }
@@ -1688,7 +1702,7 @@ function initChatbot() {
                 addMessage("⏰ **Horarios:**\n\n📅 Lunes a Viernes: 9:00 a 18:00 hs\n📅 Sábados: 9:00 a 13:00 hs\n📅 Domingos: Cerrado\n\n⚡ Urgencias fuera de horario: WhatsApp.", 'bot', [{text:"💬 Hablar con el asistente virtual", action:"whatsapp_urgente"}]);
                 break;
             case 'info_precios':
-                addMessage("💰 **Precios y garantías:**\n\n✅ Consulta remota inicial **sin cargo**\n✅ Presupuesto antes de empezar, siempre\n✅ Garantía: 30 días en todos los trabajos\n\nSin sorpresas — todo acordado antes de tocar nada.", 'bot', [{text:"💬 Solicitar presupuesto", action:"whatsapp_urgente"}]);
+                addMessage("💰 **Precios y garantías:**\n\n✅ Consulta remota inicial **sin cargo**\n✅ Diagnóstico en taller $10.000, se descuenta si aceptás el trabajo\n✅ Presupuesto antes de empezar, siempre\n✅ Garantía: 30 días en todos los trabajos\n\nSin sorpresas — todo acordado antes de tocar nada.", 'bot', [{text:"💬 Solicitar presupuesto", action:"whatsapp_urgente"}]);
                 break;
             case 'info_zona':
                 addMessage("📍 **Zona de cobertura:**\n\n✅ Ciudad Autónoma de Buenos Aires (CABA)\n✅ Gran Buenos Aires — Zona Norte, Sur y Oeste\n💻 Soporte remoto para todo el país.\n\n🚗 Zonas alejadas: consultamos disponibilidad.", 'bot', [{text:"📞 Verificar mi zona", action:"llamar_ahora"}]);

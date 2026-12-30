@@ -12,6 +12,17 @@ en GitHub.
 
 ## Pendiente
 
+### Servicios y precios unificados (30/12, rama `claude/project-thread-581b0q`)
+Hecho en la rama, con las opciones recomendadas a Juan. **Falta que Juan confirme cada dato antes de mergear.**
+- [x] Factura C en `faq.html`, `politica-de-privacidad.html` y `chatbot.js` (`servicios-pymes.html` ya lo decía).
+- [x] Consulta inicial sin cargo; diagnóstico en taller $10.000, se descuenta si se acepta el trabajo: `index.html`, `faq.html`, `servicios.html`, `soporte.html`, `chatbot.js`.
+- [x] CCTV: control técnico a distancia (que cámaras y grabador funcionen), sin mirar imágenes ni responder a robos.
+- [x] Automatización de procesos, aparte de la domótica: pestaña y tarjeta en `servicios.html` (`#procesos`), pestaña en `servicios-pymes.html`, opción `info_procesos` en `chatbot.js`.
+- [ ] Confirmar las cuatro decisiones de arriba.
+- [ ] Alarmas "monitoreo 24/7 con respuesta" (`servicios.html`, `chatbot.js`): ¿hay una central que lo haga? Si no, sacarlo.
+- [ ] `index.html` dice "Sin diagnósticos pagos sin resultado": definir si los $10.000 se cobran cuando el equipo no tiene arreglo.
+- [ ] Iris: llevar los mismos datos a `05-catalogo.md` en el servidor 192.168.0.200 (no está en el repo).
+
 ### Seguridad de Code.gs / admin.html (27/11, rama `iris-primero`)
 - [x] Código: `Code.gs` verifica el ID token de Google (tokeninfo: aud, iss, exp, email verificado, email en ADMIN_EMAILS) en todas las acciones admin de lectura y escritura; `admin.html` manda `credential` en `apiGet`/`apiPost` y vuelve al login si la sesión vence.
 - [x] (URL nueva aplicada 27/11) **Pegar `Code.gs` en Apps Script y crear una implementación nueva** (la URL vieja pudo leerse sin login); cambiar `CONFIG.APPS_SCRIPT_URL` en `admin.html`, `appsScriptUrl` en `chatbot.js` y `APPS_SCRIPT_URL` en `cliente.html`. Tiene que existir `portalGet_`/`portalPost_` en otro archivo del proyecto.
