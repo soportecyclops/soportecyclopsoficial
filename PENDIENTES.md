@@ -18,8 +18,8 @@ Hecho en la rama, con las opciones recomendadas a Juan. **Falta que Juan confirm
 - [x] Consulta inicial sin cargo; diagnóstico en taller $10.000, se descuenta si se acepta el trabajo: `index.html`, `faq.html`, `servicios.html`, `soporte.html`, `chatbot.js`.
 - [x] CCTV: control técnico a distancia (que cámaras y grabador funcionen), sin mirar imágenes ni responder a robos.
 - [x] Automatización de procesos, aparte de la domótica: pestaña y tarjeta en `servicios.html` (`#procesos`), pestaña en `servicios-pymes.html`, opción `info_procesos` en `chatbot.js`.
-- [ ] Confirmar las cuatro decisiones de arriba.
-- [ ] Alarmas "monitoreo 24/7 con respuesta" (`servicios.html`, `chatbot.js`): ¿hay una central que lo haga? Si no, sacarlo.
+- [ ] Confirmar factura, CCTV y automatizaciones.
+- [x] Alarmas: se sacó "monitoreo 24/7 con respuesta" de `servicios.html` y `chatbot.js`. Juan contestó "supongo que no" a si trabaja con una central; reponerlo si lo corrige.
 - [x] `chatbot.js` y `herramientas/reparar-o-comprar.html` calculaban remoto y visita en dólares (USD 10 y 20); ahora muestran $20.000 y $30.000 por hora, como `servicios.html`.
 - [x] Confirmado por Juan (30/12): si el equipo no tiene arreglo, el diagnóstico no se cobra; la visita técnica a domicilio sí. Aplicado también en `nosotros.html`.
 - [ ] El servidor ya no es 192.168.0.200: pasó a la red MikroTik 192.168.88.x. `admin.html` (accesos por defecto) sigue con 192.168.0.200 y 192.168.0.201; faltan las IP nuevas.

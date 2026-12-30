@@ -837,7 +837,6 @@ function initChatbot() {
                     options:[
                         "🔔 Alarma domiciliaria con sensores",
                         "⚡ Cerco eléctrico perimetral",
-                        "🚨 Alarma monitoreada 24/7",
                         "🔐 Control de acceso (tarjeta / huella / PIN)",
                         "🔧 Reparación o mantenimiento de alarma existente",
                         "📵 La alarma da falsas alarmas sin motivo",
@@ -862,7 +861,6 @@ function initChatbot() {
             ],
             diagnose: function(a) {
                 var cerco        = a.tipo_alarma && a.tipo_alarma.includes("Cerco");
-                var monitoreada  = a.tipo_alarma && a.tipo_alarma.includes("monitoreada");
                 var acceso       = a.tipo_alarma && a.tipo_alarma.includes("acceso");
                 var falsaAlarma  = a.tipo_alarma && a.tipo_alarma.includes("falsas");
                 var sinAlertas   = a.tipo_alarma && a.tipo_alarma.includes("alertas");
@@ -878,7 +876,7 @@ function initChatbot() {
 
                 return {
                     titulo:"Diagnóstico de Sistema de Alarma", icono:"🚨",
-                    severidad: (cerco || monitoreada || falsaAlarma) ? "alta" : "media",
+                    severidad: (cerco || falsaAlarma) ? "alta" : "media",
                     equipoLabel:  (a.ubicacion_alarma||"").replace(/[🏠🏢🏭🏗️🅿️]/gu,"").trim(),
                     sintomaLabel: (a.tipo_alarma||"").replace(/[🔔⚡🚨🔐🔧📵📡]/gu,"").trim(),
                     duracionLabel:a.zonas_proteger||"",
@@ -886,7 +884,7 @@ function initChatbot() {
                     resumen: "Sistema: "+(a.tipo_alarma||"").replace(/[🔔⚡🚨🔐🔧📵📡]/gu,"").trim()+". Lugar: "+(a.ubicacion_alarma||"").replace(/[🏠🏢🏭🏗️🅿️]/gu,"").trim()+". Cámaras: "+(a.tiene_camara||"No especificado")+". Zonas: "+(a.zonas_proteger||"No especificado")+".",
                     pasos: [
                         falsaAlarma ? "📵 **Falsas alarmas** — Revisamos cada sensor: calibración del PIR, estado de la batería, alineación de contactos magnéticos. " + causasFalsa[0] + "." : sinAlertas ? "📡 **Sin alertas GSM/IP** — Verificamos configuración del módulo de comunicación, simcard activa, saldo, y configuración de destinos de alerta." : cerco ? "⚡ **Cerco eléctrico** — Impulsos no letales certificados, instalación prolija con canaleta, señalización reglamentaria." : acceso ? "🔐 **Control de acceso** — Tarjeta, huella o PIN con log de ingresos. Reportes por usuario y horario. Integración con alarma." : "🔔 Alarma con sensores PIR, magnéticos en puertas/ventanas, sirena y botón de pánico.",
-                        falsaAlarma ? "🔬 **Causas más frecuentes de falsas alarmas:** " + causasFalsa[1] + ". También puede ser: " + causasFalsa[2] + "." : monitoreada ? "👮 Conexión con central de monitoreo 24/7 — respuesta ante emergencias con movilización si corresponde." : "📱 Configuramos notificaciones push y llamadas automáticas ante eventos.",
+                        falsaAlarma ? "🔬 **Causas más frecuentes de falsas alarmas:** " + causasFalsa[1] + ". También puede ser: " + causasFalsa[2] + "." : "📱 Configuramos notificaciones push y llamadas automáticas ante eventos.",
                         (quiereCamara || tieneCamara) ? "📷 **Integración con cámaras** — Configuramos eventos de alarma vinculados a grabación automática de cámaras para tener registro visual de cada evento." : "💡 ¿Sabías que la integración alarma + cámaras duplica la efectividad del sistema? Te asesoramos sin compromiso.",
                         "🔊 Sirena exterior de alta potencia (120dB) + luz estroboscópica disuasoria.",
                         "🔐 Garantía de instalación. Servicio técnico posterior disponible."
@@ -1381,7 +1379,7 @@ function initChatbot() {
             return;
         }
         if (m.includes('alarma') || m.includes('cerco electrico') || m.includes('cerco eléctrico') || m.includes('control de acceso') || m.includes('sensor de movimiento') || m.includes('falsa alarma') || m.includes('monitoreo')) {
-            addMessage("🚨 **Alarmas y Control de Acceso**\n\nInstalamos y reparamos sistemas de alarma, cercos eléctricos y control de acceso.\n\n💡 Una alarma con falsas alarmas frecuentes termina siendo ignorada — revisamos los sensores antes de que pase algo real.\n\n¿Hacemos un diagnóstico?", 'bot', [{text:"🚨 Diagnóstico de alarma", next:"iniciar_diag_alarmas"}, {text:"💬 Hablar con el asistente virtual", action:"whatsapp_urgente"}]);
+            addMessage("🚨 **Alarmas y Control de Acceso**\n\nInstalamos y reparamos sistemas de alarma, cercos eléctricos y control de acceso. Los avisos te llegan al celular; no incluye central de monitoreo.\n\n💡 Una alarma con falsas alarmas frecuentes termina siendo ignorada — revisamos los sensores antes de que pase algo real.\n\n¿Hacemos un diagnóstico?", 'bot', [{text:"🚨 Diagnóstico de alarma", next:"iniciar_diag_alarmas"}, {text:"💬 Hablar con el asistente virtual", action:"whatsapp_urgente"}]);
             return;
         }
         if (m.includes('domotica') || m.includes('domótica') || m.includes('automatiz') || m.includes('alexa') || m.includes('google home') || m.includes('smart home') || m.includes('luces inteligentes') || m.includes('enchufes inteligentes')) {
