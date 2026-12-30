@@ -285,7 +285,27 @@ Todo sigue en el historial de git si hace falta recuperarlo.
 - **Resuelto el mismo día**: permisos aceptados por el dueño (`autorizarPermisos` respondió 400, lo esperado). `Code.gs` v4.6 pegado en el proyecto "Soporte Cyclops Diags" (idéntico al repo, comprobado por hash; `Portal.gs` sin tocar) y publicado como **versión 18** en las dos implementaciones: "v4.6 seguridad 16122026" (`AKfycbzl…`, admin y chatbot) y "Versión 10" (`AKfycbwY…`, login, portal y blog). Las dos responden `Cyclops API v4.6`; el panel volvió a traer datos (21 diagnósticos, 2 citas, 7 clientes) y el portal responde. `login.html` ya no manda el `&email=` de transición.
 - Tickets y Agenda del panel quedaban en "Cargando…" cuando el dashboard ya había traído los datos (no se veía con el panel vacío). Corregido en `showSection` (commits 7fed66d y a433bfa).
 - **Accesos rápidos editables** (`Code.gs` v4.7): botón "Editar accesos" en el panel; las tarjetas se guardan en la hoja "Accesos" de la planilla (`admin_accesos` / `admin_guardar_accesos`, sólo admin, sólo URLs http/https, icono y color de lista cerrada). Mientras no se guarde nada se muestran las de siempre más **Zoho Mail** (`https://mail.zoho.com/zm/`). Publicado: versión 19 en "Versión 10" (portal) y versión 20 en "v4.7 accesos rapidos 16122026" (admin), mismo código. Prueba: 32/32.
-- Quedan otras 4 implementaciones activas en el proyecto con versiones viejas ("Sin título" v16, "Code v4.2" v14 `AKfycbxLAM…`, "Admin apps script" v9, "v2.4 - Fix PDF" v8). Ningún archivo del repo las usa; siguen exponiendo código anterior. Archivarlas si nada externo las llama.
+- ~~Quedan otras 4 implementaciones viejas activas~~ Archivadas el 30/12: eran 11, no 4 (ver abajo).
+
+### Implementaciones viejas archivadas — 2026-12-30
+- Proyecto "Soporte Cyclops Diags" (cuenta soportecyclops): quedan activas sólo **dos**, las dos con v4.7. "v4.7 accesos rapidos 16122026" (`AKfycbzlFLdn…`, versión 20: admin y chatbot) y "Versión 10" (`AKfycbwYHXr…`, versión 19: login, portal y blog). El editor del blog usa otro proyecto (`AKfycbzWXI…`), sin tocar.
+- Antes de archivar: ningún archivo del repo ni de la PC las usaba, el servidor de Iris tampoco, Chatwoot no tiene webhooks ni automatizaciones y su bot apunta a una dirección interna. El registro de ejecuciones de Google daba 0 llamadas a las 11 en 7 días.
+- Después: las dos activas responden `Cyclops API v4.7`, las páginas públicas y privadas cargan (200) y la URL de la versión 16 da 404. No se probó el panel con sesión iniciada.
+- **Para volver a activar una**: script.google.com → proyecto → Implementar → Administrar las implementaciones → Archivadas → elegirla → lápiz (Editar) → Implementar. Ojo: son anteriores a la v4.6 y permiten consultar datos sin login.
+
+| Archivada | Versión | ID empieza con |
+|---|---|---|
+| Sin título | 16 (27/11/2026) | `AKfycbya19vtvoel` |
+| Code v4.2 03092026 v111 | 14 (3/9/2026) | `AKfycbxLAMVaatVw` |
+| Admin apps script | 9 (29/3/2026) | `AKfycbyxSzwqNQTt` |
+| v2.4 - Fix PDF Drive autorizado | 8 (21/3/2026) | `AKfycbwjVWP25ZqW` |
+| 21032026 | 7 (21/3/2026) | `AKfycbwW4xP7cn5r` |
+| 21032026 | 6 (21/3/2026) | `AKfycbz65mRAMZYe` |
+| 21032026 | 5 (21/3/2026) | `AKfycbxIP3LRDiph` |
+| v2.4 - Fix columnas PDF | 4 (21/3/2026) | `AKfycbwkFA7nJ9ti` |
+| v2.3 — PDF Drive + email cliente | 3 (19/3/2026) | `AKfycbx0T1wZic0T` |
+| v2.2 — PDF en Drive + portal clientes | 2 (19/3/2026) | `AKfycbwOnz6GHwU5` |
+| v2.0 — Portal de clientes | 1 (19/3/2026) | `AKfycbzp5SO_CFf7` |
 
 ### Pendiente (dueño)
 - ~~**Publicar `Code.gs` v4.6**~~ (hecho el 16/12, ver arriba) (seguridad, hecho en el repo el 16/12, sin publicar). Pasos: abrir el proyecto en script.google.com, comprobar que tenga el archivo con `portalGet_`/`portalPost_` (no está en el repo), pegar `Code.gs`, y en Implementar > Gestionar implementaciones editar **las dos** implementaciones con "Nueva versión" (no crear una nueva: cambiaría la URL). Comprobar abriendo cada URL `/exec` sin parámetros: tiene que decir `Cyclops API v4.6`. Al 16/12 respondían v4.3 (`AKfycbzl…`, admin y chatbot) y **v4.2** (`AKfycbwY…`, login, portal y blog).
