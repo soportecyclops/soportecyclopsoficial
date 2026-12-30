@@ -22,7 +22,8 @@ Hecho en la rama, con las opciones recomendadas a Juan. **Falta que Juan confirm
 - [x] Alarmas: se sacó "monitoreo 24/7 con respuesta" de `servicios.html` y `chatbot.js`. Juan contestó "supongo que no" a si trabaja con una central; reponerlo si lo corrige.
 - [x] `chatbot.js` y `herramientas/reparar-o-comprar.html` calculaban remoto y visita en dólares (USD 10 y 20); ahora muestran $20.000 y $30.000 por hora, como `servicios.html`.
 - [x] Confirmado por Juan (30/12): si el equipo no tiene arreglo, el diagnóstico no se cobra; la visita técnica a domicilio sí. Aplicado también en `nosotros.html`.
-- [ ] El servidor ya no es 192.168.0.200: pasó a la red MikroTik 192.168.88.x. `admin.html` (accesos por defecto) sigue con 192.168.0.200 y 192.168.0.201; faltan las IP nuevas.
+- [x] Servidor de Iris: 192.168.0.200 pasó a 192.168.88.252, actualizado en `admin.html` y `CLAUDE.md`.
+- [ ] N.O.M.A.D. sigue como 192.168.0.201 en `admin.html`: falta la IP nueva. Si los accesos ya se guardaron desde el panel, cambiar también ahí la de Iris.
 - [ ] Iris: llevar los mismos datos a `05-catalogo.md` en el servidor (no está en el repo).
 
 ### Seguridad de Code.gs / admin.html (27/11, rama `iris-primero`)
