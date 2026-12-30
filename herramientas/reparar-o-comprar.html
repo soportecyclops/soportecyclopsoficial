@@ -139,11 +139,11 @@
     <div class="detail">
       <h3>Valores de referencia</h3>
       <dl>
-        <div class="dl"><dt>Sesión de soporte remoto</dt><dd class="ars" data-usd="10">—</dd></div>
-        <div class="dl"><dt>Visita técnica a domicilio</dt><dd class="ars" data-usd="20">—</dd></div>
-        <div class="dl"><dt>Umbral de la regla del 50%</dt><dd id="umbral">—</dd></div>
+        <div class="dl"><dt>Soporte remoto</dt><dd>$20.000 por hora</dd></div>
+        <div class="dl"><dt>Visita técnica a domicilio</dt><dd>$30.000 por hora</dd></div>
+        <div class="dl"><dt>Umbral de la regla del 50%</dt><dd id="umbral">la mitad del valor de reposición</dd></div>
       </dl>
-      <p style="font-size:var(--t-label);color:var(--g500);margin-top:11px;line-height:1.55">Valores base en dólar oficial, actualizados automáticamente. El presupuesto exacto se acuerda antes de empezar cualquier trabajo.</p>
+      <p style="font-size:var(--t-label);color:var(--g500);margin-top:11px;line-height:1.55">El presupuesto exacto se acuerda antes de empezar cualquier trabajo.</p>
     </div>
 
     <div id="notas"></div>
@@ -166,7 +166,6 @@
 
 <script>
 function $(id) { return document.getElementById(id); }
-var DOLAR = 1520; // fallback
 
 function evaluar() {
   var edad  = parseInt($('edad').value);
@@ -230,34 +229,10 @@ function evaluar() {
   $('wa').href = 'https://wa.me/5491151758025?text=' + encodeURIComponent(txtWa);
 }
 
-function pesos(usd) {
-  var v = Math.round(usd * DOLAR / 1000) * 1000;
-  return new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(v);
-}
-
-function pintarPrecios() {
-  document.querySelectorAll('.ars[data-usd]').forEach(function (el) {
-    el.textContent = 'desde ' + pesos(parseFloat(el.dataset.usd));
-  });
-  $('umbral').textContent = 'la mitad del valor de reposición';
-}
-
-(async function () {
-  try {
-    var c = new AbortController(); var t = setTimeout(function () { c.abort(); }, 4000);
-    var r = await fetch('https://dolarapi.com/v1/dolares/oficial', { signal: c.signal });
-    clearTimeout(t);
-    var d = await r.json();
-    if (d && d.venta > 0) DOLAR = d.venta;
-  } catch (e) {}
-  pintarPrecios();
-})();
-
 ['edad','tipo','disco','ram','falla','so','prev'].forEach(function (id) {
   $(id).addEventListener('change', evaluar);
 });
 evaluar();
-pintarPrecios();
 </script>
 </body>
 </html>

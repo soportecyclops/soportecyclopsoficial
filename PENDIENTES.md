@@ -20,8 +20,10 @@ Hecho en la rama, con las opciones recomendadas a Juan. **Falta que Juan confirm
 - [x] Automatización de procesos, aparte de la domótica: pestaña y tarjeta en `servicios.html` (`#procesos`), pestaña en `servicios-pymes.html`, opción `info_procesos` en `chatbot.js`.
 - [ ] Confirmar las cuatro decisiones de arriba.
 - [ ] Alarmas "monitoreo 24/7 con respuesta" (`servicios.html`, `chatbot.js`): ¿hay una central que lo haga? Si no, sacarlo.
-- [ ] `index.html` dice "Sin diagnósticos pagos sin resultado": definir si los $10.000 se cobran cuando el equipo no tiene arreglo.
-- [ ] Iris: llevar los mismos datos a `05-catalogo.md` en el servidor 192.168.0.200 (no está en el repo).
+- [x] `chatbot.js` y `herramientas/reparar-o-comprar.html` calculaban remoto y visita en dólares (USD 10 y 20); ahora muestran $20.000 y $30.000 por hora, como `servicios.html`.
+- [x] Confirmado por Juan (30/12): si el equipo no tiene arreglo, el diagnóstico no se cobra; la visita técnica a domicilio sí. Aplicado también en `nosotros.html`.
+- [ ] El servidor ya no es 192.168.0.200: pasó a la red MikroTik 192.168.88.x. `admin.html` (accesos por defecto) sigue con 192.168.0.200 y 192.168.0.201; faltan las IP nuevas.
+- [ ] Iris: llevar los mismos datos a `05-catalogo.md` en el servidor (no está en el repo).
 
 ### Seguridad de Code.gs / admin.html (27/11, rama `iris-primero`)
 - [x] Código: `Code.gs` verifica el ID token de Google (tokeninfo: aud, iss, exp, email verificado, email en ADMIN_EMAILS) en todas las acciones admin de lectura y escritura; `admin.html` manda `credential` en `apiGet`/`apiPost` y vuelve al login si la sesión vence.
